@@ -36,6 +36,8 @@ data class GameState(
     val board: PuzzleBoard,
     val moves: Int,
     val canHint: Boolean,
+    /** Coins still needed for a hint. */
+    val missingCoins: Int,
     /** Set once the puzzle is solved and the reward is stored. */
     val earned: Int?,
 )
@@ -70,6 +72,7 @@ class GameViewModel @Inject constructor(
                         GameState(
                             image, board, moves,
                             canHint = !board.isSolved && !buyingHint && state.coins >= HINT_PRICE,
+                            missingCoins = (HINT_PRICE - state.coins).coerceAtLeast(0),
                             earned = earned,
                         )
                     )

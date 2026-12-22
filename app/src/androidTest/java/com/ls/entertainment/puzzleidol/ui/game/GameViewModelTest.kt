@@ -154,7 +154,9 @@ class GameViewModelTest {
     fun hint_withoutCoins_changesNothing() = runBlocking {
         player.saveGame("a", Difficulty.EASY, almostSolved)
         val viewModel = viewModel()
-        assertEquals(false, viewModel.loaded().canHint)
+        val state = viewModel.loaded()
+        assertEquals(false, state.canHint)
+        assertEquals(30, state.missingCoins)
         onMain { viewModel.hint() }
         kotlinx.coroutines.delay(200)
         assertEquals(almostSolved, player.savedGame("a", Difficulty.EASY))

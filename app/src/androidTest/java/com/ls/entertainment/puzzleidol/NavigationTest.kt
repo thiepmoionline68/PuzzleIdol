@@ -35,6 +35,7 @@ import dagger.hilt.android.testing.HiltAndroidTest
 import javax.inject.Inject
 import kotlinx.coroutines.runBlocking
 import org.hamcrest.Matcher
+import org.hamcrest.Matchers.allOf
 import org.hamcrest.Matchers.not
 import org.hamcrest.Matchers.startsWith
 import org.junit.Assert.assertEquals
@@ -168,6 +169,22 @@ class NavigationTest {
             tap(R.id.hardButton)
             await(withText("Ghép xong thêm 4 ảnh nữa để mở mức Khó."))
             await(R.id.difficultyRoot)
+        }
+    }
+
+    @Test
+    fun hintWithoutEnoughCoins_saysHowManyAreMissing() {
+        // 10 of the 30 coins
+        runBlocking { player.recordWin("cafe_01", Difficulty.EASY, false, epochDay()) }
+        ActivityScenario.launch(MainActivity::class.java).use {
+            tap(R.id.startButton)
+            tap(withText("Áo dài"))
+            tap(withContentDescription(startsWith("Nắng chiều")))
+            tap(R.id.easyButton)
+            await(R.id.gameRoot)
+            await(allOf(withId(R.id.hintButton), isEnabled()))
+            tap(R.id.hintButton)
+            await(withText("Bạn còn thiếu 20 xu để dùng gợi ý. Thắng thêm ván để kiếm xu."))
         }
     }
 

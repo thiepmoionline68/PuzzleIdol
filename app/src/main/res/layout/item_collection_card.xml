@@ -26,7 +26,7 @@
             android:id="@+id/lock"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@color/locked_scrim"
+            android:background="@drawable/bg_locked"
             android:gravity="center"
             android:orientation="vertical"
             android:visibility="gone">
@@ -87,7 +87,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:text="@string/tap_to_unlock"
+        android:text="@string/locked"
         android:textColor="@color/text_muted"
         android:textSize="12sp"
         android:visibility="gone" />

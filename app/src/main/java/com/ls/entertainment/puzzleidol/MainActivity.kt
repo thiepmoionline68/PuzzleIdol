@@ -1,6 +1,8 @@
 package com.ls.entertainment.puzzleidol
 
+import android.graphics.Color
 import android.os.Bundle
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -20,7 +22,8 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         val splash = installSplashScreen()
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        // The screens are dark at the top whatever the system theme: keep light status icons.
+        enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT))
         setContentView(ActivityMainBinding.inflate(layoutInflater).root)
         splash.setKeepOnScreenCondition { viewModel.tutorialSeen.value == null }
 

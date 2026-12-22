@@ -1,0 +1,43 @@
+package com.ls.entertainment.puzzleidol.ui.collection
+
+import androidx.lifecycle.SavedStateHandle
+import com.ls.entertainment.puzzleidol.FakeCatalogRepository
+import com.ls.entertainment.puzzleidol.FakePlayerRepository
+import com.ls.entertainment.puzzleidol.MainDispatcherRule
+import com.ls.entertainment.puzzleidol.catalogOf
+import com.ls.entertainment.puzzleidol.collection
+import com.ls.entertainment.puzzleidol.data.model.Difficulty
+import com.ls.entertainment.puzzleidol.data.model.PlayerState
+import com.ls.entertainment.puzzleidol.ui.common.UiState
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+
+class CollectionViewModelTest {
+    @get:Rule
+    val main = MainDispatcherRule()
+
+    private val catalog = FakeCatalogRepository(catalogOf(collection("c", 0, "a", "b")))
+    private val player = FakePlayerRepository(
+        PlayerState(stars = mapOf("a" to setOf(Difficulty.EASY, Difficulty.HARD)))
+    )
+
+    private fun viewModel(id: String) =
+        CollectionViewModel(SavedStateHandle(mapOf("collectionId" to id)), catalog, player)
+
+    @Test
+    fun unknownId_isError() = runTest {
+        assertEquals(UiState.Error, viewModel("gone").uiState.first { it !is UiState.Loading })
+    }
+
+    @Test
+    fun starsPerPicture() = runTest {
+        val data = (viewModel("c").uiState.first { it !is UiState.Loading } as UiState.Success).data
+
+        assertEquals("title c", data.title)
+        assertEquals(1, data.done)
+        assertEquals(listOf("a" to 2, "b" to 0), data.pictures.map { it.id to it.stars })
+    }
+}

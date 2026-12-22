@@ -4,22 +4,101 @@ import androidx.room3.Dao
 import androidx.room3.Insert
 import androidx.room3.OnConflictStrategy
 import androidx.room3.Query
+import androidx.room3.Transaction
+import androidx.room3.Update
+import androidx.room3.Upsert
+import com.ls.entertainment.puzzleidol.data.model.DAILY_BONUS
+import com.ls.entertainment.puzzleidol.data.model.Difficulty
 import kotlinx.coroutines.flow.Flow
 
+/** Everything that moves coins is one transaction, so a crash cannot pay or charge twice. */
 @Dao
-interface PlayerDao {
+abstract class PlayerDao {
     @Query("SELECT * FROM player WHERE id = 0")
-    fun player(): Flow<PlayerEntity?>
+    abstract fun player(): Flow<PlayerEntity?>
 
     @Query("SELECT * FROM star")
-    fun stars(): Flow<List<StarEntity>>
+    abstract fun stars(): Flow<List<StarEntity>>
+
+    @Query("SELECT * FROM unlocked")
+    abstract fun unlocked(): Flow<List<UnlockedEntity>>
+
+    @Query("SELECT * FROM saved_game WHERE pictureId = :pictureId AND difficulty = :difficulty")
+    abstract suspend fun savedGame(pictureId: String, difficulty: String): SavedGameEntity?
+
+    @Upsert
+    abstract suspend fun saveGame(game: SavedGameEntity)
+
+    @Query("DELETE FROM saved_game WHERE pictureId = :pictureId AND difficulty = :difficulty")
+    abstract suspend fun deleteGame(pictureId: String, difficulty: String)
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
-    suspend fun createPlayer(player: PlayerEntity)
+    abstract suspend fun createPlayer(player: PlayerEntity)
+
+    @Query("SELECT * FROM player WHERE id = 0")
+    abstract suspend fun playerRow(): PlayerEntity
+
+    @Update
+    abstract suspend fun updatePlayer(player: PlayerEntity)
 
     @Query("UPDATE player SET tutorialSeen = 1 WHERE id = 0")
-    suspend fun markTutorialSeen()
+    abstract suspend fun markTutorialSeen()
+
+    /** Returns -1 when the star was already there. */
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    abstract suspend fun addStar(star: StarEntity): Long
+
+    @Query("SELECT COUNT(*) FROM unlocked WHERE collectionId = :collectionId")
+    abstract suspend fun unlockedCount(collectionId: String): Int
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
-    suspend fun addStar(star: StarEntity)
+    abstract suspend fun addUnlocked(row: UnlockedEntity)
+
+    /** Records a win and returns the coins it paid. */
+    @Transaction
+    open suspend fun recordWin(pictureId: String, difficulty: Difficulty, isDaily: Boolean, today: Long): Int {
+        createPlayer(PlayerEntity())
+        val player = playerRow()
+        val firstTime = addStar(StarEntity(pictureId, difficulty.name)) != -1L
+        val bonus = isDaily && player.lastDailyDay != today
+        val earned = (if (firstTime) difficulty.reward else 0) + (if (bonus) DAILY_BONUS else 0)
+        val streak = when (player.lastWinDay) {
+            today -> player.streakDays
+            today - 1 -> player.streakDays + 1
+            else -> 1
+        }
+        updatePlayer(
+            player.copy(
+                coins = player.coins + earned,
+                streakDays = streak,
+                lastWinDay = today,
+                lastDailyDay = if (bonus) today else player.lastDailyDay,
+            )
+        )
+        deleteGame(pictureId, difficulty.name)
+        return earned
+    }
+
+    @Transaction
+    open suspend fun buy(price: Int, game: SavedGameEntity): Boolean {
+        if (!spend(price)) return false
+        saveGame(game)
+        return true
+    }
+
+    @Transaction
+    open suspend fun unlock(collectionId: String, price: Int): Boolean {
+        if (unlockedCount(collectionId) > 0) return true
+        if (!spend(price)) return false
+        addUnlocked(UnlockedEntity(collectionId))
+        return true
+    }
+
+    private suspend fun spend(price: Int): Boolean {
+        createPlayer(PlayerEntity())
+        val player = playerRow()
+        if (player.coins < price) return false
+        updatePlayer(player.copy(coins = player.coins - price))
+        return true
+    }
 }

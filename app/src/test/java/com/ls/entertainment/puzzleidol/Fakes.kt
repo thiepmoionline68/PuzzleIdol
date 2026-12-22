@@ -5,6 +5,8 @@ import com.ls.entertainment.puzzleidol.data.image.ImageRepository
 import com.ls.entertainment.puzzleidol.data.catalog.CatalogRepository
 import com.ls.entertainment.puzzleidol.data.model.Catalog
 import com.ls.entertainment.puzzleidol.data.model.Difficulty
+import com.ls.entertainment.puzzleidol.data.model.HINT_PRICE
+import com.ls.entertainment.puzzleidol.data.model.SavedGame
 import com.ls.entertainment.puzzleidol.data.model.Picture
 import com.ls.entertainment.puzzleidol.data.model.PlayerState
 import com.ls.entertainment.puzzleidol.data.model.PuzzleCollection
@@ -34,13 +36,28 @@ class FakeImageRepository : ImageRepository {
 
 class FakePlayerRepository(initial: PlayerState = PlayerState()) : PlayerRepository {
     override val player = MutableStateFlow(initial)
+    val games = mutableMapOf<Pair<String, Difficulty>, SavedGame>()
     override suspend fun setTutorialSeen() {
         player.value = player.value.copy(tutorialSeen = true)
     }
-    override suspend fun recordCompletion(pictureId: String, difficulty: Difficulty) {
-        val stars = player.value.stars
+    override suspend fun savedGame(pictureId: String, difficulty: Difficulty) =
+        games[pictureId to difficulty]
+    override suspend fun saveGame(pictureId: String, difficulty: Difficulty, game: SavedGame) {
+        games[pictureId to difficulty] = game
+    }
+    override suspend fun buyHint(pictureId: String, difficulty: Difficulty, after: SavedGame): Boolean {
+        if (player.value.coins < HINT_PRICE) return false
+        player.value = player.value.copy(coins = player.value.coins - HINT_PRICE)
+        saveGame(pictureId, difficulty, after)
+        return true
+    }
+    override suspend fun recordWin(pictureId: String, difficulty: Difficulty, isDaily: Boolean, today: Long) = 0
+    override suspend fun unlock(collectionId: String, price: Int): Boolean {
+        if (player.value.coins < price) return false
         player.value = player.value.copy(
-            stars = stars + (pictureId to (stars[pictureId].orEmpty() + difficulty))
+            coins = player.value.coins - price,
+            unlocked = player.value.unlocked + collectionId,
         )
+        return true
     }
 }

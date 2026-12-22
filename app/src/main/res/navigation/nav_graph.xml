@@ -46,7 +46,8 @@
         <argument android:name="pictureId" app:argType="string" />
         <argument android:name="difficulty" app:argType="com.ls.entertainment.puzzleidol.data.model.Difficulty" />
         <action android:id="@+id/action_complete_to_difficulty" app:destination="@id/difficultyFragment" app:popUpTo="@id/difficultyFragment" app:popUpToInclusive="true" />
-        <action android:id="@+id/action_complete_to_album" app:destination="@id/albumFragment" app:popUpTo="@id/homeFragment" app:popUpToInclusive="false" />
+        <action android:id="@+id/action_complete_to_collection" app:destination="@id/collectionFragment" app:popUpTo="@id/homeFragment" app:popUpToInclusive="false" />
+        <argument android:name="earned" app:argType="integer" />
     </fragment>
 
     <fragment

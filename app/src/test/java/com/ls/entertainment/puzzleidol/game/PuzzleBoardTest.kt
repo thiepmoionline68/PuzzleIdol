@@ -73,6 +73,15 @@ class PuzzleBoardTest {
     }
 
     @Test
+    fun offset_stopsAtTheEdges() {
+        val board = board(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)
+        assertEquals(7, board.offset(3, 1, 1))
+        assertNull(board.offset(2, 1, 0)) // no wrapping onto the next row
+        assertNull(board.offset(0, 0, -1))
+        assertNull(board.offset(9, 0, 1))
+    }
+
+    @Test
     fun hint_putsOnePieceHome_untilSolved() {
         var board = PuzzleBoard.shuffled(4, 5, Random(3))
         var steps = 0

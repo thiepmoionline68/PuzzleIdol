@@ -1,6 +1,7 @@
 package com.ls.entertainment.puzzleidol.data.model
 
 import androidx.annotation.Keep
+import java.util.TimeZone
 
 private const val HARD_UNLOCK_PICTURES = 5
 
@@ -17,7 +18,25 @@ data class PlayerState(
     val tutorialSeen: Boolean = false,
     /** Difficulties finished, per picture id. */
     val stars: Map<String, Set<Difficulty>> = emptyMap(),
+    /** Day number of the last win; 0 when there is none. */
+    val lastWinDay: Long = 0,
+    val lastDailyDay: Long = 0,
+    /** Collections bought with coins. */
+    val unlocked: Set<String> = emptySet(),
 ) {
     val completedCount: Int get() = stars.size
     val hardUnlocked: Boolean get() = completedCount >= HARD_UNLOCK_PICTURES
 }
+
+const val HINT_PRICE = 30
+const val DAILY_BONUS = 30
+
+/** A game left unfinished. */
+data class SavedGame(val tiles: String, val moves: Int)
+
+/** Days since 1970 in local time. java.time needs API 26; minSdk is 24. */
+fun epochDay(now: Long = System.currentTimeMillis()): Long =
+    (now + TimeZone.getDefault().getOffset(now)) / 86_400_000
+
+/** The streak shown to the player: broken once a whole day passes without a win. */
+fun PlayerState.streakOn(today: Long): Int = if (lastWinDay >= today - 1) streakDays else 0

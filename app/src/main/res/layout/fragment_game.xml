@@ -12,6 +12,23 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
+    <TextView
+        android:id="@+id/moves"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/touch_target"
+        android:background="@drawable/bg_chip"
+        android:fontFamily="@font/baloo2_extrabold"
+        android:gravity="center"
+        android:minWidth="120dp"
+        android:paddingHorizontal="14dp"
+        android:paddingBottom="3dp"
+        android:textColor="@color/text_primary"
+        android:textSize="16sp"
+        app:layout_constraintBottom_toBottomOf="@id/backButton"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/backButton" />
+
     <FrameLayout
         android:id="@+id/board"
         android:layout_width="0dp"
@@ -20,19 +37,26 @@
         android:background="@drawable/bg_card"
         android:padding="6dp"
         android:paddingBottom="11dp"
-        app:layout_constraintBottom_toTopOf="@id/finishButton"
+        app:layout_constraintBottom_toTopOf="@id/previewButton"
         app:layout_constraintDimensionRatio="3:4"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/backButton"
         app:layout_constraintWidth_max="@dimen/content_max_width">
 
-        <ImageView
-            android:id="@+id/picture"
+        <com.ls.entertainment.puzzleidol.ui.game.PuzzleBoardView
+            android:id="@+id/puzzle"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:contentDescription="@string/puzzle_board"
-            android:scaleType="fitCenter" />
+            android:contentDescription="@string/puzzle_board" />
+
+        <ImageView
+            android:id="@+id/preview"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/close_preview"
+            android:scaleType="fitXY"
+            android:visibility="gone" />
 
         <ProgressBar
             android:id="@+id/loading"
@@ -65,13 +89,24 @@
     </FrameLayout>
 
     <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/finishButton"
-        style="@style/Widget.PuzzleIdol.Button.Green"
+        android:id="@+id/previewButton"
+        style="@style/Widget.PuzzleIdol.Button.Blue"
         android:layout_width="0dp"
         android:layout_margin="@dimen/screen_padding"
-        android:text="@string/finish_puzzle"
+        android:text="@string/show_preview"
+        android:textSize="17sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/hintButton"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/hintButton"
+        style="@style/Widget.PuzzleIdol.Button.Orange"
+        android:layout_width="0dp"
+        android:layout_margin="@dimen/screen_padding"
+        android:text="@string/hint"
+        android:textSize="17sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintWidth_max="@dimen/content_max_width" />
+        app:layout_constraintStart_toEndOf="@id/previewButton" />
 </androidx.constraintlayout.widget.ConstraintLayout>

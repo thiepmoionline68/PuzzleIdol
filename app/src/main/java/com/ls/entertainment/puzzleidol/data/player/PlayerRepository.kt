@@ -1,7 +1,9 @@
 package com.ls.entertainment.puzzleidol.data.player
 
 import com.ls.entertainment.puzzleidol.data.model.Difficulty
+import com.ls.entertainment.puzzleidol.data.model.HINT_PRICE
 import com.ls.entertainment.puzzleidol.data.model.PlayerState
+import com.ls.entertainment.puzzleidol.data.model.SavedGame
 import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
@@ -9,30 +11,56 @@ import kotlinx.coroutines.flow.combine
 interface PlayerRepository {
     val player: Flow<PlayerState>
     suspend fun setTutorialSeen()
-    suspend fun recordCompletion(pictureId: String, difficulty: Difficulty)
+    suspend fun savedGame(pictureId: String, difficulty: Difficulty): SavedGame?
+    suspend fun saveGame(pictureId: String, difficulty: Difficulty, game: SavedGame)
+
+    /** Charges for a hint and stores the board after it; false, changing nothing, when too poor. */
+    suspend fun buyHint(pictureId: String, difficulty: Difficulty, after: SavedGame): Boolean
+
+    /** Returns the coins earned. */
+    suspend fun recordWin(pictureId: String, difficulty: Difficulty, isDaily: Boolean, today: Long): Int
+    suspend fun unlock(collectionId: String, price: Int): Boolean
 }
 
 class RoomPlayerRepository @Inject constructor(private val dao: PlayerDao) : PlayerRepository {
-    override val player: Flow<PlayerState> = combine(dao.player(), dao.stars()) { row, stars ->
-        PlayerState(
-            coins = row?.coins ?: 0,
-            streakDays = row?.streakDays ?: 0,
-            tutorialSeen = row?.tutorialSeen ?: false,
-            stars = stars
-                .mapNotNull { star ->
-                    Difficulty.entries.find { it.name == star.difficulty }?.let { star.pictureId to it }
-                }
-                .groupBy({ it.first }, { it.second })
-                .mapValues { it.value.toSet() },
-        )
-    }
+    override val player: Flow<PlayerState> =
+        combine(dao.player(), dao.stars(), dao.unlocked()) { row, stars, unlocked ->
+            PlayerState(
+                coins = row?.coins ?: 0,
+                streakDays = row?.streakDays ?: 0,
+                tutorialSeen = row?.tutorialSeen ?: false,
+                stars = stars
+                    .mapNotNull { star ->
+                        Difficulty.entries.find { it.name == star.difficulty }?.let { star.pictureId to it }
+                    }
+                    .groupBy({ it.first }, { it.second })
+                    .mapValues { it.value.toSet() },
+                lastWinDay = row?.lastWinDay ?: 0,
+                lastDailyDay = row?.lastDailyDay ?: 0,
+                unlocked = unlocked.map { it.collectionId }.toSet(),
+            )
+        }
 
     override suspend fun setTutorialSeen() {
         dao.createPlayer(PlayerEntity())
         dao.markTutorialSeen()
     }
 
-    override suspend fun recordCompletion(pictureId: String, difficulty: Difficulty) {
-        dao.addStar(StarEntity(pictureId, difficulty.name))
-    }
+    override suspend fun savedGame(pictureId: String, difficulty: Difficulty): SavedGame? =
+        dao.savedGame(pictureId, difficulty.name)?.let { SavedGame(it.tiles, it.moves) }
+
+    override suspend fun saveGame(pictureId: String, difficulty: Difficulty, game: SavedGame) =
+        dao.saveGame(SavedGameEntity(pictureId, difficulty.name, game.tiles, game.moves))
+
+    override suspend fun buyHint(pictureId: String, difficulty: Difficulty, after: SavedGame): Boolean =
+        dao.buy(HINT_PRICE, SavedGameEntity(pictureId, difficulty.name, after.tiles, after.moves))
+
+    override suspend fun recordWin(
+        pictureId: String,
+        difficulty: Difficulty,
+        isDaily: Boolean,
+        today: Long,
+    ): Int = dao.recordWin(pictureId, difficulty, isDaily, today)
+
+    override suspend fun unlock(collectionId: String, price: Int): Boolean = dao.unlock(collectionId, price)
 }

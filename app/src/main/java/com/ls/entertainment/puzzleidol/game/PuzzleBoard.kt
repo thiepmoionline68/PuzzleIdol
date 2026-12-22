@@ -34,6 +34,13 @@ class PuzzleBoard(val columns: Int, val rows: Int, val tiles: List<Int>) {
         return found
     }
 
+    /** The position [columnStep] right and [rowStep] down, or null when off the board. */
+    fun offset(position: Int, columnStep: Int, rowStep: Int): Int? {
+        val column = column(position) + columnStep
+        val row = row(position) + rowStep
+        return if (column in 0 until columns && row in 0 until rows) row * columns + column else null
+    }
+
     /**
      * Drags the cluster at [from] so that its piece lands on [to]. Pieces in the way move into
      * the cells the cluster left. Null when nothing would move or the cluster leaves the board.

@@ -25,10 +25,24 @@
     <string name="puzzle_board">Bàn ghép</string>
     <string name="image_error">Không tải được ảnh. Kiểm tra mạng rồi thử lại.</string>
     <string name="retry">Thử lại</string>
-    <string name="finish_puzzle">Ghép xong</string>
     <string name="great">TUYỆT VỜI!</string>
     <string name="next_picture">ẢNH TIẾP THEO</string>
-    <string name="view_album">XEM ALBUM</string>
     <string name="your_album">Album của bạn</string>
     <string name="close">Đóng</string>
+    <string name="play_bonus">CHƠI  +30 xu</string>
+    <string name="tap_to_unlock">Chạm để mở</string>
+    <string name="unlock">Mở khoá</string>
+    <string name="cancel">Huỷ</string>
+    <string name="unlock_question">Mở bộ này với %1$d xu?</string>
+    <string name="unlock_missing">Bạn còn thiếu %1$d xu.</string>
+    <string name="moves_format">Lượt: %1$d</string>
+    <string name="show_preview">XEM MẪU</string>
+    <string name="close_preview">Ảnh mẫu, chạm để đóng</string>
+    <string name="hint">GỢI Ý  30 xu</string>
+    <string name="earned_coins">+%1$d xu</string>
+    <string name="back_to_collection">VỀ BỘ SƯU TẬP</string>
+    <string name="back_home">VỀ TRANG CHỦ</string>
+    <string name="difficulty_easy_done">DỄ  3×4   ✓</string>
+    <string name="difficulty_medium_done">VỪA  4×5   ✓</string>
+    <string name="difficulty_hard_done">KHÓ  5×7   ✓</string>
 </resources>

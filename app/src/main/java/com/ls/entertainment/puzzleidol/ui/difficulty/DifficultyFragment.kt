@@ -54,13 +54,25 @@ class DifficultyFragment : Fragment(R.layout.fragment_difficulty) {
             binding.easyButton.isEnabled = true
             binding.mediumButton.isEnabled = true
             binding.hardButton.isEnabled = data.hardUnlocked
-            binding.hardButton.setText(
-                if (data.hardUnlocked) R.string.difficulty_hard else R.string.difficulty_hard_locked
+            // A finished level pays no coins again, so it must not promise any.
+            binding.easyButton.setText(
+                if (Difficulty.EASY in data.done) R.string.difficulty_easy_done else R.string.difficulty_easy
             )
-            binding.stars.contentDescription = getString(R.string.stars_format, data.stars)
+            binding.mediumButton.setText(
+                if (Difficulty.MEDIUM in data.done) R.string.difficulty_medium_done
+                else R.string.difficulty_medium
+            )
+            binding.hardButton.setText(
+                when {
+                    Difficulty.HARD in data.done -> R.string.difficulty_hard_done
+                    data.hardUnlocked -> R.string.difficulty_hard
+                    else -> R.string.difficulty_hard_locked
+                }
+            )
+            binding.stars.contentDescription = getString(R.string.stars_format, data.done.size)
             listOf(binding.star1, binding.star2, binding.star3).forEachIndexed { index, star ->
                 star.setImageResource(
-                    if (index < data.stars) R.drawable.ic_star else R.drawable.ic_star_off
+                    if (index < data.done.size) R.drawable.ic_star else R.drawable.ic_star_off
                 )
             }
         }

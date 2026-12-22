@@ -1,6 +1,8 @@
 package com.ls.entertainment.puzzleidol
 
 import android.content.pm.ActivityInfo
+import android.view.InputDevice
+import android.view.MotionEvent
 import android.view.View
 import androidx.core.os.bundleOf
 import androidx.navigation.fragment.NavHostFragment
@@ -9,6 +11,12 @@ import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.Espresso.pressBack
 import androidx.test.espresso.UiController
 import androidx.test.espresso.ViewAction
+import androidx.test.espresso.action.CoordinatesProvider
+import androidx.test.espresso.action.GeneralClickAction
+import androidx.test.espresso.action.GeneralSwipeAction
+import androidx.test.espresso.action.Press
+import androidx.test.espresso.action.Swipe
+import androidx.test.espresso.action.Tap
 import androidx.test.espresso.action.ViewActions.click
 import androidx.test.espresso.assertion.ViewAssertions.matches
 import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
@@ -18,13 +26,19 @@ import androidx.test.espresso.matcher.ViewMatchers.withContentDescription
 import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.ls.entertainment.puzzleidol.data.model.Difficulty
+import com.ls.entertainment.puzzleidol.data.model.SavedGame
+import com.ls.entertainment.puzzleidol.data.player.PlayerRepository
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
+import javax.inject.Inject
+import kotlinx.coroutines.runBlocking
 import org.hamcrest.Matcher
 import org.hamcrest.Matchers.not
 import org.hamcrest.Matchers.startsWith
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -34,6 +48,12 @@ import org.junit.runner.RunWith
 class NavigationTest {
     @get:Rule
     val hilt = HiltAndroidRule(this)
+
+    @Inject
+    lateinit var player: PlayerRepository
+
+    @Before
+    fun inject() = hilt.inject()
 
     @Test
     fun firstRun_tutorialThenHome_nothingBehindHome() {
@@ -88,19 +108,74 @@ class NavigationTest {
     }
 
     @Test
+    fun draggingAPiece_swapsIt_andTheBoardIsThereAfterLeaving() {
+        ActivityScenario.launch(MainActivity::class.java).use {
+            tap(R.id.startButton)
+            tap(withText("Áo dài"))
+            tap(withContentDescription(startsWith("Nắng chiều")))
+            runBlocking {
+                player.saveGame("aodai_01", Difficulty.EASY, SavedGame("11,10,9,8,7,6,5,4,3,2,1,0", 0))
+            }
+            tap(R.id.easyButton)
+            await(withText("Lượt: 0"))
+            onView(withId(R.id.puzzle)).perform(
+                GeneralSwipeAction(Swipe.SLOW, cell(0), cell(2), Press.FINGER)
+            )
+            await(withText("Lượt: 1"))
+            pressBack()
+            tap(R.id.easyButton)
+            await(withText("Lượt: 1"))
+            val saved = runBlocking { player.savedGame("aodai_01", Difficulty.EASY) }
+            assertEquals("9,10,11,8,7,6,5,4,3,2,1,0", saved?.tiles)
+        }
+    }
+
+    @Test
+    fun lockedCollection_withoutCoins_saysHowManyAreMissing() {
+        ActivityScenario.launch(MainActivity::class.java).use {
+            tap(R.id.startButton)
+            tap(withText("Giữa thiên nhiên"))
+            await(withText("Bạn còn thiếu 300 xu."))
+        }
+    }
+
+    @Test
     fun gameFlow_backFromComplete_returnsToDifficulty() {
         ActivityScenario.launch(MainActivity::class.java).use {
             tap(R.id.startButton)
             tap(withText("Áo dài"))
             tap(withContentDescription(startsWith("Nắng chiều")))
+            runBlocking {
+                player.saveGame("aodai_01", Difficulty.EASY, SavedGame("1,0,2,3,4,5,6,7,8,9,10,11", 3))
+            }
             tap(R.id.easyButton)
-            tap(R.id.finishButton)
+            await(withText("Lượt: 3"))
+            // tap the two swapped pieces
+            onView(withId(R.id.puzzle)).perform(tapCell(0))
+            onView(withId(R.id.puzzle)).perform(tapCell(1))
             await(R.id.completeRoot)
             pressBack()
             await(R.id.difficultyRoot)
         }
     }
 }
+
+/** The middle of a cell on a 3x4 board. */
+private fun cell(position: Int) = CoordinatesProvider { view ->
+    val origin = IntArray(2).also(view::getLocationOnScreen)
+    floatArrayOf(
+        origin[0] + view.width * (position % 3 + 0.5f) / 3,
+        origin[1] + view.height * (position / 3 + 0.5f) / 4,
+    )
+}
+
+private fun tapCell(position: Int): ViewAction = GeneralClickAction(
+    Tap.SINGLE,
+    cell(position),
+    Press.FINGER,
+    InputDevice.SOURCE_UNKNOWN,
+    MotionEvent.BUTTON_PRIMARY,
+)
 
 /** Both clicks land before the screen changes, like a very fast double tap. */
 private val clickTwiceAtOnce = object : ViewAction {

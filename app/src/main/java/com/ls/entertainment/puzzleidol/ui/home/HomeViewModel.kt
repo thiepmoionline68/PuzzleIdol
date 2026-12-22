@@ -4,21 +4,25 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ls.entertainment.puzzleidol.data.catalog.CatalogRepository
 import com.ls.entertainment.puzzleidol.data.model.Picture
+import com.ls.entertainment.puzzleidol.data.model.epochDay
+import com.ls.entertainment.puzzleidol.data.model.streakOn
 import com.ls.entertainment.puzzleidol.data.player.PlayerRepository
 import com.ls.entertainment.puzzleidol.ui.common.UiState
 import dagger.hilt.android.lifecycle.HiltViewModel
-import java.util.TimeZone
 import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
 data class HomeData(
     val coins: Int,
     val streakDays: Int,
     val daily: Picture?,
+    /** True while today's bonus has not been collected. */
+    val dailyBonus: Boolean,
     val collections: List<CollectionCard>,
 )
 
@@ -29,19 +33,22 @@ data class CollectionCard(
     val done: Int,
     val total: Int,
     val unlockPrice: Int,
+    val locked: Boolean,
 )
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
     catalog: CatalogRepository,
-    player: PlayerRepository,
+    private val player: PlayerRepository,
 ) : ViewModel() {
     val uiState: StateFlow<UiState<HomeData>> =
         combine(catalog.catalog, player.player) { current, state ->
+            val today = epochDay()
             val data = HomeData(
                 coins = state.coins,
-                streakDays = state.streakDays,
-                daily = dailyPicture(current, today()),
+                streakDays = state.streakOn(today),
+                daily = dailyPicture(current, today),
+                dailyBonus = state.lastDailyDay != today,
                 collections = current.collections.map { c ->
                     CollectionCard(
                         id = c.id,
@@ -50,6 +57,7 @@ class HomeViewModel @Inject constructor(
                         done = c.pictures.count { it.id in state.stars },
                         total = c.pictures.size,
                         unlockPrice = c.unlockPrice,
+                        locked = c.unlockPrice > 0 && c.id !in state.unlocked,
                     )
                 },
             )
@@ -58,9 +66,7 @@ class HomeViewModel @Inject constructor(
             .catch { emit(UiState.Error) }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), UiState.Loading)
 
-    // java.time needs API 26; minSdk is 24.
-    private fun today(): Long {
-        val now = System.currentTimeMillis()
-        return (now + TimeZone.getDefault().getOffset(now)) / 86_400_000
+    fun unlock(collectionId: String, price: Int) {
+        viewModelScope.launch { player.unlock(collectionId, price) }
     }
 }

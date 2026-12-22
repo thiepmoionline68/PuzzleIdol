@@ -4,6 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ls.entertainment.puzzleidol.data.catalog.CatalogRepository
+import com.ls.entertainment.puzzleidol.data.model.Difficulty
 import com.ls.entertainment.puzzleidol.data.player.PlayerRepository
 import com.ls.entertainment.puzzleidol.ui.common.UiState
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -14,7 +15,7 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 
-data class DifficultyData(val imageUrl: String, val stars: Int, val hardUnlocked: Boolean)
+data class DifficultyData(val imageUrl: String, val done: Set<Difficulty>, val hardUnlocked: Boolean)
 
 @HiltViewModel
 class DifficultyViewModel @Inject constructor(
@@ -30,7 +31,7 @@ class DifficultyViewModel @Inject constructor(
             UiState.Success(
                 DifficultyData(
                     imageUrl = picture.imageUrl,
-                    stars = state.stars[pictureId]?.size ?: 0,
+                    done = state.stars[pictureId].orEmpty(),
                     hardUnlocked = state.hardUnlocked,
                 )
             )

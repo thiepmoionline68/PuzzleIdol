@@ -14,12 +14,11 @@
         android:layout_width="match_parent"
         android:layout_height="80dp">
 
-        <com.google.android.material.imageview.ShapeableImageView
+        <com.ls.entertainment.puzzleidol.ui.common.CoverImageView
             android:id="@+id/cover"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:importantForAccessibility="no"
-            android:scaleType="centerCrop"
             app:shapeAppearanceOverlay="@style/ShapeAppearance.PuzzleIdol.Picture" />
 
         <LinearLayout
@@ -87,7 +86,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:text="@string/locked"
+        android:text="@string/tap_to_unlock"
         android:textColor="@color/text_muted"
         android:textSize="12sp"
         android:visibility="gone" />

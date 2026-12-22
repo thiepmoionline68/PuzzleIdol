@@ -11,6 +11,7 @@ import com.ls.entertainment.puzzleidol.ui.common.UiState
 import com.ls.entertainment.puzzleidol.ui.common.applySystemBarsPadding
 import com.ls.entertainment.puzzleidol.ui.common.collectWhenStarted
 import com.ls.entertainment.puzzleidol.ui.common.navigateSafely
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -22,8 +23,10 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         val binding = FragmentHomeBinding.bind(view)
         binding.root.applySystemBarsPadding()
 
+        var coins = 0
         val adapter = CollectionCardAdapter { card ->
-            navigateSafely(HomeFragmentDirections.actionHomeToCollection(card.id))
+            if (card.locked) confirmUnlock(card, coins)
+            else navigateSafely(HomeFragmentDirections.actionHomeToCollection(card.id))
         }
         binding.collectionList.adapter = adapter
         binding.albumButton.setOnClickListener {
@@ -35,6 +38,8 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
 
         collectWhenStarted(viewModel.uiState) { state ->
             val data = (state as? UiState.Success)?.data ?: return@collectWhenStarted
+            coins = data.coins
+            binding.dailyButton.setText(if (data.dailyBonus) R.string.play_bonus else R.string.play)
             binding.coinChip.coinText.text = data.coins.toString()
             binding.streakChip.streakText.text = getString(R.string.streak_days, data.streakDays)
             adapter.submitList(data.collections)
@@ -48,5 +53,18 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                 }
             }
         }
+    }
+
+    private fun confirmUnlock(card: CollectionCard, coins: Int) {
+        val dialog = MaterialAlertDialogBuilder(requireContext()).setTitle(card.title)
+        if (coins >= card.unlockPrice) {
+            dialog.setMessage(getString(R.string.unlock_question, card.unlockPrice))
+                .setPositiveButton(R.string.unlock) { _, _ -> viewModel.unlock(card.id, card.unlockPrice) }
+                .setNegativeButton(R.string.cancel, null)
+        } else {
+            dialog.setMessage(getString(R.string.unlock_missing, card.unlockPrice - coins))
+                .setPositiveButton(R.string.close, null)
+        }
+        dialog.show()
     }
 }

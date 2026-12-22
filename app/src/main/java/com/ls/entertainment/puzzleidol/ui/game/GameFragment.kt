@@ -26,19 +26,28 @@ class GameFragment : Fragment(R.layout.fragment_game) {
         val binding = FragmentGameBinding.bind(view)
         binding.root.applySystemBarsPadding()
         binding.backButton.setOnClickListener { findNavController().navigateUp() }
-        binding.finishButton.setOnClickListener {
-            navigateSafely(
-                GameFragmentDirections.actionGameToComplete(args.pictureId, args.difficulty)
-            )
-        }
         binding.retryButton.setOnClickListener { viewModel.retry() }
-        binding.board.doOnLayout { viewModel.load(it.width, it.height) }
+        binding.puzzle.onMove = viewModel::move
+        binding.hintButton.setOnClickListener { viewModel.hint() }
+        binding.previewButton.setOnClickListener { binding.preview.isVisible = true }
+        binding.preview.setOnClickListener { binding.preview.isVisible = false }
+        binding.board.doOnLayout {
+            viewModel.load(binding.puzzle.width, binding.puzzle.height)
+        }
 
         collectWhenStarted(viewModel.uiState) { state ->
             binding.loading.isVisible = state is UiState.Loading
             binding.errorPanel.isVisible = state is UiState.Error
-            binding.finishButton.isEnabled = state is UiState.Success
-            binding.picture.setImageBitmap((state as? UiState.Success)?.data)
+            val game = (state as? UiState.Success)?.data
+            binding.puzzle.show(game?.image, game?.board)
+            binding.preview.setImageBitmap(game?.image)
+            binding.moves.text = getString(R.string.moves_format, game?.moves ?: 0)
+            binding.previewButton.isEnabled = game != null
+            binding.hintButton.isEnabled = game?.canHint == true
+            val earned = game?.earned ?: return@collectWhenStarted
+            navigateSafely(
+                GameFragmentDirections.actionGameToComplete(args.pictureId, args.difficulty, earned)
+            )
         }
     }
 }

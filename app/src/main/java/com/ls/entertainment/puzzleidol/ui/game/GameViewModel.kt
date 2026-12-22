@@ -6,41 +6,92 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ls.entertainment.puzzleidol.data.catalog.CatalogRepository
 import com.ls.entertainment.puzzleidol.data.image.ImageRepository
+import com.ls.entertainment.puzzleidol.data.model.Catalog
+import com.ls.entertainment.puzzleidol.data.model.Difficulty
+import com.ls.entertainment.puzzleidol.data.model.HINT_PRICE
+import com.ls.entertainment.puzzleidol.data.model.SavedGame
+import com.ls.entertainment.puzzleidol.data.model.epochDay
+import com.ls.entertainment.puzzleidol.data.player.PlayerRepository
+import com.ls.entertainment.puzzleidol.game.PuzzleBoard
 import com.ls.entertainment.puzzleidol.ui.common.UiState
+import com.ls.entertainment.puzzleidol.ui.home.dailyPicture
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+
+data class GameState(
+    val image: Bitmap,
+    val board: PuzzleBoard,
+    val moves: Int,
+    val canHint: Boolean,
+    /** Set once the puzzle is solved and the reward is stored. */
+    val earned: Int?,
+)
+
+private data class Session(
+    val image: Bitmap,
+    val board: PuzzleBoard,
+    val moves: Int,
+    val catalog: Catalog,
+    val buyingHint: Boolean = false,
+    val earned: Int? = null,
+)
 
 @HiltViewModel
 class GameViewModel @Inject constructor(
     savedState: SavedStateHandle,
     private val catalog: CatalogRepository,
     private val images: ImageRepository,
+    private val player: PlayerRepository,
 ) : ViewModel() {
     private val pictureId: String = checkNotNull(savedState["pictureId"])
-    private val state = MutableStateFlow<UiState<Bitmap>>(UiState.Loading)
-    val uiState: StateFlow<UiState<Bitmap>> = state.asStateFlow()
+    private val difficulty: Difficulty = checkNotNull(savedState["difficulty"])
+    private val session = MutableStateFlow<UiState<Session>>(UiState.Loading)
 
+    val uiState: StateFlow<UiState<GameState>> =
+        combine(session, player.player) { current, state ->
+            when (current) {
+                UiState.Loading -> UiState.Loading
+                UiState.Error -> UiState.Error
+                is UiState.Success -> with(current.data) {
+                    UiState.Success(
+                        GameState(
+                            image, board, moves,
+                            canHint = !board.isSolved && !buyingHint && state.coins >= HINT_PRICE,
+                            earned = earned,
+                        )
+                    )
+                }
+            }
+        }.stateIn(viewModelScope, SharingStarted.Eagerly, UiState.Loading)
+
+    /** Keeps writes in the order the moves were made. */
+    private val writes = Mutex()
     private var job: Job? = null
     private var boardWidth = 0
     private var boardHeight = 0
 
     fun load(maxWidth: Int, maxHeight: Int) {
+        if (maxWidth <= 0 || maxHeight <= 0) return
         boardWidth = maxWidth
         boardHeight = maxHeight
-        if (state.value is UiState.Success || job?.isActive == true) return
-        state.value = UiState.Loading
+        if (session.value is UiState.Success || job?.isActive == true) return
+        session.value = UiState.Loading
         job = viewModelScope.launch {
-            state.value = try {
-                val picture = catalog.catalog.first().picture(pictureId)
-                val bitmap = picture?.let { images.load(it.imageUrl, boardWidth, boardHeight) }
-                if (bitmap == null) UiState.Error else UiState.Success(bitmap)
+            session.value = try {
+                start()?.let { UiState.Success(it) } ?: UiState.Error
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
@@ -49,5 +100,58 @@ class GameViewModel @Inject constructor(
         }
     }
 
+    private suspend fun start(): Session? {
+        val current = catalog.catalog.first()
+        val picture = current.picture(pictureId) ?: return null
+        val image = images.load(picture.imageUrl, boardWidth, boardHeight) ?: return null
+        val saved = player.savedGame(pictureId, difficulty)
+        val restored = saved?.let { PuzzleBoard.restore(difficulty.columns, difficulty.rows, it.tiles) }
+            ?.takeUnless { it.isSolved }
+        return Session(
+            image = image,
+            board = restored ?: PuzzleBoard.shuffled(difficulty.columns, difficulty.rows),
+            moves = if (restored != null) saved.moves else 0,
+            catalog = current,
+        )
+    }
+
     fun retry() = load(boardWidth, boardHeight)
+
+    private fun playing(): Session? =
+        (session.value as? UiState.Success)?.data?.takeUnless { it.board.isSolved || it.buyingHint }
+
+    fun move(from: Int, to: Int) {
+        val current = playing() ?: return
+        val next = current.board.move(from, to) ?: return
+        val updated = current.copy(board = next, moves = current.moves + 1)
+        session.value = UiState.Success(updated)
+        write {
+            if (next.isSolved) finish(updated)
+            else player.saveGame(pictureId, difficulty, SavedGame(next.save(), updated.moves))
+        }
+    }
+
+    fun hint() {
+        val current = playing() ?: return
+        val next = current.board.hint() ?: return
+        session.value = UiState.Success(current.copy(buyingHint = true))
+        write {
+            val paid = player.buyHint(pictureId, difficulty, SavedGame(next.save(), current.moves))
+            val updated = current.copy(board = if (paid) next else current.board)
+            session.value = UiState.Success(updated)
+            if (paid && next.isSolved) finish(updated)
+        }
+    }
+
+    private suspend fun finish(solved: Session) {
+        val today = epochDay()
+        val daily = dailyPicture(solved.catalog, today)?.id == pictureId
+        val earned = player.recordWin(pictureId, difficulty, daily, today)
+        session.update { UiState.Success(solved.copy(earned = earned)) }
+    }
+
+    // Leaving the screen must not lose a move or a reward that is already on screen.
+    private fun write(block: suspend () -> Unit) {
+        viewModelScope.launch(NonCancellable) { writes.withLock { block() } }
+    }
 }

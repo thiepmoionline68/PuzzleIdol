@@ -2,6 +2,7 @@ package com.ls.entertainment.puzzleidol.ui.game
 
 import android.graphics.Bitmap
 import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.viewModelScope
 import androidx.room3.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import androidx.test.core.app.ApplicationProvider
@@ -17,8 +18,10 @@ import com.ls.entertainment.puzzleidol.data.player.PlayerDatabase
 import com.ls.entertainment.puzzleidol.data.player.RoomPlayerRepository
 import com.ls.entertainment.puzzleidol.ui.common.UiState
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
@@ -57,13 +60,19 @@ class GameViewModelTest {
     // EASY is 3x4; only the first two pieces are swapped.
     private val almostSolved = SavedGame("1,0,2,3,4,5,6,7,8,9,10,11", 7)
 
+    private val viewModels = mutableListOf<GameViewModel>()
+
     @After
-    fun close() = database.close()
+    fun close() {
+        // They observe the database until cancelled, and crash if it closes first.
+        runBlocking { viewModels.forEach { it.viewModelScope.coroutineContext.job.cancelAndJoin() } }
+        database.close()
+    }
 
     private fun viewModel(id: String = "a") = GameViewModel(
         SavedStateHandle(mapOf("pictureId" to id, "difficulty" to Difficulty.EASY)),
         catalog, images, player,
-    )
+    ).also { viewModels += it }
 
     private suspend fun onMain(block: () -> Unit) = withContext(Dispatchers.Main) { block() }
 

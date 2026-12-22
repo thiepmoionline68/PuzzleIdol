@@ -14,7 +14,9 @@ import com.ls.entertainment.puzzleidol.databinding.FragmentDifficultyBinding
 import com.ls.entertainment.puzzleidol.ui.common.UiState
 import com.ls.entertainment.puzzleidol.ui.common.applySystemBarsPadding
 import com.ls.entertainment.puzzleidol.ui.common.collectWhenStarted
+import com.ls.entertainment.puzzleidol.ui.common.contentReady
 import com.ls.entertainment.puzzleidol.ui.common.navigateSafely
+import com.ls.entertainment.puzzleidol.ui.common.waitForContent
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -26,6 +28,7 @@ class DifficultyFragment : Fragment(R.layout.fragment_difficulty) {
         super.onViewCreated(view, savedInstanceState)
         val binding = FragmentDifficultyBinding.bind(view)
         binding.root.applySystemBarsPadding()
+        waitForContent()
         binding.backButton.setOnClickListener { findNavController().navigateUp() }
 
         val buttons = mapOf(
@@ -50,7 +53,7 @@ class DifficultyFragment : Fragment(R.layout.fragment_difficulty) {
                 binding.picture.setImageDrawable(null)
                 return@collectWhenStarted
             }
-            binding.picture.loadPicture(data.imageUrl)
+            binding.picture.loadPicture(data.imageUrl) { contentReady() }
             binding.easyButton.isEnabled = true
             binding.mediumButton.isEnabled = true
             binding.hardButton.isEnabled = data.hardUnlocked

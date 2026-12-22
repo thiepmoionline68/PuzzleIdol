@@ -15,8 +15,10 @@ import com.ls.entertainment.puzzleidol.ui.common.PictureCardAdapter
 import com.ls.entertainment.puzzleidol.ui.common.UiState
 import com.ls.entertainment.puzzleidol.ui.common.applySystemBarsPadding
 import com.ls.entertainment.puzzleidol.ui.common.collectWhenStarted
+import com.ls.entertainment.puzzleidol.ui.common.contentReady
 import com.ls.entertainment.puzzleidol.ui.common.loadPicture
 import com.ls.entertainment.puzzleidol.ui.common.navigateSafely
+import com.ls.entertainment.puzzleidol.ui.common.waitForContent
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -27,6 +29,7 @@ class AlbumFragment : Fragment(R.layout.fragment_album) {
         super.onViewCreated(view, savedInstanceState)
         val binding = FragmentAlbumBinding.bind(view)
         binding.root.applySystemBarsPadding()
+        waitForContent()
         binding.backButton.setOnClickListener { findNavController().navigateUp() }
         val adapter = PictureCardAdapter { picture ->
             navigateSafely(AlbumFragmentDirections.actionAlbumToDifficulty(picture.id))
@@ -44,7 +47,7 @@ class AlbumFragment : Fragment(R.layout.fragment_album) {
                 if (data.earnedBadges == 0) getString(R.string.album_no_badge, data.pictures.size)
                 else getString(R.string.album_summary, data.pictures.size, data.earnedBadges)
             showBadges(binding.badges, data.badges)
-            adapter.submitList(data.pictures)
+            adapter.submitList(data.pictures) { contentReady() }
         }
     }
 

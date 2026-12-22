@@ -10,7 +10,9 @@ import com.ls.entertainment.puzzleidol.databinding.FragmentHomeBinding
 import com.ls.entertainment.puzzleidol.ui.common.UiState
 import com.ls.entertainment.puzzleidol.ui.common.applySystemBarsPadding
 import com.ls.entertainment.puzzleidol.ui.common.collectWhenStarted
+import com.ls.entertainment.puzzleidol.ui.common.contentReady
 import com.ls.entertainment.puzzleidol.ui.common.navigateSafely
+import com.ls.entertainment.puzzleidol.ui.common.waitForContent
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -22,6 +24,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         super.onViewCreated(view, savedInstanceState)
         val binding = FragmentHomeBinding.bind(view)
         binding.root.applySystemBarsPadding()
+        waitForContent()
 
         var coins = 0
         val adapter = CollectionCardAdapter { card ->
@@ -42,7 +45,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             binding.dailyButton.setText(if (data.dailyBonus) R.string.play_bonus else R.string.play)
             binding.coinChip.coinText.text = data.coins.toString()
             binding.streakChip.streakText.text = getString(R.string.streak_days, data.streakDays)
-            adapter.submitList(data.collections)
+            adapter.submitList(data.collections) { contentReady() }
             val daily = data.daily
             binding.dailyCard.visibility = if (daily == null) View.GONE else View.VISIBLE
             if (daily != null) {

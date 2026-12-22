@@ -12,7 +12,9 @@ import com.ls.entertainment.puzzleidol.ui.common.PictureCardAdapter
 import com.ls.entertainment.puzzleidol.ui.common.UiState
 import com.ls.entertainment.puzzleidol.ui.common.applySystemBarsPadding
 import com.ls.entertainment.puzzleidol.ui.common.collectWhenStarted
+import com.ls.entertainment.puzzleidol.ui.common.contentReady
 import com.ls.entertainment.puzzleidol.ui.common.navigateSafely
+import com.ls.entertainment.puzzleidol.ui.common.waitForContent
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -23,6 +25,7 @@ class CollectionFragment : Fragment(R.layout.fragment_collection) {
         super.onViewCreated(view, savedInstanceState)
         val binding = FragmentCollectionBinding.bind(view)
         binding.root.applySystemBarsPadding()
+        waitForContent()
         binding.backButton.setOnClickListener { findNavController().navigateUp() }
 
         val adapter = PictureCardAdapter { picture ->
@@ -38,7 +41,7 @@ class CollectionFragment : Fragment(R.layout.fragment_collection) {
             binding.progress.progress = data.done
             binding.progressText.text =
                 getString(R.string.progress_format, data.done, data.pictures.size)
-            adapter.submitList(data.pictures)
+            adapter.submitList(data.pictures) { contentReady() }
         }
     }
 }

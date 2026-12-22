@@ -4,4 +4,6 @@
     <dimen name="screen_padding">16dp</dimen>
     <dimen name="touch_target">48dp</dimen>
     <dimen name="picture_radius">14dp</dimen>
+    <dimen name="screen_slide">56dp</dimen>
+    <dimen name="screen_slide_back">-56dp</dimen>
 </resources>

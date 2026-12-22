@@ -12,8 +12,10 @@ import com.ls.entertainment.puzzleidol.databinding.FragmentCompleteBinding
 import com.ls.entertainment.puzzleidol.ui.common.UiState
 import com.ls.entertainment.puzzleidol.ui.common.applySystemBarsPadding
 import com.ls.entertainment.puzzleidol.ui.common.collectWhenStarted
+import com.ls.entertainment.puzzleidol.ui.common.contentReady
 import com.ls.entertainment.puzzleidol.ui.common.loadPicture
 import com.ls.entertainment.puzzleidol.ui.common.navigateSafely
+import com.ls.entertainment.puzzleidol.ui.common.waitForContent
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -25,6 +27,7 @@ class CompleteFragment : Fragment(R.layout.fragment_complete) {
         super.onViewCreated(view, savedInstanceState)
         val binding = FragmentCompleteBinding.bind(view)
         binding.root.applySystemBarsPadding()
+        waitForContent()
         binding.earned.isVisible = args.earned > 0
         binding.earned.text = getString(R.string.earned_coins, args.earned)
         binding.nextButton.isEnabled = false
@@ -42,7 +45,7 @@ class CompleteFragment : Fragment(R.layout.fragment_complete) {
                 }
                 return@collectWhenStarted
             }
-            binding.picture.loadPicture(data.imageUrl)
+            binding.picture.loadPicture(data.imageUrl) { contentReady() }
             binding.title.text = data.title
             binding.story.text = data.story
             binding.stars.contentDescription = getString(R.string.stars_format, data.stars)

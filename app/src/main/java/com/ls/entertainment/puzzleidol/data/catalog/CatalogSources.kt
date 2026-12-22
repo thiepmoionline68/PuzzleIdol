@@ -16,11 +16,6 @@ interface DefaultCatalogSource {
     suspend fun read(): String
 }
 
-class NoRemoteCatalogSource @Inject constructor() : RemoteCatalogSource {
-    override fun current(): String? = null
-    override suspend fun refresh() = Unit
-}
-
 class AssetCatalogSource @Inject constructor(
     @ApplicationContext private val context: Context,
 ) : DefaultCatalogSource {

@@ -4,10 +4,12 @@ import com.ls.entertainment.puzzleidol.data.model.Catalog
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.withContext
 
 interface CatalogRepository {
     val catalog: Flow<Catalog>
@@ -36,9 +38,10 @@ class DefaultCatalogRepository @Inject constructor(
         state.value = load()
     }
 
-    private suspend fun load(): Catalog =
+    private suspend fun load(): Catalog = withContext(Dispatchers.Default) {
         remote.current()?.let { parseCatalog(it, allowAssetUrls = false) }
             ?: requireNotNull(parseCatalog(default.read(), allowAssetUrls = true)) {
                 "catalog_default.json is unusable"
             }
+    }
 }

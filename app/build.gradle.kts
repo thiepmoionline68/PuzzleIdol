@@ -7,6 +7,12 @@ plugins {
     alias(libs.plugins.navigation.safeargs)
 }
 
+// Without the Firebase config file the app still builds and runs on the bundled catalog.
+if (file("google-services.json").exists()) {
+    apply(plugin = libs.plugins.google.services.get().pluginId)
+    apply(plugin = libs.plugins.crashlytics.get().pluginId)
+}
+
 android {
     namespace = "com.ls.entertainment.puzzleidol"
     compileSdk {

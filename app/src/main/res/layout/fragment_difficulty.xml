@@ -5,32 +5,111 @@
     android:layout_height="match_parent"
     android:background="@drawable/bg_screen">
 
-    <LinearLayout
+    <ImageButton
+        android:id="@+id/backButton"
+        style="@style/Widget.PuzzleIdol.BackButton"
+        android:layout_margin="@dimen/screen_padding"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/picture"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="@dimen/screen_padding"
+        android:layout_height="0dp"
+        android:layout_marginVertical="12dp"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        app:layout_constraintBottom_toTopOf="@id/sheet"
+        app:layout_constraintDimensionRatio="3:4"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/backButton"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.PuzzleIdol.Picture" />
+
+    <ScrollView
+        android:id="@+id/sheet"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_sheet"
+        app:layout_constrainedHeight="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHeight_max="420dp"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintWidth_max="@dimen/content_max_width">
 
-        <ImageButton
-            android:id="@+id/backButton"
-            style="@style/Widget.PuzzleIdol.BackButton" />
-
-        <TextView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="24dp"
-            android:gravity="center"
-            android:text="@string/choose_difficulty"
-            android:textAppearance="@style/TextAppearance.PuzzleIdol.Title" />
+            android:orientation="vertical"
+            android:paddingHorizontal="30dp"
+            android:paddingVertical="20dp">
 
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/easyButton"
-            style="@style/Widget.PuzzleIdol.Button.Green"
-            android:layout_marginBottom="12dp"
-            android:text="@string/difficulty_easy" />
-    </LinearLayout>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/baloo2_extrabold"
+                android:gravity="center"
+                android:text="@string/choose_difficulty"
+                android:textColor="@color/text_primary"
+                android:textSize="24sp" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/easyButton"
+                style="@style/Widget.PuzzleIdol.Button.Green"
+                android:layout_marginTop="14dp"
+                android:text="@string/difficulty_easy" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/mediumButton"
+                style="@style/Widget.PuzzleIdol.Button.Blue"
+                android:layout_marginTop="14dp"
+                android:text="@string/difficulty_medium" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/hardButton"
+                style="@style/Widget.PuzzleIdol.Button.Orange"
+                android:layout_marginTop="14dp"
+                android:text="@string/difficulty_hard" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center"
+                android:text="@string/star_rule"
+                android:textColor="@color/text_muted"
+                android:textSize="14sp" />
+
+            <LinearLayout
+                android:id="@+id/stars"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/star1"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_marginHorizontal="2dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_star_off" />
+                <ImageView
+                    android:id="@+id/star2"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_marginHorizontal="2dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_star_off" />
+                <ImageView
+                    android:id="@+id/star3"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_marginHorizontal="2dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_star_off" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

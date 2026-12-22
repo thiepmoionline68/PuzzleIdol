@@ -3,26 +3,59 @@ package com.ls.entertainment.puzzleidol.ui.difficulty
 import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
+import coil3.load
 import com.ls.entertainment.puzzleidol.R
 import com.ls.entertainment.puzzleidol.data.model.Difficulty
 import com.ls.entertainment.puzzleidol.databinding.FragmentDifficultyBinding
+import com.ls.entertainment.puzzleidol.ui.common.UiState
 import com.ls.entertainment.puzzleidol.ui.common.applySystemBarsPadding
+import com.ls.entertainment.puzzleidol.ui.common.collectWhenStarted
 import com.ls.entertainment.puzzleidol.ui.common.navigateSafely
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class DifficultyFragment : Fragment(R.layout.fragment_difficulty) {
     private val args: DifficultyFragmentArgs by navArgs()
+    private val viewModel: DifficultyViewModel by viewModels()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         val binding = FragmentDifficultyBinding.bind(view)
         binding.root.applySystemBarsPadding()
         binding.backButton.setOnClickListener { findNavController().navigateUp() }
-        binding.easyButton.setOnClickListener {
-            navigateSafely(
-                DifficultyFragmentDirections.actionDifficultyToGame(args.pictureId, Difficulty.EASY)
+
+        val buttons = mapOf(
+            binding.easyButton to Difficulty.EASY,
+            binding.mediumButton to Difficulty.MEDIUM,
+            binding.hardButton to Difficulty.HARD,
+        )
+        buttons.forEach { (button, difficulty) ->
+            button.isEnabled = false
+            button.setOnClickListener {
+                navigateSafely(
+                    DifficultyFragmentDirections.actionDifficultyToGame(args.pictureId, difficulty)
+                )
+            }
+        }
+
+        collectWhenStarted(viewModel.uiState) { state ->
+            val data = (state as? UiState.Success)?.data ?: return@collectWhenStarted
+            binding.picture.load(data.imageUrl)
+            binding.easyButton.isEnabled = true
+            binding.mediumButton.isEnabled = true
+            binding.hardButton.isEnabled = data.hardUnlocked
+            binding.hardButton.setText(
+                if (data.hardUnlocked) R.string.difficulty_hard else R.string.difficulty_hard_locked
             )
+            binding.stars.contentDescription = getString(R.string.stars_format, data.stars)
+            listOf(binding.star1, binding.star2, binding.star3).forEachIndexed { index, star ->
+                star.setImageResource(
+                    if (index < data.stars) R.drawable.ic_star else R.drawable.ic_star_off
+                )
+            }
         }
     }
 }

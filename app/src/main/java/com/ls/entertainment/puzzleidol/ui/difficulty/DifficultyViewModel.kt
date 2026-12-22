@@ -1,0 +1,40 @@
+package com.ls.entertainment.puzzleidol.ui.difficulty
+
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.ls.entertainment.puzzleidol.data.catalog.CatalogRepository
+import com.ls.entertainment.puzzleidol.data.player.PlayerRepository
+import com.ls.entertainment.puzzleidol.ui.common.UiState
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
+
+data class DifficultyData(val imageUrl: String, val stars: Int, val hardUnlocked: Boolean)
+
+@HiltViewModel
+class DifficultyViewModel @Inject constructor(
+    savedState: SavedStateHandle,
+    catalog: CatalogRepository,
+    player: PlayerRepository,
+) : ViewModel() {
+    private val pictureId: String = checkNotNull(savedState["pictureId"])
+
+    val uiState: StateFlow<UiState<DifficultyData>> =
+        combine(catalog.catalog, player.player) { current, state ->
+            val picture = current.picture(pictureId) ?: return@combine UiState.Error
+            UiState.Success(
+                DifficultyData(
+                    imageUrl = picture.imageUrl,
+                    stars = state.stars[pictureId]?.size ?: 0,
+                    hardUnlocked = state.hardUnlocked,
+                )
+            )
+        }
+            .catch { emit(UiState.Error) }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), UiState.Loading)
+}

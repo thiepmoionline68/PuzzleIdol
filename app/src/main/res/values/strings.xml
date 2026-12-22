@@ -18,7 +18,13 @@
     <string name="streak">Chuỗi ngày</string>
     <string name="choose_difficulty">Chọn độ khó</string>
     <string name="difficulty_easy">DỄ  3×4   +10 xu</string>
-    <string name="playing">Đang chơi</string>
+    <string name="difficulty_medium">VỪA  4×5   +20 xu</string>
+    <string name="difficulty_hard">KHÓ  5×7   +35 xu</string>
+    <string name="difficulty_hard_locked">KHÓ  5×7  (xong 5 ảnh)</string>
+    <string name="star_rule">Mỗi mức hoàn thành được 1 sao</string>
+    <string name="puzzle_board">Bàn ghép</string>
+    <string name="image_error">Không tải được ảnh. Kiểm tra mạng rồi thử lại.</string>
+    <string name="retry">Thử lại</string>
     <string name="finish_puzzle">Ghép xong</string>
     <string name="great">TUYỆT VỜI!</string>
     <string name="next_picture">ẢNH TIẾP THEO</string>

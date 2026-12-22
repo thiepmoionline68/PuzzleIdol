@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="@dimen/touch_target"
+    android:background="@drawable/bg_chip"
+    android:gravity="center_vertical"
+    android:minWidth="104dp"
+    android:orientation="horizontal"
+    android:paddingStart="8dp"
+    android:paddingEnd="14dp"
+    android:paddingBottom="3dp">
+
+    <ImageView
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:contentDescription="@string/coins"
+        android:src="@drawable/ic_coin" />
+
+    <TextView
+        android:id="@+id/coinText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:fontFamily="@font/baloo2_extrabold"
+        android:textColor="@color/text_primary"
+        android:textSize="16sp" />
+</LinearLayout>

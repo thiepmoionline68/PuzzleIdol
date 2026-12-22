@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="content_max_width">600dp</dimen>
+    <dimen name="screen_padding">16dp</dimen>
+    <dimen name="touch_target">48dp</dimen>
+    <dimen name="card_radius">20dp</dimen>
+    <dimen name="picture_radius">14dp</dimen>
+</resources>

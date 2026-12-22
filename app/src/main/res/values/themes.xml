@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.PuzzleIdol" parent="Theme.Material3.Light.NoActionBar" />
+    <style name="Theme.PuzzleIdol" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/nav_active</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="android:fontFamily">@font/baloo2_semibold</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
 </resources>

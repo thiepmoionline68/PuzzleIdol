@@ -17,6 +17,7 @@ import com.ls.entertainment.puzzleidol.ui.common.collectWhenStarted
 import com.ls.entertainment.puzzleidol.ui.common.contentReady
 import com.ls.entertainment.puzzleidol.ui.common.navigateSafely
 import com.ls.entertainment.puzzleidol.ui.common.waitForContent
+import com.google.android.material.snackbar.Snackbar
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -39,9 +40,7 @@ class DifficultyFragment : Fragment(R.layout.fragment_difficulty) {
         buttons.forEach { (button, difficulty) ->
             button.isEnabled = false
             button.setOnClickListener {
-                navigateSafely(
-                    DifficultyFragmentDirections.actionDifficultyToGame(args.pictureId, difficulty)
-                )
+                play(difficulty)
             }
         }
 
@@ -56,7 +55,22 @@ class DifficultyFragment : Fragment(R.layout.fragment_difficulty) {
             binding.picture.loadPicture(data.imageUrl) { contentReady() }
             binding.easyButton.isEnabled = true
             binding.mediumButton.isEnabled = true
-            binding.hardButton.isEnabled = data.hardUnlocked
+            // Stays tappable while locked, so a tap can explain why instead of doing nothing.
+            binding.hardButton.isEnabled = true
+            binding.hardButton.setBackgroundResource(
+                if (data.hardUnlocked) R.drawable.bg_button_orange else R.drawable.bg_button_disabled
+            )
+            binding.hardButton.setOnClickListener {
+                if (data.hardUnlocked) {
+                    play(Difficulty.HARD)
+                } else {
+                    Snackbar.make(
+                        binding.root,
+                        getString(R.string.hard_locked_hint, data.picturesToHard),
+                        Snackbar.LENGTH_LONG,
+                    ).setAnchorView(binding.sheet).show()
+                }
+            }
             // A finished level pays no coins again, so it must not promise any.
             binding.easyButton.setText(
                 if (Difficulty.EASY in data.done) R.string.difficulty_easy_done else R.string.difficulty_easy
@@ -80,4 +94,8 @@ class DifficultyFragment : Fragment(R.layout.fragment_difficulty) {
             }
         }
     }
+
+    private fun play(difficulty: Difficulty) = navigateSafely(
+        DifficultyFragmentDirections.actionDifficultyToGame(args.pictureId, difficulty)
+    )
 }

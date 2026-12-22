@@ -27,7 +27,9 @@ data class PlayerState(
     val unlocked: Set<String> = emptySet(),
 ) {
     val completedCount: Int get() = stars.size
-    val hardUnlocked: Boolean get() = completedCount >= HARD_UNLOCK_PICTURES
+    /** Pictures still to finish before the hard level opens. */
+    val picturesToHard: Int get() = (HARD_UNLOCK_PICTURES - completedCount).coerceAtLeast(0)
+    val hardUnlocked: Boolean get() = picturesToHard == 0
 }
 
 const val HINT_PRICE = 30

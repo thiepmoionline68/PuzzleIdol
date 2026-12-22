@@ -15,7 +15,9 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 
-data class DifficultyData(val imageUrl: String, val done: Set<Difficulty>, val hardUnlocked: Boolean)
+data class DifficultyData(val imageUrl: String, val done: Set<Difficulty>, val picturesToHard: Int) {
+    val hardUnlocked: Boolean get() = picturesToHard == 0
+}
 
 @HiltViewModel
 class DifficultyViewModel @Inject constructor(
@@ -32,7 +34,7 @@ class DifficultyViewModel @Inject constructor(
                 DifficultyData(
                     imageUrl = picture.imageUrl,
                     done = state.stars[pictureId].orEmpty(),
-                    hardUnlocked = state.hardUnlocked,
+                    picturesToHard = state.picturesToHard,
                 )
             )
         }

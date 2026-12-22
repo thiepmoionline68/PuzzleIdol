@@ -35,6 +35,7 @@ class DifficultyViewModelTest {
     fun hardDisabled_below5Completed() = runTest {
         val data = (viewModel("a", listOf("a", "b", "c", "d")).settled() as UiState.Success).data
         assertFalse(data.hardUnlocked)
+        assertEquals(1, data.picturesToHard)
         assertEquals(setOf(Difficulty.EASY), data.done)
     }
 
@@ -42,6 +43,7 @@ class DifficultyViewModelTest {
     fun hardEnabled_at5Completed() = runTest {
         val data = (viewModel("a", listOf("a", "b", "c", "d", "e")).settled() as UiState.Success).data
         assertTrue(data.hardUnlocked)
+        assertEquals(0, data.picturesToHard)
     }
 
     @Test

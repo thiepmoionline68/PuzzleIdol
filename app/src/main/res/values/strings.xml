@@ -61,4 +61,5 @@
     <string name="reward">+%1$d</string>
     <string name="claim">NHẬN %1$d XU</string>
     <string name="close_caps">ĐÓNG</string>
+    <string name="hard_locked_hint">Ghép xong thêm %1$d ảnh nữa để mở mức Khó.</string>
 </resources>

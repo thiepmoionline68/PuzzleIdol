@@ -159,6 +159,19 @@ class NavigationTest {
     }
 
     @Test
+    fun lockedHardLevel_saysWhatIsMissing_andDoesNotStart() {
+        runBlocking { player.recordWin("cafe_01", Difficulty.EASY, false, epochDay()) }
+        ActivityScenario.launch(MainActivity::class.java).use {
+            tap(R.id.startButton)
+            tap(withText("Áo dài"))
+            tap(withContentDescription(startsWith("Nắng chiều")))
+            tap(R.id.hardButton)
+            await(withText("Ghép xong thêm 4 ảnh nữa để mở mức Khó."))
+            await(R.id.difficultyRoot)
+        }
+    }
+
+    @Test
     fun lockedCollection_withoutCoins_saysHowManyAreMissing() {
         ActivityScenario.launch(MainActivity::class.java).use {
             tap(R.id.startButton)

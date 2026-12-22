@@ -11,6 +11,7 @@ import com.ls.entertainment.puzzleidol.data.model.Picture
 import com.ls.entertainment.puzzleidol.data.model.PlayerState
 import com.ls.entertainment.puzzleidol.data.model.PuzzleCollection
 import com.ls.entertainment.puzzleidol.data.player.PlayerRepository
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.MutableStateFlow
 
 fun picture(id: String) =
@@ -29,8 +30,10 @@ class FakeCatalogRepository(initial: Catalog) : CatalogRepository {
 class FakeImageRepository : ImageRepository {
     val prefetched = mutableListOf<String>()
     override suspend fun load(url: String, maxWidth: Int, maxHeight: Int): Bitmap? = null
-    override fun prefetch(urls: List<String>) {
-        prefetched += urls
+    var network = CompletableDeferred(Unit)
+    override suspend fun prefetch(url: String) {
+        prefetched += url
+        network.await()
     }
 }
 

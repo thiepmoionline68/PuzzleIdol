@@ -12,6 +12,7 @@ import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
+import androidx.core.view.ViewCompat
 import com.ls.entertainment.puzzleidol.game.PuzzleBoard
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -53,6 +54,12 @@ class PuzzleBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
         this.image = image
         this.board = board
         invalidate()
+    }
+
+    override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
+        super.onLayout(changed, left, top, right, bottom)
+        // Dragging a piece from the outer columns must not trigger the system back gesture.
+        ViewCompat.setSystemGestureExclusionRects(this, listOf(Rect(0, 0, width, height)))
     }
 
     override fun onDraw(canvas: Canvas) {
@@ -141,6 +148,11 @@ class PuzzleBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
                 }
                 invalidate()
             }
+            // Coordinates follow the first finger; once it lifts they would jump to another one.
+            MotionEvent.ACTION_POINTER_UP -> if (event.actionIndex == 0) {
+                reset()
+                invalidate()
+            }
             MotionEvent.ACTION_CANCEL -> {
                 reset()
                 invalidate()
@@ -152,9 +164,9 @@ class PuzzleBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
     private fun tap(position: Int) {
         val first = selected
         reset()
-        when (first) {
-            null -> selected = position
-            position -> Unit
+        when {
+            first == position -> Unit
+            first == null || board?.group(first)?.contains(position) == true -> selected = position
             else -> onMove(first, position)
         }
         performClick()

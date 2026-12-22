@@ -10,6 +10,7 @@ import com.ls.entertainment.puzzleidol.collection
 import com.ls.entertainment.puzzleidol.data.model.Difficulty
 import com.ls.entertainment.puzzleidol.data.model.PlayerState
 import com.ls.entertainment.puzzleidol.ui.common.UiState
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -39,6 +40,15 @@ class CollectionViewModelTest {
     fun openingACollection_prefetchesItsPictures() = runTest {
         viewModel("c")
         assertEquals(listOf("https://x/a.png", "https://x/b.png"), images.prefetched)
+    }
+
+    @Test
+    fun prefetch_runsOneAtATime() = runTest {
+        images.network = CompletableDeferred()
+        viewModel("c")
+        assertEquals(listOf("https://x/a.png"), images.prefetched)
+        images.network.complete(Unit)
+        assertEquals(2, images.prefetched.size)
     }
 
     @Test

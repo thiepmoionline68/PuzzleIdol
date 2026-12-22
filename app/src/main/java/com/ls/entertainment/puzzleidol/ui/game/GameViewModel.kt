@@ -97,6 +97,9 @@ class GameViewModel @Inject constructor(
             } catch (_: Exception) {
                 UiState.Error
             }
+            // Only a crash between paying for the last hint and the reward leaves a solved save.
+            val loaded = (session.value as? UiState.Success)?.data
+            if (loaded?.board?.isSolved == true) write { finish(loaded) }
         }
     }
 
@@ -106,7 +109,6 @@ class GameViewModel @Inject constructor(
         val image = images.load(picture.imageUrl, boardWidth, boardHeight) ?: return null
         val saved = player.savedGame(pictureId, difficulty)
         val restored = saved?.let { PuzzleBoard.restore(difficulty.columns, difficulty.rows, it.tiles) }
-            ?.takeUnless { it.isSolved }
         return Session(
             image = image,
             board = restored ?: PuzzleBoard.shuffled(difficulty.columns, difficulty.rows),

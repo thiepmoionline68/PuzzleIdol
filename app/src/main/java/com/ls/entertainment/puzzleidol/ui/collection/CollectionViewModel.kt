@@ -33,7 +33,8 @@ class CollectionViewModel @Inject constructor(
     init {
         viewModelScope.launch {
             val pictures = catalog.catalog.first().collection(collectionId)?.pictures.orEmpty()
-            images.prefetch(pictures.map { it.imageUrl })
+            // One at a time, so thumbnails and a tapped picture are not stuck behind these.
+            pictures.forEach { images.prefetch(it.imageUrl) }
         }
     }
 

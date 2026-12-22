@@ -28,7 +28,10 @@ class GameFragment : Fragment(R.layout.fragment_game) {
         binding.backButton.setOnClickListener { findNavController().navigateUp() }
         binding.retryButton.setOnClickListener { viewModel.retry() }
         binding.puzzle.onMove = viewModel::move
-        binding.hintButton.setOnClickListener { viewModel.hint() }
+        binding.hintButton.setOnClickListener {
+            binding.preview.isVisible = false
+            viewModel.hint()
+        }
         binding.previewButton.setOnClickListener { binding.preview.isVisible = true }
         binding.preview.setOnClickListener { binding.preview.isVisible = false }
         binding.board.doOnLayout {

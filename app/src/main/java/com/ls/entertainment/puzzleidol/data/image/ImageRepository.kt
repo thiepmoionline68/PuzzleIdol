@@ -19,20 +19,22 @@ interface ImageRepository {
     /** A 3:4 bitmap decoded for a board of the given size, or null when it cannot be loaded. */
     suspend fun load(url: String, maxWidth: Int, maxHeight: Int): Bitmap?
 
-    /** Downloads remote pictures into the disk cache ahead of time. */
-    fun prefetch(urls: List<String>)
+    /** Downloads a remote picture into the disk cache ahead of time; failures are ignored. */
+    suspend fun prefetch(url: String)
 }
 
 class CoilImageRepository @Inject constructor(
     @ApplicationContext private val context: Context,
 ) : ImageRepository {
-    override fun prefetch(urls: List<String>) {
-        val loader = SingletonImageLoader.get(context)
-        urls.filter { it.startsWith("https://") }.forEach {
-            loader.enqueue(
-                ImageRequest.Builder(context).data(it).memoryCachePolicy(CachePolicy.DISABLED).build()
-            )
-        }
+    override suspend fun prefetch(url: String) {
+        if (!url.startsWith("https://")) return
+        val request = ImageRequest.Builder(context)
+            .data(url)
+            .memoryCachePolicy(CachePolicy.DISABLED)
+            // The disk cache keeps the full file; decoding it small saves memory.
+            .size(64)
+            .build()
+        SingletonImageLoader.get(context).execute(request)
     }
 
     override suspend fun load(url: String, maxWidth: Int, maxHeight: Int): Bitmap? {

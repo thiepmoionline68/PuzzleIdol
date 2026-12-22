@@ -40,7 +40,7 @@ class GameViewModelTest {
 
     private class FakeImages(var result: Bitmap?) : ImageRepository {
         var calls = 0
-        override fun prefetch(urls: List<String>) = Unit
+        override suspend fun prefetch(url: String) = Unit
         override suspend fun load(url: String, maxWidth: Int, maxHeight: Int): Bitmap? {
             calls++
             return result
@@ -130,6 +130,15 @@ class GameViewModelTest {
         assertEquals(40, (done as UiState.Success).data.earned)
         assertEquals(40, player.player.first().coins)
         assertNull(player.savedGame("a", Difficulty.EASY))
+    }
+
+    @Test
+    fun solvedSave_leftByACrash_isStillPaid() = runBlocking {
+        player.saveGame("a", Difficulty.EASY, SavedGame("0,1,2,3,4,5,6,7,8,9,10,11", 9))
+        val viewModel = viewModel()
+        viewModel.loaded()
+        viewModel.await { (it as? UiState.Success)?.data?.earned != null }
+        assertEquals(40, player.player.first().coins)
     }
 
     @Test

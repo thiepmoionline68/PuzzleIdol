@@ -73,6 +73,23 @@ class CatalogParserTest {
     }
 
     @Test
+    fun nullOrNumberInOneItem_doesNotDiscardTheCatalog() {
+        val json = catalog(
+            collection(
+                "c", "C",
+                picture("good"),
+                """{"id":"nullUrl","imageUrl":null}""",
+                """{"id":"nullStory","story":null,"imageUrl":"https://x/s.png"}""",
+                """{"id":7,"imageUrl":"https://x/7.png"}""",
+            )
+        )
+        assertEquals(
+            listOf("good", "nullStory", "7"),
+            parseCatalog(json, false)!!.collections.single().pictures.map { it.id },
+        )
+    }
+
+    @Test
     fun invalidCover_usesFirstPicture() {
         val json = catalog(collection("c", "C", picture("a"))).replace("https://x/c.png", "")
         assertEquals("https://x/a.png", parseCatalog(json, false)!!.collections.single().coverUrl)

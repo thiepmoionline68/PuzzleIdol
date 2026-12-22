@@ -16,3 +16,10 @@ local.properties
 
 app/google-services.json
 .superpowers/
+
+# Local tool output
+.kotlin/
+.idea/appInsightsSettings.xml
+.idea/deploymentTargetSelector.xml
+.idea/studiobot.xml
+.idea/markdown.xml

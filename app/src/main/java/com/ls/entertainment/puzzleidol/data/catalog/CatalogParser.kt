@@ -26,7 +26,12 @@ private data class PictureDto(
     val imageUrl: String = "",
 )
 
-private val json = Json { ignoreUnknownKeys = true }
+// The JSON is typed by hand in the console: one null or unquoted id must not discard everything.
+private val json = Json {
+    ignoreUnknownKeys = true
+    coerceInputValues = true
+    isLenient = true
+}
 
 /** Returns null when nothing usable is left, so the caller can fall back. */
 fun parseCatalog(text: String, allowAssetUrls: Boolean): Catalog? {

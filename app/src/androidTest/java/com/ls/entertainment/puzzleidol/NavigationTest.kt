@@ -1,6 +1,8 @@
 package com.ls.entertainment.puzzleidol
 
+import android.content.pm.ActivityInfo
 import android.view.View
+import androidx.core.os.bundleOf
 import androidx.navigation.fragment.NavHostFragment
 import androidx.test.core.app.ActivityScenario
 import androidx.test.espresso.Espresso.onView
@@ -10,6 +12,7 @@ import androidx.test.espresso.ViewAction
 import androidx.test.espresso.action.ViewActions.click
 import androidx.test.espresso.assertion.ViewAssertions.matches
 import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
+import androidx.test.espresso.matcher.ViewMatchers.isEnabled
 import androidx.test.espresso.matcher.ViewMatchers.withChild
 import androidx.test.espresso.matcher.ViewMatchers.withContentDescription
 import androidx.test.espresso.matcher.ViewMatchers.withText
@@ -18,6 +21,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import org.hamcrest.Matcher
+import org.hamcrest.Matchers.not
 import org.hamcrest.Matchers.startsWith
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -55,6 +59,31 @@ class NavigationTest {
             await(R.id.collectionRoot)
             pressBack()
             await(R.id.homeRoot)
+        }
+    }
+
+    @Test
+    fun difficulty_unknownPicture_showsErrorAndNoWayToPlay() {
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            tap(R.id.startButton)
+            await(R.id.homeRoot)
+            scenario.onActivity { activity ->
+                val host = activity.supportFragmentManager
+                    .findFragmentById(R.id.navHost) as NavHostFragment
+                host.navController.navigate(R.id.difficultyFragment, bundleOf("pictureId" to "gone"))
+            }
+            await(withText(R.string.load_error))
+            onView(withId(R.id.easyButton)).check(matches(not(isEnabled())))
+        }
+    }
+
+    @Test
+    fun phoneLayouts_areLockedToPortrait() {
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            scenario.onActivity { activity ->
+                val info = activity.packageManager.getActivityInfo(activity.componentName, 0)
+                assertEquals(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT, info.screenOrientation)
+            }
         }
     }
 

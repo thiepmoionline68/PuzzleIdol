@@ -2,6 +2,7 @@ package com.ls.entertainment.puzzleidol.ui.difficulty
 
 import android.os.Bundle
 import android.view.View
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
@@ -42,7 +43,13 @@ class DifficultyFragment : Fragment(R.layout.fragment_difficulty) {
         }
 
         collectWhenStarted(viewModel.uiState) { state ->
-            val data = (state as? UiState.Success)?.data ?: return@collectWhenStarted
+            binding.error.isVisible = state is UiState.Error
+            val data = (state as? UiState.Success)?.data
+            if (data == null) {
+                buttons.keys.forEach { it.isEnabled = false }
+                binding.picture.setImageDrawable(null)
+                return@collectWhenStarted
+            }
             binding.picture.load(data.imageUrl)
             binding.easyButton.isEnabled = true
             binding.mediumButton.isEnabled = true

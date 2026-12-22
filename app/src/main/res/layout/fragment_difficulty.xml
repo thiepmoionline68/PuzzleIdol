@@ -54,6 +54,15 @@
                 android:textColor="@color/text_primary"
                 android:textSize="24sp" />
 
+            <TextView
+                android:id="@+id/error"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/load_error"
+                android:textColor="@color/text_primary"
+                android:visibility="gone" />
+
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/easyButton"
                 style="@style/Widget.PuzzleIdol.Button.Green"

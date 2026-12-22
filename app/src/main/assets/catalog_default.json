@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "collections": [
+    {
+      "id": "vietnam",
+      "title": "Phong cảnh Việt Nam",
+      "coverUrl": "file:///android_asset/images/vietnam.png",
+      "unlockPrice": 0,
+      "pictures": [
+        {
+          "id": "vietnam_01",
+          "title": "Thuyền trên sông chiều",
+          "story": "Sen nở rộ nhất vào đầu mùa hạ.",
+          "imageUrl": "file:///android_asset/images/vietnam.png"
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Món ngon ba miền",
+      "coverUrl": "file:///android_asset/images/food.png",
+      "unlockPrice": 0,
+      "pictures": [
+        {
+          "id": "food_01",
+          "title": "Tô phở nóng",
+          "story": "Phở ngon nhất khi nước dùng còn nghi ngút khói.",
+          "imageUrl": "file:///android_asset/images/food.png"
+        }
+      ]
+    },
+    {
+      "id": "pets",
+      "title": "Mèo và cún",
+      "coverUrl": "file:///android_asset/images/pets.png",
+      "unlockPrice": 0,
+      "pictures": [
+        {
+          "id": "pets_01",
+          "title": "Mèo mướp",
+          "story": "Mèo ngủ trung bình hơn nửa ngày.",
+          "imageUrl": "file:///android_asset/images/pets.png"
+        }
+      ]
+    },
+    {
+      "id": "oldtown",
+      "title": "Phố xưa",
+      "coverUrl": "file:///android_asset/images/oldtown.png",
+      "unlockPrice": 300,
+      "pictures": [
+        {
+          "id": "oldtown_01",
+          "title": "Dãy nhà cổ",
+          "story": "Mái ngói rêu phong kể chuyện phố.",
+          "imageUrl": "file:///android_asset/images/oldtown.png"
+        }
+      ]
+    },
+    {
+      "id": "flowers",
+      "title": "Hoa bốn mùa",
+      "coverUrl": "file:///android_asset/images/flowers.png",
+      "unlockPrice": 500,
+      "pictures": [
+        {
+          "id": "flowers_01",
+          "title": "Vườn hoa",
+          "story": "Mỗi mùa một loài hoa khoe sắc.",
+          "imageUrl": "file:///android_asset/images/flowers.png"
+        }
+      ]
+    }
+  ]
+}

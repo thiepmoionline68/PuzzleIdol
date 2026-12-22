@@ -24,6 +24,7 @@ private data class PictureDto(
     val title: String = "",
     val story: String = "",
     val imageUrl: String = "",
+    val thumbUrl: String = "",
 )
 
 // The JSON is typed by hand in the console: one null or unquoted id must not discard everything.
@@ -51,13 +52,15 @@ fun parseCatalog(text: String, allowAssetUrls: Boolean): Catalog? {
         if (c.id.isBlank() || c.id in collectionIds) return@mapNotNull null
         val pictures = c.pictures
             .filter { it.id.isNotBlank() && valid(it.imageUrl) && pictureIds.add(it.id) }
-            .map { Picture(it.id, it.title, it.story, it.imageUrl) }
+            .map {
+                Picture(it.id, it.title, it.story, it.imageUrl, it.thumbUrl.takeIf(::valid) ?: it.imageUrl)
+            }
         if (pictures.isEmpty()) return@mapNotNull null
         collectionIds.add(c.id)
         PuzzleCollection(
             id = c.id,
             title = c.title,
-            coverUrl = c.coverUrl.takeIf(::valid) ?: pictures.first().imageUrl,
+            coverUrl = c.coverUrl.takeIf(::valid) ?: pictures.first().thumbUrl,
             unlockPrice = c.unlockPrice.coerceAtLeast(0),
             pictures = pictures,
         )

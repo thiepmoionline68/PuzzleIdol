@@ -53,7 +53,7 @@ class NavigationTest {
     fun doubleTapCollection_opensOnce() {
         ActivityScenario.launch(MainActivity::class.java).use {
             tap(R.id.startButton)
-            val card = withChild(withText("Phong cảnh Việt Nam"))
+            val card = withChild(withText("Áo dài"))
             await(card)
             onView(card).perform(clickTwiceAtOnce)
             await(R.id.collectionRoot)
@@ -91,8 +91,8 @@ class NavigationTest {
     fun gameFlow_backFromComplete_returnsToDifficulty() {
         ActivityScenario.launch(MainActivity::class.java).use {
             tap(R.id.startButton)
-            tap(withText("Phong cảnh Việt Nam"))
-            tap(withContentDescription(startsWith("Thuyền trên sông chiều")))
+            tap(withText("Áo dài"))
+            tap(withContentDescription(startsWith("Nắng chiều")))
             tap(R.id.easyButton)
             tap(R.id.finishButton)
             await(R.id.completeRoot)

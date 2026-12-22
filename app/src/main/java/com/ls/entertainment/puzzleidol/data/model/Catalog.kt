@@ -14,4 +14,11 @@ data class PuzzleCollection(
     val pictures: List<Picture>,
 )
 
-data class Picture(val id: String, val title: String, val story: String, val imageUrl: String)
+data class Picture(
+    val id: String,
+    val title: String,
+    val story: String,
+    val imageUrl: String,
+    /** Small version for lists; same as imageUrl when the catalog has none. */
+    val thumbUrl: String,
+)

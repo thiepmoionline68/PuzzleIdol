@@ -22,7 +22,7 @@ import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class GameViewModelTest {
-    private val picture = Picture("a", "A", "", "https://x/a.png")
+    private val picture = Picture("a", "A", "", "https://x/a.png", "https://x/a.png")
     private val catalog = object : CatalogRepository {
         override val catalog = flowOf(
             Catalog(1, listOf(PuzzleCollection("c", "C", "", 0, listOf(picture))))
@@ -32,6 +32,7 @@ class GameViewModelTest {
 
     private class FakeImages(var result: Bitmap?) : ImageRepository {
         var calls = 0
+        override fun prefetch(urls: List<String>) = Unit
         override suspend fun load(url: String, maxWidth: Int, maxHeight: Int): Bitmap? {
             calls++
             return result

@@ -15,7 +15,7 @@ class CoilImageRepositoryTest {
 
     @Test
     fun bundledPicture_isCroppedTo3by4() = runBlocking {
-        val bitmap = repository.load("file:///android_asset/images/vietnam.png", 300, 400)
+        val bitmap = repository.load("file:///android_asset/images/aodai_01.webp", 300, 400)
         assertNotNull(bitmap)
         assertEquals(bitmap!!.width * 4, bitmap.height * 3)
     }

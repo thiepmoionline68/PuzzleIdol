@@ -5,7 +5,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import coil3.load
+import com.ls.entertainment.puzzleidol.ui.common.loadPicture
 import androidx.core.view.isVisible
 import com.ls.entertainment.puzzleidol.R
 import com.ls.entertainment.puzzleidol.databinding.ItemCollectionCardBinding
@@ -24,7 +24,7 @@ class CollectionCardAdapter(private val onClick: (CollectionCard) -> Unit) :
         with(holder.binding) {
             val locked = item.unlockPrice > 0
             title.text = item.title
-            cover.load(item.coverUrl)
+            cover.loadPicture(item.coverUrl)
             lock.isVisible = locked
             price.text = item.unlockPrice.toString()
             progressRow.isVisible = !locked

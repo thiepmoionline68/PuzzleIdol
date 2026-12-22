@@ -90,6 +90,22 @@ class CatalogParserTest {
     }
 
     @Test
+    fun thumbUrl_isOptionalAndValidated() {
+        val json = catalog(
+            collection(
+                "c", "C",
+                picture("plain"),
+                """{"id":"small","imageUrl":"https://x/big.png","thumbUrl":"https://x/small.png"}""",
+                """{"id":"bad","imageUrl":"https://x/big.png","thumbUrl":"http://x/small.png"}""",
+            )
+        )
+        assertEquals(
+            listOf("https://x/plain.png", "https://x/small.png", "https://x/big.png"),
+            parseCatalog(json, false)!!.collections.single().pictures.map { it.thumbUrl },
+        )
+    }
+
+    @Test
     fun invalidCover_usesFirstPicture() {
         val json = catalog(collection("c", "C", picture("a"))).replace("https://x/c.png", "")
         assertEquals("https://x/a.png", parseCatalog(json, false)!!.collections.single().coverUrl)
@@ -100,11 +116,17 @@ class CatalogParserTest {
         val assets = File("src/main/assets")
         val parsed = parseCatalog(File(assets, "catalog_default.json").readText(), true)!!
         assertEquals(
-            listOf("vietnam", "food", "pets", "oldtown", "flowers"),
+            listOf("aodai", "street", "cafe", "nature", "flowers"),
             parsed.collections.map { it.id },
         )
         assertEquals(listOf(0, 0, 0, 300, 500), parsed.collections.map { it.unlockPrice })
-        val urls = parsed.collections.flatMap { c -> c.pictures.map { it.imageUrl } + c.coverUrl }
-        urls.forEach { assertTrue(it, File(assets, it.removePrefix("file:///android_asset/")).isFile) }
+        assertEquals(List(5) { 10 }, parsed.collections.map { it.pictures.size })
+        val bundled = parsed.collections.map { c -> c.pictures.count { it.imageUrl.startsWith("file:") } }
+        assertEquals(listOf(3, 3, 3, 1, 1), bundled)
+        val urls = parsed.collections.flatMap { c ->
+            c.pictures.flatMap { listOf(it.imageUrl, it.thumbUrl) } + c.coverUrl
+        }
+        urls.filter { it.startsWith("file:") }
+            .forEach { assertTrue(it, File(assets, it.removePrefix("file:///android_asset/")).isFile) }
     }
 }

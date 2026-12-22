@@ -2,6 +2,7 @@ package com.ls.entertainment.puzzleidol.ui.collection
 
 import androidx.lifecycle.SavedStateHandle
 import com.ls.entertainment.puzzleidol.FakeCatalogRepository
+import com.ls.entertainment.puzzleidol.FakeImageRepository
 import com.ls.entertainment.puzzleidol.FakePlayerRepository
 import com.ls.entertainment.puzzleidol.MainDispatcherRule
 import com.ls.entertainment.puzzleidol.catalogOf
@@ -24,12 +25,20 @@ class CollectionViewModelTest {
         PlayerState(stars = mapOf("a" to setOf(Difficulty.EASY, Difficulty.HARD)))
     )
 
+    private val images = FakeImageRepository()
+
     private fun viewModel(id: String) =
-        CollectionViewModel(SavedStateHandle(mapOf("collectionId" to id)), catalog, player)
+        CollectionViewModel(SavedStateHandle(mapOf("collectionId" to id)), catalog, player, images)
 
     @Test
     fun unknownId_isError() = runTest {
         assertEquals(UiState.Error, viewModel("gone").uiState.first { it !is UiState.Loading })
+    }
+
+    @Test
+    fun openingACollection_prefetchesItsPictures() = runTest {
+        viewModel("c")
+        assertEquals(listOf("https://x/a.png", "https://x/b.png"), images.prefetched)
     }
 
     @Test

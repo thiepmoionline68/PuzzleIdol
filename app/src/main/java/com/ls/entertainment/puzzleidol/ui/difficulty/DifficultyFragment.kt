@@ -7,7 +7,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
-import coil3.load
+import com.ls.entertainment.puzzleidol.ui.common.loadPicture
 import com.ls.entertainment.puzzleidol.R
 import com.ls.entertainment.puzzleidol.data.model.Difficulty
 import com.ls.entertainment.puzzleidol.databinding.FragmentDifficultyBinding
@@ -50,7 +50,7 @@ class DifficultyFragment : Fragment(R.layout.fragment_difficulty) {
                 binding.picture.setImageDrawable(null)
                 return@collectWhenStarted
             }
-            binding.picture.load(data.imageUrl)
+            binding.picture.loadPicture(data.imageUrl)
             binding.easyButton.isEnabled = true
             binding.mediumButton.isEnabled = true
             binding.hardButton.isEnabled = data.hardUnlocked

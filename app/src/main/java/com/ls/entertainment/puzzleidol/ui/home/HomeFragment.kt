@@ -4,7 +4,7 @@ import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import coil3.load
+import com.ls.entertainment.puzzleidol.ui.common.loadPicture
 import com.ls.entertainment.puzzleidol.R
 import com.ls.entertainment.puzzleidol.databinding.FragmentHomeBinding
 import com.ls.entertainment.puzzleidol.ui.common.UiState
@@ -42,7 +42,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             binding.dailyCard.visibility = if (daily == null) View.GONE else View.VISIBLE
             if (daily != null) {
                 binding.dailyTitle.text = daily.title
-                binding.dailyImage.load(daily.imageUrl)
+                binding.dailyImage.loadPicture(daily.thumbUrl)
                 binding.dailyButton.setOnClickListener {
                     navigateSafely(HomeFragmentDirections.actionHomeToDifficulty(daily.id))
                 }

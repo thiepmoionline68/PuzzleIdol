@@ -32,7 +32,8 @@ Chưa có Firebase thì app dùng `app/src/main/assets/catalog_default.json`.
           "id": "vietnam_01",
           "title": "Thuyền trên sông chiều",
           "story": "Sen nở rộ nhất vào đầu mùa hạ.",
-          "imageUrl": "https://example.com/vietnam/01.webp"
+          "imageUrl": "https://example.com/vietnam/01.webp",
+          "thumbUrl": "https://example.com/vietnam/01-small.webp"
         }
       ]
     }

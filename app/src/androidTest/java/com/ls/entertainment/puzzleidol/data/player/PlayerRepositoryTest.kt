@@ -76,6 +76,23 @@ class PlayerRepositoryTest {
     }
 
     @Test
+    fun streakReward_isPaidOnce_andCatchesUpForgottenDays() = runBlocking {
+        win("a", day = 100) // 10 coins for the level
+        assertEquals(10, repository.claimStreak(100))
+        assertEquals(0, repository.claimStreak(100))
+        win("a", day = 101)
+        win("a", day = 102)
+        assertEquals(15 + 20, repository.claimStreak(103)) // the day after still counts
+        assertEquals(10 + 10 + 35, state().coins)
+        assertEquals(0, repository.claimStreak(110))
+    }
+
+    @Test
+    fun streakReward_isNothingForANewPlayer() = runBlocking {
+        assertEquals(0, repository.claimStreak(100))
+    }
+
+    @Test
     fun savedGame_roundTrips_andIsRemovedByWinning() = runBlocking {
         repository.saveGame("a", Difficulty.EASY, SavedGame("1,0", 4))
         repository.saveGame("a", Difficulty.EASY, SavedGame("0,1", 5))
@@ -119,7 +136,7 @@ class PlayerRepositoryTest {
         }
         val migrated = Room.databaseBuilder(context, PlayerDatabase::class.java, name)
             .setDriver(BundledSQLiteDriver())
-            .addMigrations(MIGRATION_1_2)
+            .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
             .build()
         val state = RoomPlayerRepository(migrated.playerDao()).player.first()
         migrated.close()

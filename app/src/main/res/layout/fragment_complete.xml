@@ -97,5 +97,13 @@
             style="@style/Widget.PuzzleIdol.Button.Green"
             android:layout_marginTop="20dp"
             android:text="@string/next_picture" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/albumButton"
+            style="@style/Widget.PuzzleIdol.Button.Purple"
+            android:layout_marginTop="12dp"
+            android:minHeight="@dimen/touch_target"
+            android:text="@string/view_album"
+            android:textSize="16sp" />
     </LinearLayout>
 </ScrollView>

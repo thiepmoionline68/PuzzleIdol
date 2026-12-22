@@ -21,6 +21,8 @@ data class PlayerState(
     /** Day number of the last win; 0 when there is none. */
     val lastWinDay: Long = 0,
     val lastDailyDay: Long = 0,
+    /** The win day up to which streak rewards were collected. */
+    val lastClaimDay: Long = 0,
     /** Collections bought with coins. */
     val unlocked: Set<String> = emptySet(),
 ) {
@@ -40,3 +42,15 @@ fun epochDay(now: Long = System.currentTimeMillis()): Long =
 
 /** The streak shown to the player: broken once a whole day passes without a win. */
 fun PlayerState.streakOn(today: Long): Int = if (lastWinDay >= today - 1) streakDays else 0
+
+private val STREAK_REWARDS = listOf(10, 15, 20, 25, 30, 40, 80)
+
+/** Coins for the given day of a streak, counted from 1. The seven steps repeat every week. */
+fun streakReward(day: Int): Int = STREAK_REWARDS[(day - 1) % STREAK_REWARDS.size]
+
+/** Days of the current streak, counted from 1, whose reward has not been collected. */
+fun PlayerState.unclaimedStreak(today: Long): IntRange {
+    val streak = streakOn(today)
+    val claimed = (lastClaimDay - (lastWinDay - streak)).coerceIn(0, streak.toLong()).toInt()
+    return claimed + 1..streak
+}

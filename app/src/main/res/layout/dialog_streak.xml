@@ -1,32 +1,97 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/streakRoot"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@drawable/bg_screen">
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
 
     <LinearLayout
-        android:layout_width="0dp"
+        android:layout_width="320dp"
         android:layout_height="wrap_content"
+        android:layout_marginTop="34dp"
+        android:background="@drawable/bg_popup"
+        android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:padding="@dimen/screen_padding"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintWidth_max="@dimen/content_max_width">
+        android:paddingHorizontal="16dp"
+        android:paddingTop="38dp"
+        android:paddingBottom="27dp">
 
         <TextView
+            android:id="@+id/title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:fontFamily="@font/baloo2_extrabold"
+            android:gravity="center"
+            android:textColor="@color/text_primary"
+            android:textSize="26sp" />
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="24dp"
+            android:orientation="horizontal">
+
+            <include
+                android:id="@+id/day1"
+                layout="@layout/item_streak_day" />
+
+            <include
+                android:id="@+id/day2"
+                layout="@layout/item_streak_day" />
+
+            <include
+                android:id="@+id/day3"
+                layout="@layout/item_streak_day" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <include
+                android:id="@+id/day4"
+                layout="@layout/item_streak_day" />
+
+            <include
+                android:id="@+id/day5"
+                layout="@layout/item_streak_day" />
+
+            <include
+                android:id="@+id/day6"
+                layout="@layout/item_streak_day" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <include
+                android:id="@+id/day7"
+                layout="@layout/item_streak_day" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/hint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginVertical="10dp"
             android:gravity="center"
-            android:text="@string/streak"
-            android:textAppearance="@style/TextAppearance.PuzzleIdol.Title" />
+            android:textColor="@color/text_muted"
+            android:textSize="14sp" />
 
         <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/closeButton"
+            android:id="@+id/button"
             style="@style/Widget.PuzzleIdol.Button.Green"
-            android:layout_marginBottom="12dp"
-            android:text="@string/close" />
+            android:layout_width="220dp"
+            android:enabled="false"
+            android:text="@string/close_caps" />
     </LinearLayout>
-</androidx.constraintlayout.widget.ConstraintLayout>
+
+    <ImageView
+        android:layout_width="68dp"
+        android:layout_height="68dp"
+        android:layout_gravity="top|center_horizontal"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_flame" />
+</FrameLayout>

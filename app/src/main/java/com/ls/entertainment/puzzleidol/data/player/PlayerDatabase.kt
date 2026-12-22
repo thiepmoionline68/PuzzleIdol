@@ -18,6 +18,7 @@ data class PlayerEntity(
     val tutorialSeen: Boolean = false,
     @ColumnInfo(defaultValue = "0") val lastWinDay: Long = 0,
     @ColumnInfo(defaultValue = "0") val lastDailyDay: Long = 0,
+    @ColumnInfo(defaultValue = "0") val lastClaimDay: Long = 0,
 )
 
 @Entity(tableName = "star", primaryKeys = ["pictureId", "difficulty"])
@@ -31,7 +32,7 @@ data class UnlockedEntity(@PrimaryKey val collectionId: String)
 
 @Database(
     entities = [PlayerEntity::class, StarEntity::class, SavedGameEntity::class, UnlockedEntity::class],
-    version = 2,
+    version = 3,
 )
 abstract class PlayerDatabase : RoomDatabase() {
     abstract fun playerDao(): PlayerDao
@@ -48,5 +49,11 @@ val MIGRATION_1_2 = object : Migration(1, 2) {
         connection.execSQL(
             "CREATE TABLE IF NOT EXISTS unlocked (collectionId TEXT NOT NULL, PRIMARY KEY(collectionId))"
         )
+    }
+}
+
+val MIGRATION_2_3 = object : Migration(2, 3) {
+    override suspend fun migrate(connection: SQLiteConnection) {
+        connection.execSQL("ALTER TABLE player ADD COLUMN lastClaimDay INTEGER NOT NULL DEFAULT 0")
     }
 }

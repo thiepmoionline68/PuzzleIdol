@@ -17,4 +17,5 @@
     <color name="card_today_shadow">#C02660</color>
     <color name="locked_scrim">#992A1457</color>
     <color name="white">#FFFFFF</color>
+    <color name="badge_locked">#D8CCF0</color>
 </resources>

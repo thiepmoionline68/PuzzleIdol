@@ -20,6 +20,9 @@ interface PlayerRepository {
     /** Returns the coins earned. */
     suspend fun recordWin(pictureId: String, difficulty: Difficulty, isDaily: Boolean, today: Long): Int
     suspend fun unlock(collectionId: String, price: Int): Boolean
+
+    /** Collects the streak rewards still owed; returns the coins. */
+    suspend fun claimStreak(today: Long): Int
 }
 
 class RoomPlayerRepository @Inject constructor(private val dao: PlayerDao) : PlayerRepository {
@@ -37,6 +40,7 @@ class RoomPlayerRepository @Inject constructor(private val dao: PlayerDao) : Pla
                     .mapValues { it.value.toSet() },
                 lastWinDay = row?.lastWinDay ?: 0,
                 lastDailyDay = row?.lastDailyDay ?: 0,
+                lastClaimDay = row?.lastClaimDay ?: 0,
                 unlocked = unlocked.map { it.collectionId }.toSet(),
             )
         }
@@ -63,4 +67,6 @@ class RoomPlayerRepository @Inject constructor(private val dao: PlayerDao) : Pla
     ): Int = dao.recordWin(pictureId, difficulty, isDaily, today)
 
     override suspend fun unlock(collectionId: String, price: Int): Boolean = dao.unlock(collectionId, price)
+
+    override suspend fun claimStreak(today: Long): Int = dao.claimStreak(today)
 }

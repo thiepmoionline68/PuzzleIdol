@@ -28,6 +28,7 @@ import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.ls.entertainment.puzzleidol.data.model.Difficulty
 import com.ls.entertainment.puzzleidol.data.model.SavedGame
+import com.ls.entertainment.puzzleidol.data.model.epochDay
 import com.ls.entertainment.puzzleidol.data.player.PlayerRepository
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
@@ -127,6 +128,33 @@ class NavigationTest {
             await(withText("Lượt: 1"))
             val saved = runBlocking { player.savedGame("aodai_01", Difficulty.EASY) }
             assertEquals("9,10,11,8,7,6,5,4,3,2,1,0", saved?.tiles)
+        }
+    }
+
+    @Test
+    fun winning_fillsTheAlbum_andPaysTheStreak() {
+        runBlocking { player.recordWin("aodai_01", Difficulty.EASY, false, epochDay()) }
+        ActivityScenario.launch(MainActivity::class.java).use {
+            tap(R.id.startButton)
+            tap(R.id.streakChip)
+            await(withText("Chuỗi 1 ngày!"))
+            tap(withText("NHẬN 10 XU"))
+            await(withText("20")) // 10 for the win, 10 for the streak
+            tap(R.id.albumButton)
+            await(withText("1 ảnh đã ghép · chưa có huy hiệu"))
+            tap(withContentDescription(startsWith("Nắng chiều")))
+            await(R.id.difficultyRoot)
+        }
+    }
+
+    @Test
+    fun emptyAlbum_andNoStreak_explainWhatToDo() {
+        ActivityScenario.launch(MainActivity::class.java).use {
+            tap(R.id.startButton)
+            tap(R.id.streakChip)
+            tap(withText("ĐÓNG"))
+            tap(R.id.albumButton)
+            await(R.id.emptyText)
         }
     }
 

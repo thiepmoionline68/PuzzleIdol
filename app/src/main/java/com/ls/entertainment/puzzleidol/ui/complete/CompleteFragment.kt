@@ -28,6 +28,9 @@ class CompleteFragment : Fragment(R.layout.fragment_complete) {
         binding.earned.isVisible = args.earned > 0
         binding.earned.text = getString(R.string.earned_coins, args.earned)
         binding.nextButton.isEnabled = false
+        binding.albumButton.setOnClickListener {
+            navigateSafely(CompleteFragmentDirections.actionCompleteToAlbum())
+        }
 
         collectWhenStarted(viewModel.uiState) { state ->
             val data = (state as? UiState.Success)?.data

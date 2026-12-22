@@ -9,6 +9,9 @@ import androidx.room3.Update
 import androidx.room3.Upsert
 import com.ls.entertainment.puzzleidol.data.model.DAILY_BONUS
 import com.ls.entertainment.puzzleidol.data.model.Difficulty
+import com.ls.entertainment.puzzleidol.data.model.PlayerState
+import com.ls.entertainment.puzzleidol.data.model.streakReward
+import com.ls.entertainment.puzzleidol.data.model.unclaimedStreak
 import kotlinx.coroutines.flow.Flow
 
 /** Everything that moves coins is one transaction, so a crash cannot pay or charge twice. */
@@ -36,7 +39,7 @@ abstract class PlayerDao {
     abstract suspend fun createPlayer(player: PlayerEntity)
 
     @Query("SELECT * FROM player WHERE id = 0")
-    abstract suspend fun playerRow(): PlayerEntity
+    abstract suspend fun playerRow(): PlayerEntity?
 
     @Update
     abstract suspend fun updatePlayer(player: PlayerEntity)
@@ -57,8 +60,7 @@ abstract class PlayerDao {
     /** Records a win and returns the coins it paid. */
     @Transaction
     open suspend fun recordWin(pictureId: String, difficulty: Difficulty, isDaily: Boolean, today: Long): Int {
-        createPlayer(PlayerEntity())
-        val player = playerRow()
+        val player = playerRow() ?: PlayerEntity().also { createPlayer(it) }
         val firstTime = addStar(StarEntity(pictureId, difficulty.name)) != -1L
         val bonus = isDaily && player.lastDailyDay != today
         val earned = (if (firstTime) difficulty.reward else 0) + (if (bonus) DAILY_BONUS else 0)
@@ -79,6 +81,22 @@ abstract class PlayerDao {
         return earned
     }
 
+    /** Pays every uncollected day of the current streak and returns the coins. */
+    @Transaction
+    open suspend fun claimStreak(today: Long): Int {
+        val player = playerRow() ?: return 0
+        val state = PlayerState(
+            streakDays = player.streakDays,
+            lastWinDay = player.lastWinDay,
+            lastClaimDay = player.lastClaimDay,
+        )
+        val earned = state.unclaimedStreak(today).sumOf(::streakReward)
+        if (earned > 0) {
+            updatePlayer(player.copy(coins = player.coins + earned, lastClaimDay = player.lastWinDay))
+        }
+        return earned
+    }
+
     @Transaction
     open suspend fun buy(price: Int, game: SavedGameEntity): Boolean {
         if (!spend(price)) return false
@@ -95,8 +113,7 @@ abstract class PlayerDao {
     }
 
     private suspend fun spend(price: Int): Boolean {
-        createPlayer(PlayerEntity())
-        val player = playerRow()
+        val player = playerRow() ?: PlayerEntity().also { createPlayer(it) }
         if (player.coins < price) return false
         updatePlayer(player.copy(coins = player.coins - price))
         return true

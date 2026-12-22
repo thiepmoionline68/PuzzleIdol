@@ -45,4 +45,20 @@
     <string name="difficulty_easy_done">DỄ  3×4   ✓</string>
     <string name="difficulty_medium_done">VỪA  4×5   ✓</string>
     <string name="difficulty_hard_done">KHÓ  5×7   ✓</string>
+    <string name="view_album">XEM ALBUM</string>
+    <string name="album_no_badge">%1$d ảnh đã ghép · chưa có huy hiệu</string>
+    <string name="album_summary">%1$d ảnh đã ghép · %2$d huy hiệu</string>
+    <string name="album_empty">Chưa có ảnh nào. Ghép xong một ảnh để thêm vào đây.</string>
+    <string name="badge_earned">Huy hiệu %1$s, đã đạt</string>
+    <string name="badge_locked">Huy hiệu %1$s, chưa đạt, %2$d trên %3$d ảnh</string>
+    <string name="streak_title">Chuỗi %1$d ngày!</string>
+    <string name="streak_none">Bắt đầu chuỗi ngày</string>
+    <string name="streak_hint_start">Thắng 1 ván mỗi ngày để nhận xu.</string>
+    <string name="streak_hint_keep">Thắng 1 ván hôm nay để giữ chuỗi.</string>
+    <string name="streak_hint_tomorrow">Mai quay lại để nhận tiếp.</string>
+    <string name="day_number">Ngày %1$d</string>
+    <string name="day_claimed">✓ Ngày %1$d</string>
+    <string name="reward">+%1$d</string>
+    <string name="claim">NHẬN %1$d XU</string>
+    <string name="close_caps">ĐÓNG</string>
 </resources>

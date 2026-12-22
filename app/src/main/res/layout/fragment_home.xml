@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/homeRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_screen">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/screen_padding"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_max="@dimen/content_max_width">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:gravity="center"
+            android:text="@string/home_title"
+            android:textAppearance="@style/TextAppearance.PuzzleIdol.Title" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/collectionButton"
+            style="@style/Widget.PuzzleIdol.Button.Blue"
+            android:layout_marginBottom="12dp"
+            android:text="@string/collections" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/dailyButton"
+            style="@style/Widget.PuzzleIdol.Button.Yellow"
+            android:layout_marginBottom="12dp"
+            android:text="@string/daily_picture" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/albumButton"
+            style="@style/Widget.PuzzleIdol.Button.Purple"
+            android:layout_marginBottom="12dp"
+            android:text="@string/album" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/streakButton"
+            style="@style/Widget.PuzzleIdol.Button.Orange"
+            android:layout_marginBottom="12dp"
+            android:text="@string/streak" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

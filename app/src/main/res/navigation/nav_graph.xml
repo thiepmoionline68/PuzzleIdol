@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/tutorialFragment"
+        android:name="com.ls.entertainment.puzzleidol.ui.tutorial.TutorialFragment">
+        <action android:id="@+id/action_tutorial_to_home" app:destination="@id/homeFragment" app:popUpTo="@id/tutorialFragment" app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.ls.entertainment.puzzleidol.ui.home.HomeFragment">
+        <action android:id="@+id/action_home_to_collection" app:destination="@id/collectionFragment" />
+        <action android:id="@+id/action_home_to_difficulty" app:destination="@id/difficultyFragment" />
+        <action android:id="@+id/action_home_to_album" app:destination="@id/albumFragment" />
+        <action android:id="@+id/action_home_to_streak" app:destination="@id/streakDialog" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/collectionFragment"
+        android:name="com.ls.entertainment.puzzleidol.ui.collection.CollectionFragment">
+        <argument android:name="collectionId" app:argType="string" />
+        <action android:id="@+id/action_collection_to_difficulty" app:destination="@id/difficultyFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/difficultyFragment"
+        android:name="com.ls.entertainment.puzzleidol.ui.difficulty.DifficultyFragment">
+        <argument android:name="pictureId" app:argType="string" />
+        <action android:id="@+id/action_difficulty_to_game" app:destination="@id/gameFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/gameFragment"
+        android:name="com.ls.entertainment.puzzleidol.ui.game.GameFragment">
+        <argument android:name="pictureId" app:argType="string" />
+        <argument android:name="difficulty" app:argType="com.ls.entertainment.puzzleidol.data.model.Difficulty" />
+        <action android:id="@+id/action_game_to_complete" app:destination="@id/completeFragment" app:popUpTo="@id/gameFragment" app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/completeFragment"
+        android:name="com.ls.entertainment.puzzleidol.ui.complete.CompleteFragment">
+        <argument android:name="pictureId" app:argType="string" />
+        <argument android:name="difficulty" app:argType="com.ls.entertainment.puzzleidol.data.model.Difficulty" />
+        <action android:id="@+id/action_complete_to_difficulty" app:destination="@id/difficultyFragment" app:popUpTo="@id/difficultyFragment" app:popUpToInclusive="true" />
+        <action android:id="@+id/action_complete_to_album" app:destination="@id/albumFragment" app:popUpTo="@id/homeFragment" app:popUpToInclusive="false" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/albumFragment"
+        android:name="com.ls.entertainment.puzzleidol.ui.album.AlbumFragment">
+    </fragment>
+
+    <dialog
+        android:id="@+id/streakDialog"
+        android:name="com.ls.entertainment.puzzleidol.ui.streak.StreakDialogFragment">
+    </dialog>
+</navigation>

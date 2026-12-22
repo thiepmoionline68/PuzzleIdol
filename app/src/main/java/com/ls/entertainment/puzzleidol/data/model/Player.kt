@@ -1,7 +1,10 @@
 package com.ls.entertainment.puzzleidol.data.model
 
+import androidx.annotation.Keep
+
 private const val HARD_UNLOCK_PICTURES = 5
 
+@Keep
 enum class Difficulty(val columns: Int, val rows: Int, val reward: Int) {
     EASY(3, 4, 10),
     MEDIUM(4, 5, 20),

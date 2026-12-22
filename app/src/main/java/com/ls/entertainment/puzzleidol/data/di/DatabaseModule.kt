@@ -1,0 +1,23 @@
+package com.ls.entertainment.puzzleidol.data.di
+
+import android.content.Context
+import androidx.room3.Room
+import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import com.ls.entertainment.puzzleidol.data.player.PlayerDatabase
+import dagger.Module
+import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
+import dagger.hilt.components.SingletonComponent
+import javax.inject.Singleton
+
+@Module
+@InstallIn(SingletonComponent::class)
+object DatabaseModule {
+    @Provides
+    @Singleton
+    fun database(@ApplicationContext context: Context): PlayerDatabase = Room
+        .databaseBuilder(context, PlayerDatabase::class.java, "player.db")
+        .setDriver(BundledSQLiteDriver())
+        .build()
+}

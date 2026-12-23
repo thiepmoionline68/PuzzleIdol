@@ -288,6 +288,33 @@ class NavigationTest {
     }
 
     @Test
+    fun pickScreen_filtersBySize() {
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            tap(R.id.startButton)
+            await(R.id.homeRoot)
+            scenario.onActivity { activity ->
+                val host = activity.supportFragmentManager
+                    .findFragmentById(R.id.navHost) as NavHostFragment
+                host.navController.navigate(
+                    R.id.importPickFragment,
+                    bundleOf(
+                        "name" to "Của tôi",
+                        "pageUrl" to "https://x/",
+                        "urls" to arrayOf("https://x/1", "https://x/2", "https://x/small"),
+                    ),
+                )
+            }
+            await(withText("Đã chọn 2 trong 2 ảnh"))
+            await(withContentDescription("Ảnh 1, 600×800"))
+            tap(R.id.filterLarge)
+            await(withText("Không có ảnh cỡ này"))
+            tap(R.id.filterAll)
+            await(withText("Đã chọn 2 trong 3 ảnh"))
+            await(withContentDescription("Ảnh 3, 100×100"))
+        }
+    }
+
+    @Test
     fun newCollectionForm_refusesAnAddressThatIsNotHttps() {
         ActivityScenario.launch(MainActivity::class.java).use {
             tap(R.id.startButton)

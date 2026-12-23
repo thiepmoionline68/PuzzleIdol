@@ -83,7 +83,6 @@
     <string name="import_collect">LẤY ẢNH</string>
     <string name="import_no_pictures">Chưa thấy ảnh nào. Đợi trang tải xong, cuộn xuống rồi thử lại.</string>
     <string name="import_pick_title">Chọn ảnh</string>
-    <string name="import_picture">Ảnh %1$d</string>
     <string name="import_selected">Đã chọn %1$d trong %2$d ảnh</string>
     <string name="import_all_added">Các ảnh trên trang này đã có trong bộ.</string>
     <string name="import_full">Mỗi bộ tối đa %1$d ảnh. Bỏ chọn một ảnh trước.</string>
@@ -117,4 +116,12 @@
     <string name="lock_covered_title">Màn hình khoá đang bị che</string>
     <string name="lock_covered_text">Ảnh đã được đặt, nhưng Băng chuyền hình nền (Wallpaper Carousel) của máy đang hiện ảnh riêng trên màn hình khoá. Tắt nó trong cài đặt, rồi đặt hình nền lại.</string>
     <string name="open_settings">Mở cài đặt</string>
+    <string name="filter_fit">Đạt</string>
+    <string name="filter_large">≥1000</string>
+    <string name="filter_huge">≥1440</string>
+    <string name="filter_all">Tất cả</string>
+    <string name="filter_empty">Không có ảnh cỡ này</string>
+    <string name="import_measuring">Đang đo %1$d/%2$d</string>
+    <string name="import_size">%1$d×%2$d</string>
+    <string name="import_picture_size">Ảnh %1$d, %2$s</string>
 </resources>

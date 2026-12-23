@@ -6,6 +6,7 @@ import com.ls.entertainment.puzzleidol.data.custom.CustomCollectionRepository
 import com.ls.entertainment.puzzleidol.data.custom.HttpImageFetcher
 import com.ls.entertainment.puzzleidol.data.custom.ImageFetcher
 import com.ls.entertainment.puzzleidol.data.custom.ImageImporter
+import com.ls.entertainment.puzzleidol.data.custom.ImageProbe
 import com.ls.entertainment.puzzleidol.data.custom.RoomCustomCollectionRepository
 import com.ls.entertainment.puzzleidol.data.player.PlayerDatabase
 import dagger.Binds
@@ -37,4 +38,5 @@ interface ImportModule {
 @InstallIn(SingletonComponent::class)
 interface FetcherModule {
     @Binds fun fetcher(impl: HttpImageFetcher): ImageFetcher
+    @Binds fun probe(impl: HttpImageFetcher): ImageProbe
 }

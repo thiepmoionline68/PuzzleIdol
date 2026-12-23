@@ -39,15 +39,35 @@ class ImportPickFragment : Fragment(R.layout.fragment_import_pick) {
         binding.pickList.adapter = adapter
         binding.pickList.itemAnimator = null
 
+        val filters = mapOf(
+            binding.filterFit to SizeFilter.FIT,
+            binding.filterLarge to SizeFilter.LARGE,
+            binding.filterHuge to SizeFilter.HUGE,
+            binding.filterAll to SizeFilter.ALL,
+        )
+        filters.forEach { (chip, filter) -> chip.setOnClickListener { viewModel.setFilter(filter) } }
+
         collectWhenStarted(viewModel.uiState) { state ->
-            adapter.submitList(state.urls.mapIndexed { i, url -> PickItem(i + 1, url, url in state.selected) })
-            val count = state.selected.size
-            binding.summary.text = if (state.urls.isEmpty()) {
-                getString(R.string.import_all_added)
-            } else {
-                getString(R.string.import_selected, count, state.urls.size)
+            filters.forEach { (chip, filter) -> chip.isChecked = filter == state.filter }
+            val items = state.urls.mapIndexedNotNull { index, url ->
+                if (!state.shows(url)) return@mapIndexedNotNull null
+                val size = state.sizes[url]
+                val label = when {
+                    size != null -> getString(R.string.import_size, size.width, size.height)
+                    url in state.sizes -> "?"
+                    else -> "…"
+                }
+                PickItem(index + 1, url, url in state.selected, label, state.selectable(url))
             }
-            binding.importButton.isEnabled = count > 0 && state.progress == null
+            adapter.submitList(items)
+            binding.emptyText.isVisible = items.isEmpty() && state.urls.isNotEmpty()
+            val count = state.selected.size
+            binding.summary.text = when {
+                state.urls.isEmpty() -> getString(R.string.import_all_added)
+                state.measuring -> getString(R.string.import_measuring, state.sizes.size, state.urls.size)
+                else -> getString(R.string.import_selected, count, items.size)
+            }
+            binding.importButton.isEnabled = count > 0 && !state.measuring && state.progress == null
             binding.importButton.text = getString(R.string.import_add, count)
             val progress = state.progress
             binding.progressPanel.isVisible = progress != null

@@ -17,6 +17,18 @@
         android:scaleType="centerCrop"
         app:shapeAppearanceOverlay="@style/ShapeAppearance.PuzzleIdol.Picture" />
 
+    <TextView
+        android:id="@+id/dimensions"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="4dp"
+        android:background="@drawable/bg_size"
+        android:importantForAccessibility="no"
+        android:paddingHorizontal="8dp"
+        android:textColor="@color/white"
+        android:textSize="11sp" />
+
     <ImageView
         android:id="@+id/check"
         android:layout_width="28dp"

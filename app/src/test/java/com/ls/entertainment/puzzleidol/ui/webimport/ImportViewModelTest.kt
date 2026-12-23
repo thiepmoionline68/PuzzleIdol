@@ -1,5 +1,7 @@
 package com.ls.entertainment.puzzleidol.ui.webimport
 
+import com.ls.entertainment.puzzleidol.data.custom.ImageSize
+import com.ls.entertainment.puzzleidol.data.custom.ImageProbe
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.ls.entertainment.puzzleidol.FakeCustomCollections
@@ -22,12 +24,35 @@ class ImportViewModelTest {
 
     private val own = FakeCustomCollections()
 
+    /** 800x1200 unless the address says otherwise: /WxH, or /broken. */
+    private val probe = ImageProbe { url, _ ->
+        val name = url.substringAfterLast('/')
+        when {
+            name == "broken" -> null
+            'x' in name -> name.substringBefore('x').toInt().let { w -> ImageSize(w, name.substringAfter('x').toInt()) }
+            else -> ImageSize(800, 1200)
+        }
+    }
+
+    private fun viewModel(vararg names: String) = ImportViewModel(
+        SavedStateHandle(
+            mapOf("name" to "a", "pageUrl" to "https://x/", "urls" to names.map { "https://x/$it" }.toTypedArray())
+        ),
+        own,
+        ImageImporter({ _, _ -> null }, File("unused")),
+        probe,
+    )
+
+    private fun ImportViewModel.visible() = uiState.value.visible.map { it.substringAfterLast('/') }
+    private fun ImportViewModel.chosen() = uiState.value.selected.map { it.substringAfterLast('/') }.toSet()
+
     private fun viewModel(count: Int) = ImportViewModel(
         SavedStateHandle(
             mapOf("name" to "a", "pageUrl" to "https://x/", "urls" to Array(count) { "https://x/$it" })
         ),
         own,
         ImageImporter({ _, _ -> null }, File("unused")),
+        probe,
     )
 
     @Test
@@ -54,6 +79,7 @@ class ImportViewModelTest {
             SavedStateHandle(mapOf("name" to "a", "pageUrl" to "https://x/", "urls" to arrayOf("https://x/0"))),
             own,
             ImageImporter({ _, _ -> awaitCancellation() }, File("unused")),
+            probe,
         )
         viewModel.import()
         viewModel.toggle("https://x/0")
@@ -61,6 +87,58 @@ class ImportViewModelTest {
         viewModel.cancel()
         // The download runs on another thread; it must be over before Main is reset.
         viewModel.viewModelScope.coroutineContext.job.children.forEach { it.join() }
+    }
+
+    @Test
+    fun levels_filterByTheShortSide_andOnlyShownPicturesAreSelected() = runTest {
+        val viewModel = viewModel("400x3000", "600x800", "1200x900", "2000x1500", "broken")
+        assertEquals(listOf("600x800", "1200x900", "2000x1500"), viewModel.visible())
+        assertEquals(setOf("600x800", "1200x900", "2000x1500"), viewModel.chosen())
+
+        viewModel.setFilter(SizeFilter.HUGE)
+        assertEquals(listOf("2000x1500"), viewModel.visible())
+        assertEquals(setOf("2000x1500"), viewModel.chosen())
+
+        viewModel.setFilter(SizeFilter.LARGE)
+        assertEquals(listOf("2000x1500"), viewModel.visible())
+
+        viewModel.setFilter(SizeFilter.ALL)
+        assertEquals(5, viewModel.visible().size)
+        // too small cannot be chosen; unmeasured may turn out fine
+        assertEquals(setOf("600x800", "1200x900", "2000x1500", "broken"), viewModel.chosen())
+        viewModel.toggle("https://x/400x3000")
+        assertFalse("400x3000" in viewModel.chosen())
+    }
+
+    @Test
+    fun hiddenPictures_giveTheirPlaceToTheNextOnes() = runTest {
+        val names = Array(32) { if (it == 0) "100x100" else "p$it" }
+        val state = viewModel(*names).uiState.value
+        assertEquals(30, state.selected.size)
+        assertEquals(true, "https://x/p30" in state.selected)
+    }
+
+    @Test
+    fun deselectedByHand_staysDeselected_afterChangingLevel() = runTest {
+        val viewModel = viewModel("1500x1500", "600x800")
+        viewModel.toggle("https://x/1500x1500")
+        viewModel.setFilter(SizeFilter.HUGE)
+        assertEquals(emptySet<String>(), viewModel.chosen())
+        viewModel.setFilter(SizeFilter.FIT)
+        assertEquals(setOf("600x800"), viewModel.chosen())
+    }
+
+    @Test
+    fun importWaitsUntilEverythingIsMeasured() = runTest {
+        val viewModel = ImportViewModel(
+            SavedStateHandle(mapOf("name" to "a", "pageUrl" to "https://x/", "urls" to arrayOf("https://x/0"))),
+            own,
+            ImageImporter({ _, _ -> null }, File("unused")),
+            { _, _ -> awaitCancellation() },
+        )
+        assertEquals(true, viewModel.uiState.value.measuring)
+        viewModel.import()
+        assertEquals(null, viewModel.uiState.value.progress)
     }
 
     @Test

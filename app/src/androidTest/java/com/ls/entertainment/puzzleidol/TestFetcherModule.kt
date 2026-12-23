@@ -1,5 +1,7 @@
 package com.ls.entertainment.puzzleidol
 
+import com.ls.entertainment.puzzleidol.data.custom.ImageSize
+import com.ls.entertainment.puzzleidol.data.custom.ImageProbe
 import android.graphics.Bitmap
 import com.ls.entertainment.puzzleidol.data.custom.ImageFetcher
 import com.ls.entertainment.puzzleidol.data.di.FetcherModule
@@ -13,6 +15,11 @@ import java.io.ByteArrayOutputStream
 @Module
 @TestInstallIn(components = [SingletonComponent::class], replaces = [FetcherModule::class])
 object TestFetcherModule {
+    @Provides
+    fun probe(): ImageProbe = ImageProbe { url, _ ->
+        if (url.endsWith("/small")) ImageSize(100, 100) else ImageSize(600, 800)
+    }
+
     @Provides
     fun fetcher(): ImageFetcher = ImageFetcher { _, _ ->
         ByteArrayOutputStream().also {

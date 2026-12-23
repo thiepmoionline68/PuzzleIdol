@@ -51,7 +51,7 @@ class ImageImporter(private val fetcher: ImageFetcher, private val directory: Fi
     private fun store(bytes: ByteArray): File? {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
-        if (bounds.outMimeType !in TYPES || min(bounds.outWidth, bounds.outHeight) < MIN_SIDE) return null
+        if (bounds.outMimeType !in IMAGE_TYPES || min(bounds.outWidth, bounds.outHeight) < MIN_SIDE) return null
         val options = BitmapFactory.Options()
         // Halve while decoding, so a huge photo does not run out of memory.
         options.inSampleSize = 1
@@ -88,9 +88,5 @@ class ImageImporter(private val fetcher: ImageFetcher, private val directory: Fi
         }
     } catch (_: Exception) {
         0f
-    }
-
-    private companion object {
-        val TYPES = setOf("image/jpeg", "image/png", "image/webp")
     }
 }

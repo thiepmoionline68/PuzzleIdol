@@ -15,7 +15,14 @@ import androidx.recyclerview.widget.RecyclerView
 import com.ls.entertainment.puzzleidol.R
 import com.ls.entertainment.puzzleidol.databinding.ItemPickBinding
 
-data class PickItem(val number: Int, val url: String, val selected: Boolean)
+/** [size] is what to show under the picture: its dimensions, or a mark while unknown. */
+data class PickItem(
+    val number: Int,
+    val url: String,
+    val selected: Boolean,
+    val size: String,
+    val selectable: Boolean,
+)
 
 class PickAdapter(private val pageUrl: String, private val onClick: (PickItem) -> Unit) :
     ListAdapter<PickItem, PickAdapter.Holder>(Diff) {
@@ -39,22 +46,24 @@ class PickAdapter(private val pageUrl: String, private val onClick: (PickItem) -
                 placeholder(R.drawable.bg_placeholder)
                 error(R.drawable.bg_placeholder)
             }
-            picture.alpha = if (item.selected) 1f else 0.4f
-            check.isVisible = item.selected
-            root.contentDescription = root.context.getString(R.string.import_picture, item.number)
-            root.isSelected = item.selected
-            root.setOnClickListener { onClick(item) }
+            mark(item)
         }
     }
 
-    // A change of selection rebinds in place; the picture must not flash.
+    // A change of selection or size rebinds in place; the picture must not flash.
     override fun onBindViewHolder(holder: Holder, position: Int, payloads: List<Any>) {
         if (payloads.isEmpty()) return onBindViewHolder(holder, position)
-        val item = getItem(position)
-        holder.binding.picture.alpha = if (item.selected) 1f else 0.4f
-        holder.binding.check.isVisible = item.selected
-        holder.binding.root.isSelected = item.selected
-        holder.binding.root.setOnClickListener { onClick(item) }
+        holder.binding.mark(getItem(position))
+    }
+
+    private fun ItemPickBinding.mark(item: PickItem) {
+        picture.alpha = if (item.selected) 1f else 0.4f
+        check.isVisible = item.selected
+        dimensions.text = item.size
+        root.contentDescription = root.context.getString(R.string.import_picture_size, item.number, item.size)
+        root.isSelected = item.selected
+        root.isEnabled = item.selectable
+        root.setOnClickListener { onClick(item) }
     }
 
     private object Diff : DiffUtil.ItemCallback<PickItem>() {

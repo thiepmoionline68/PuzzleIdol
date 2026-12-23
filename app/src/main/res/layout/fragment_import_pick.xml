@@ -39,6 +39,42 @@
             android:textColor="@color/white"
             android:textSize="14sp" />
 
+        <RadioGroup
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="12dp"
+            android:layout_marginTop="4dp"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/filterFit"
+                style="@style/Widget.PuzzleIdol.FilterChip"
+                android:text="@string/filter_fit" />
+            <RadioButton
+                android:id="@+id/filterLarge"
+                style="@style/Widget.PuzzleIdol.FilterChip"
+                android:text="@string/filter_large" />
+            <RadioButton
+                android:id="@+id/filterHuge"
+                style="@style/Widget.PuzzleIdol.FilterChip"
+                android:text="@string/filter_huge" />
+            <RadioButton
+                android:id="@+id/filterAll"
+                style="@style/Widget.PuzzleIdol.FilterChip"
+                android:text="@string/filter_all" />
+        </RadioGroup>
+
+        <TextView
+            android:id="@+id/emptyText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:padding="24dp"
+            android:text="@string/filter_empty"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:visibility="gone" />
+
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/pickList"
             android:layout_width="match_parent"

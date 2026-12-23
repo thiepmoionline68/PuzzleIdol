@@ -52,14 +52,23 @@ class RoomCustomCollectionRepository @Inject constructor(
         dao.allCollections().find { it.name.equals(name.trim(), ignoreCase = true) }
 
     override suspend fun add(name: String, pictures: List<ImportedPicture>): String {
-        val id = named(name)?.id ?: newId().also { dao.insert(CustomCollectionEntity(it, name.trim())) }
-        dao.insert(pictures.map { CustomPictureEntity(newId(), id, it.file.path, it.sourceUrl) })
-        return id
+        try {
+            val existing = named(name)
+            val id = existing?.id ?: newId()
+            dao.add(
+                CustomCollectionEntity(id, name.trim()).takeIf { existing == null },
+                pictures.map { CustomPictureEntity(newId(), id, it.file.path, it.sourceUrl) },
+            )
+            return id
+        } catch (e: Exception) {
+            pictures.forEach { it.file.delete() } // no row will ever refer to them
+            throw e
+        }
     }
 
     override suspend fun sourceUrls(name: String): Set<String> {
         val id = named(name)?.id ?: return emptySet()
-        return dao.picturesOf(id).map { it.sourceUrl }.toSet()
+        return dao.picturesOf(id).filter { File(it.path).exists() }.map { it.sourceUrl }.toSet()
     }
 
     override suspend fun delete(collectionId: String) {

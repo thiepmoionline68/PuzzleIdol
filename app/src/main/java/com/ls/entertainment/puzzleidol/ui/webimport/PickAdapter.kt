@@ -2,17 +2,22 @@ package com.ls.entertainment.puzzleidol.ui.webimport
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import android.webkit.WebSettings
+import coil3.load
+import coil3.network.NetworkHeaders
+import coil3.network.httpHeaders
+import coil3.request.error
+import coil3.request.placeholder
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.ls.entertainment.puzzleidol.R
 import com.ls.entertainment.puzzleidol.databinding.ItemPickBinding
-import com.ls.entertainment.puzzleidol.ui.common.loadPicture
 
 data class PickItem(val number: Int, val url: String, val selected: Boolean)
 
-class PickAdapter(private val onClick: (PickItem) -> Unit) :
+class PickAdapter(private val pageUrl: String, private val onClick: (PickItem) -> Unit) :
     ListAdapter<PickItem, PickAdapter.Holder>(Diff) {
 
     class Holder(val binding: ItemPickBinding) : RecyclerView.ViewHolder(binding.root)
@@ -23,7 +28,17 @@ class PickAdapter(private val onClick: (PickItem) -> Unit) :
     override fun onBindViewHolder(holder: Holder, position: Int) {
         val item = getItem(position)
         with(holder.binding) {
-            picture.loadPicture(item.url)
+            // Ask like the page did, or sites with hotlink protection answer with nothing.
+            picture.load(item.url) {
+                httpHeaders(
+                    NetworkHeaders.Builder()
+                        .set("User-Agent", WebSettings.getDefaultUserAgent(picture.context))
+                        .set("Referer", pageUrl)
+                        .build()
+                )
+                placeholder(R.drawable.bg_placeholder)
+                error(R.drawable.bg_placeholder)
+            }
             picture.alpha = if (item.selected) 1f else 0.4f
             check.isVisible = item.selected
             root.contentDescription = root.context.getString(R.string.import_picture, item.number)

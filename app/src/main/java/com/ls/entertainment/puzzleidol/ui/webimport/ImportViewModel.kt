@@ -63,6 +63,7 @@ class ImportViewModel @Inject constructor(
     /** False when the collection is full. */
     fun toggle(url: String): Boolean {
         val current = state.value
+        if (current.progress != null) return true // frozen while downloading
         val next = when {
             url in current.selected -> current.selected - url
             current.selected.size < current.room -> current.selected + url

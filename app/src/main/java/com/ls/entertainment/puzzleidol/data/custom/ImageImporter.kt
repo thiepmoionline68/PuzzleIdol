@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Matrix
 import android.media.ExifInterface
+import com.ls.entertainment.puzzleidol.data.image.centerCrop
 import java.io.File
 import java.util.UUID
 import kotlin.math.max
@@ -54,16 +55,18 @@ class ImageImporter(private val fetcher: ImageFetcher, private val directory: Fi
         val options = BitmapFactory.Options()
         // Halve while decoding, so a huge photo does not run out of memory.
         options.inSampleSize = 1
-        while (max(bounds.outWidth, bounds.outHeight) / (options.inSampleSize * 2) >= MAX_SIDE) {
+        val shown = centerCrop(bounds.outWidth, bounds.outHeight)
+        while (max(shown.width, shown.height) / (options.inSampleSize * 2) >= MAX_SIDE) {
             options.inSampleSize *= 2
         }
         val decoded = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options) ?: return null
-        val scale = min(1f, MAX_SIDE.toFloat() / max(decoded.width, decoded.height))
-        val matrix = Matrix().apply {
-            setScale(scale, scale)
-            postRotate(rotation(bytes))
-        }
-        val result = Bitmap.createBitmap(decoded, 0, 0, decoded.width, decoded.height, matrix, true)
+        val turn = Matrix().apply { postRotate(rotation(bytes)) }
+        val upright = Bitmap.createBitmap(decoded, 0, 0, decoded.width, decoded.height, turn, true)
+        // Cut to the board's 3:4 first, so shrinking a wide picture does not waste its pixels.
+        val crop = centerCrop(upright.width, upright.height)
+        val scale = min(1f, MAX_SIDE.toFloat() / max(crop.width, crop.height))
+        val shrink = Matrix().apply { setScale(scale, scale) }
+        val result = Bitmap.createBitmap(upright, crop.x, crop.y, crop.width, crop.height, shrink, true)
         directory.mkdirs()
         val file = File(directory, "${UUID.randomUUID()}.jpg")
         try {

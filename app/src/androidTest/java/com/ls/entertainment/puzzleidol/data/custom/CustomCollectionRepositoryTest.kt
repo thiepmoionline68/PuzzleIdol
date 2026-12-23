@@ -57,6 +57,9 @@ class CustomCollectionRepositoryTest {
         repository.add("b", listOf(picture("https://x/3").also { it.file.delete() }))
         gone.file.delete()
         assertEquals(listOf(1), all().map { it.pictures.size })
+        // A lost file can be downloaded again instead of counting as already there.
+        assertEquals(setOf("https://x/2"), repository.sourceUrls("a"))
+        assertEquals(emptySet<String>(), repository.sourceUrls("b"))
     }
 
     @Test

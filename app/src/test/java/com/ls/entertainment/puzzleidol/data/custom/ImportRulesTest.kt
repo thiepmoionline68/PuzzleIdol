@@ -17,6 +17,18 @@ class ImportRulesTest {
     }
 
     @Test
+    fun pastedAddress_alreadyEncoded_isNotEncodedTwice() {
+        val pasted = "https://vi.wikipedia.org/wiki/%C3%81o_d%C3%A0i?q=a%20b&x=1#top"
+        assertEquals(pasted, pageUrl(pasted))
+    }
+
+    @Test
+    fun scriptResult_dropsFormatsTheImporterCannotUse() {
+        val json = """["https://x/a.svg","https://x/b.GIF?w=1","https://x/c.png?f=a.svg"]"""
+        assertEquals(listOf("https://x/c.png?f=a.svg"), pictureUrls(json))
+    }
+
+    @Test
     fun address_rejectsAnythingButAnHttpsSite() {
         listOf("", "   ", "http://x.vn", "file:///sdcard/a", "javascript:alert(1)", "hello", "https://")
             .forEach { assertNull(it, pageUrl(it)) }

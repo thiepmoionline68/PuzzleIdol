@@ -7,6 +7,7 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
+import androidx.navigation.fragment.navArgs
 import com.google.android.material.snackbar.Snackbar
 import com.ls.entertainment.puzzleidol.R
 import com.ls.entertainment.puzzleidol.data.custom.MAX_PICTURES
@@ -18,6 +19,7 @@ import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
 class ImportPickFragment : Fragment(R.layout.fragment_import_pick) {
+    private val args: ImportPickFragmentArgs by navArgs()
     private val viewModel: ImportViewModel by viewModels()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -31,7 +33,7 @@ class ImportPickFragment : Fragment(R.layout.fragment_import_pick) {
         fun message(text: String) =
             Snackbar.make(binding.root, text, Snackbar.LENGTH_LONG).setAnchorView(binding.importButton).show()
 
-        val adapter = PickAdapter { item ->
+        val adapter = PickAdapter(args.pageUrl) { item ->
             if (!viewModel.toggle(item.url)) message(getString(R.string.import_full, MAX_PICTURES))
         }
         binding.pickList.adapter = adapter

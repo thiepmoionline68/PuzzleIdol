@@ -1,7 +1,7 @@
 package com.ls.entertainment.puzzleidol.data.custom
 
 import kotlinx.serialization.json.Json
-import java.net.URI
+import java.net.IDN
 import java.net.URL
 
 const val MAX_PICTURES = 30
@@ -13,16 +13,25 @@ const val MAX_NAME = 30
 const val MAX_FOUND = 100
 private const val MAX_URL = 1000
 
-/** What the player typed as an https address, or null when it is not one. */
+/** What the player typed or pasted as an https address, or null when it is not one. */
 fun pageUrl(input: String): String? {
     val text = input.trim().let { if ("://" in it) it else "https://$it" }
     if (!text.startsWith("https://", ignoreCase = true)) return null
     return try {
         val url = URL(text)
         if ('.' !in url.host || ' ' in url.host) return null
-        URI(url.protocol, url.authority, url.path, url.query, url.ref).toASCIIString()
+        "https://" + IDN.toASCII(url.authority) + escape(url.file + url.ref?.let { "#$it" }.orEmpty())
     } catch (_: Exception) {
         null
+    }
+}
+
+// Only what cannot appear in an address: a pasted one is encoded already and must stay as it is.
+private fun escape(text: String): String = buildString {
+    for (byte in text.toByteArray()) {
+        val char = byte.toInt().toChar()
+        if (byte in 33..126 && char !in "\"<>\\^`{|}") append(char)
+        else append("%%%02X".format(byte.toInt() and 0xFF))
     }
 }
 
@@ -30,6 +39,7 @@ fun pageUrl(input: String): String? {
 fun pictureUrls(scriptResult: String): List<String> = try {
     Json.decodeFromString<List<String>>(scriptResult)
         .filter { it.startsWith("https://") && it.length <= MAX_URL }
+        .filterNot { url -> url.substringBefore('?').lowercase().let { it.endsWith(".svg") || it.endsWith(".gif") } }
         .distinct()
         .take(MAX_FOUND)
 } catch (_: IllegalArgumentException) {

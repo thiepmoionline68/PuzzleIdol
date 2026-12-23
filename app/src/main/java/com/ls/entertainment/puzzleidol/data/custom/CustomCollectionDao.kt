@@ -52,6 +52,12 @@ abstract class CustomCollectionDao {
     @Query("DELETE FROM custom_collection WHERE id = :id")
     abstract suspend fun deleteCollection(id: String)
 
+    @Transaction
+    open suspend fun add(newCollection: CustomCollectionEntity?, pictures: List<CustomPictureEntity>) {
+        newCollection?.let { insert(it) }
+        insert(pictures)
+    }
+
     /** Returns the removed pictures, so their files can be deleted. */
     @Transaction
     open suspend fun delete(id: String): List<CustomPictureEntity> {

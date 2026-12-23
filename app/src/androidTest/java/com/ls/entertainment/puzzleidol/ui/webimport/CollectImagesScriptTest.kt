@@ -25,7 +25,7 @@ class CollectImagesScriptTest {
         val script = instrumentation.targetContext.assets.open("collect_images.js").bufferedReader().readText()
         val html = """
             <meta property="og:image" content="/cover.jpg">
-            <img src="small.jpg" srcset="w300.jpg 300w, w900.jpg 900w">
+            <img src="small.jpg" srcset="w300.jpg 300w,w900.jpg 900w">
             <img src="lazy-placeholder.gif" data-src="/lazy.jpg">
             <img src="icon.png">
             <img src="http://x/insecure.jpg">

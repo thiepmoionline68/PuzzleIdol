@@ -100,4 +100,5 @@
     <string name="difficulty_easy_free">DỄ  3×4</string>
     <string name="difficulty_medium_free">VỪA  4×5</string>
     <string name="difficulty_hard_free">KHÓ  5×7</string>
+    <string name="import_page_crashed">Trang này quá nặng nên đã bị đóng. Thử một trang khác.</string>
 </resources>

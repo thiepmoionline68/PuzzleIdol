@@ -10,7 +10,7 @@
   // The widest candidate of "a.jpg 300w, b.jpg 900w".
   function widest(set) {
     var best = null, size = -1;
-    (set || '').split(/,\s+/).forEach(function (part) {
+    (set || '').split(/,(?=\s*\S+\s+[\d.]+[wx])|,\s+/).forEach(function (part) {
       var bits = part.trim().split(/\s+/);
       var width = parseFloat(bits[1]) || 0;
       if (bits[0] && width > size) { best = bits[0]; size = width; }

@@ -52,7 +52,14 @@ class ImageImporterTest {
         assertEquals(3, result.skipped)
         assertEquals(listOf(1, 2, 3, 4, 5), progress)
         val sizes = result.pictures.map { BitmapFactory.decodeFile(it.file.path).run { width to height } }
-        assertEquals(listOf(960 to 1440, 600 to 800), sizes)
+        assertEquals(listOf(1080 to 1440, 600 to 800), sizes)
+    }
+
+    @Test
+    fun widePicture_isCroppedBeforeShrinking_soItStaysSharp() = runBlocking {
+        val wide = ImageImporter({ _, _ -> png(4000, 1000) }, directory)
+        val file = wide.import(listOf("https://x/banner"), "https://x/", 1) {}.pictures.single().file
+        assertEquals(750 to 1000, BitmapFactory.decodeFile(file.path).run { width to height })
     }
 
     @Test

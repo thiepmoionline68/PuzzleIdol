@@ -3,6 +3,8 @@ package com.ls.entertainment.puzzleidol.ui.webimport
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.View
+import android.widget.Toast
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -52,6 +54,17 @@ class ImportWebFragment : Fragment(R.layout.fragment_import_web) {
             override fun doUpdateVisitedHistory(view: WebView, url: String, isReload: Boolean) {
                 back.isEnabled = view.canGoBack()
                 binding.host.text = android.net.Uri.parse(url).host
+            }
+
+            // A heavy page can crash the renderer; without this the whole app dies with it.
+            override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
+                (view.parent as? android.view.ViewGroup)?.removeView(view)
+                view.destroy()
+                web = null
+                webState = null
+                Toast.makeText(view.context, R.string.import_page_crashed, Toast.LENGTH_LONG).show()
+                findNavController().popBackStack()
+                return true
             }
 
             override fun onPageFinished(view: WebView, url: String) {

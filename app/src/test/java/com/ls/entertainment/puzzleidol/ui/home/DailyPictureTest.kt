@@ -30,4 +30,10 @@ class DailyPictureTest {
     fun noUnlocked_null() {
         assertNull(dailyPicture(catalogOf(collection("locked", 300, "x")), 5))
     }
+
+    @Test
+    fun skipsOwnCollections() {
+        val own = collection("user_1", 0, "user_p").copy(custom = true)
+        assertNull(dailyPicture(catalogOf(own), 0))
+    }
 }

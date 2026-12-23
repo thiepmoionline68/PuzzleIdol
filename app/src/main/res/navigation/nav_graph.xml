@@ -15,6 +15,7 @@
         <action android:id="@+id/action_home_to_collection" app:destination="@id/collectionFragment" app:enterAnim="@animator/screen_enter" app:exitAnim="@animator/screen_exit" app:popEnterAnim="@animator/screen_pop_enter" app:popExitAnim="@animator/screen_pop_exit" />
         <action android:id="@+id/action_home_to_difficulty" app:destination="@id/difficultyFragment" app:enterAnim="@animator/screen_enter" app:exitAnim="@animator/screen_exit" app:popEnterAnim="@animator/screen_pop_enter" app:popExitAnim="@animator/screen_pop_exit" />
         <action android:id="@+id/action_home_to_album" app:destination="@id/albumFragment" app:enterAnim="@animator/screen_enter" app:exitAnim="@animator/screen_exit" app:popEnterAnim="@animator/screen_pop_enter" app:popExitAnim="@animator/screen_pop_exit" />
+        <action android:id="@+id/action_home_to_import" app:destination="@id/importFormFragment" app:enterAnim="@animator/screen_enter" app:exitAnim="@animator/screen_exit" app:popEnterAnim="@animator/screen_pop_enter" app:popExitAnim="@animator/screen_pop_exit" />
         <action android:id="@+id/action_home_to_streak" app:destination="@id/streakDialog" />
     </fragment>
 
@@ -55,6 +56,29 @@
         android:id="@+id/albumFragment"
         android:name="com.ls.entertainment.puzzleidol.ui.album.AlbumFragment">
         <action android:id="@+id/action_album_to_difficulty" app:destination="@id/difficultyFragment" app:enterAnim="@animator/screen_enter" app:exitAnim="@animator/screen_exit" app:popEnterAnim="@animator/screen_pop_enter" app:popExitAnim="@animator/screen_pop_exit" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/importFormFragment"
+        android:name="com.ls.entertainment.puzzleidol.ui.webimport.ImportFormFragment">
+        <action android:id="@+id/action_import_form_to_web" app:destination="@id/importWebFragment" app:enterAnim="@animator/screen_enter" app:exitAnim="@animator/screen_exit" app:popEnterAnim="@animator/screen_pop_enter" app:popExitAnim="@animator/screen_pop_exit" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/importWebFragment"
+        android:name="com.ls.entertainment.puzzleidol.ui.webimport.ImportWebFragment">
+        <argument android:name="name" app:argType="string" />
+        <argument android:name="url" app:argType="string" />
+        <action android:id="@+id/action_import_web_to_pick" app:destination="@id/importPickFragment" app:enterAnim="@animator/screen_enter" app:exitAnim="@animator/screen_exit" app:popEnterAnim="@animator/screen_pop_enter" app:popExitAnim="@animator/screen_pop_exit" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/importPickFragment"
+        android:name="com.ls.entertainment.puzzleidol.ui.webimport.ImportPickFragment">
+        <argument android:name="name" app:argType="string" />
+        <argument android:name="pageUrl" app:argType="string" />
+        <argument android:name="urls" app:argType="string[]" />
+        <action android:id="@+id/action_import_pick_to_collection" app:destination="@id/collectionFragment" app:popUpTo="@id/homeFragment" app:popUpToInclusive="false" app:enterAnim="@animator/screen_enter" app:exitAnim="@animator/screen_exit" app:popEnterAnim="@animator/screen_pop_enter" app:popExitAnim="@animator/screen_pop_exit" />
     </fragment>
 
     <dialog

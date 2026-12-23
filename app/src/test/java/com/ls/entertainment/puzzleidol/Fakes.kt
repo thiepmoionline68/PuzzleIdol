@@ -1,5 +1,7 @@
 package com.ls.entertainment.puzzleidol
 
+import com.ls.entertainment.puzzleidol.data.custom.CustomCollectionRepository
+import com.ls.entertainment.puzzleidol.data.custom.ImportedPicture
 import android.graphics.Bitmap
 import com.ls.entertainment.puzzleidol.data.image.ImageRepository
 import com.ls.entertainment.puzzleidol.data.catalog.CatalogRepository
@@ -25,6 +27,20 @@ fun catalogOf(vararg collections: PuzzleCollection) = Catalog(1, collections.toL
 class FakeCatalogRepository(initial: Catalog) : CatalogRepository {
     override val catalog = MutableStateFlow(initial)
     override suspend fun refresh() = Unit
+}
+
+class FakeCustomCollections(vararg initial: PuzzleCollection) : CustomCollectionRepository {
+    override val collections = MutableStateFlow(initial.toList())
+    val added = mutableListOf<Pair<String, List<ImportedPicture>>>()
+    var sources = emptySet<String>()
+    override suspend fun add(name: String, pictures: List<ImportedPicture>): String {
+        added += name to pictures
+        return "user_new"
+    }
+    override suspend fun sourceUrls(name: String) = sources
+    override suspend fun delete(collectionId: String) {
+        collections.value = collections.value.filterNot { it.id == collectionId }
+    }
 }
 
 class FakeImageRepository : ImageRepository {

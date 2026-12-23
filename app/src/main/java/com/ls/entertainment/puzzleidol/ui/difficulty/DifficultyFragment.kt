@@ -80,15 +80,23 @@ class DifficultyFragment : Fragment(R.layout.fragment_difficulty) {
             }
             // A finished level pays no coins again, so it must not promise any.
             binding.easyButton.setText(
-                if (Difficulty.EASY in data.done) R.string.difficulty_easy_done else R.string.difficulty_easy
+                when {
+                    Difficulty.EASY in data.done -> R.string.difficulty_easy_done
+                    data.custom -> R.string.difficulty_easy_free
+                    else -> R.string.difficulty_easy
+                }
             )
             binding.mediumButton.setText(
-                if (Difficulty.MEDIUM in data.done) R.string.difficulty_medium_done
-                else R.string.difficulty_medium
+                when {
+                    Difficulty.MEDIUM in data.done -> R.string.difficulty_medium_done
+                    data.custom -> R.string.difficulty_medium_free
+                    else -> R.string.difficulty_medium
+                }
             )
             binding.hardButton.setText(
                 when {
                     Difficulty.HARD in data.done -> R.string.difficulty_hard_done
+                    data.hardUnlocked && data.custom -> R.string.difficulty_hard_free
                     data.hardUnlocked -> R.string.difficulty_hard
                     else -> R.string.difficulty_hard_locked
                 }

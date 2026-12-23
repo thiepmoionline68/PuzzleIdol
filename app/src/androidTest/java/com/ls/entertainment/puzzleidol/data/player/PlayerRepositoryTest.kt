@@ -144,11 +144,21 @@ class PlayerRepositoryTest {
         }
         val migrated = Room.databaseBuilder(context, PlayerDatabase::class.java, name)
             .setDriver(BundledSQLiteDriver())
-            .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
+            .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
             .build()
         val state = RoomPlayerRepository(migrated.playerDao()).player.first()
+        assertEquals(emptyList<Any>(), migrated.customDao().pictures().first())
         migrated.close()
         assertEquals(7, state.coins)
         assertTrue(state.tutorialSeen)
+    }
+
+    @Test
+    fun ownPictures_earnStarsButNoCoins() = runBlocking {
+        assertEquals(0, win("user_1", daily = true))
+        assertFalse(repository.openChest("user_c"))
+        assertEquals(0, state().coins)
+        assertEquals(setOf(Difficulty.EASY), state().stars["user_1"])
+        assertEquals(1, state().streakDays)
     }
 }

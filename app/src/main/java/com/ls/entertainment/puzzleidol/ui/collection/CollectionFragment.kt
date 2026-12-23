@@ -1,5 +1,6 @@
 package com.ls.entertainment.puzzleidol.ui.collection
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import android.animation.AnimatorInflater
 import android.os.Bundle
 import android.view.View
@@ -38,6 +39,17 @@ class CollectionFragment : Fragment(R.layout.fragment_collection) {
         binding.root.applySystemBarsPadding()
         waitForContent()
         binding.backButton.setOnClickListener { findNavController().navigateUp() }
+        binding.deleteButton.setOnClickListener {
+            MaterialAlertDialogBuilder(requireContext())
+                .setTitle(binding.title.text)
+                .setMessage(R.string.delete_question)
+                .setPositiveButton(R.string.delete) { _, _ ->
+                    viewModel.delete()
+                    findNavController().popBackStack(R.id.homeFragment, false)
+                }
+                .setNegativeButton(R.string.cancel, null)
+                .show()
+        }
 
         val adapter = PictureCardAdapter { picture ->
             navigateSafely(CollectionFragmentDirections.actionCollectionToDifficulty(picture.id))
@@ -68,13 +80,17 @@ class CollectionFragment : Fragment(R.layout.fragment_collection) {
             binding.progress.progress = data.done
             val total = data.pictures.size
             binding.progressText.text = when (data.chest) {
+                ChestState.NONE -> getString(R.string.own_progress, data.done, total)
                 ChestState.LOCKED -> getString(R.string.chest_locked, data.done, total, CHEST_REWARD)
                 ChestState.READY -> getString(R.string.chest_ready, CHEST_REWARD)
                 ChestState.OPENED -> getString(R.string.chest_opened, data.done, total)
             }
+            binding.chest.isVisible = data.chest != ChestState.NONE
+            binding.deleteButton.isVisible = data.chest == ChestState.NONE
             binding.chest.alpha = if (data.chest == ChestState.OPENED) 0.4f else 1f
             binding.chest.setOnClickListener {
                 val message = when (data.chest) {
+                    ChestState.NONE -> return@setOnClickListener
                     ChestState.LOCKED -> getString(R.string.chest_missing, total - data.done, CHEST_REWARD)
                     ChestState.READY -> getString(R.string.chest_reward, CHEST_REWARD)
                     ChestState.OPENED -> getString(R.string.chest_done)

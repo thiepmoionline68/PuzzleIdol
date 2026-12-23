@@ -50,4 +50,11 @@ class DifficultyViewModelTest {
     fun unknownPicture_isError() = runTest {
         assertEquals(UiState.Error, viewModel("gone", emptyList()).settled())
     }
+
+    @Test
+    fun ownPicture_isMarkedSoNoCoinsArePromised() = runTest {
+        catalog.catalog.value = catalogOf(collection("c", 0, "a").copy(custom = true))
+        val data = (viewModel("a", emptyList()).settled() as UiState.Success).data
+        assertTrue(data.custom)
+    }
 }

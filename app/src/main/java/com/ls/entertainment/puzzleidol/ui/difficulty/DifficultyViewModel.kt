@@ -1,5 +1,6 @@
 package com.ls.entertainment.puzzleidol.ui.difficulty
 
+import com.ls.entertainment.puzzleidol.data.model.isCustom
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -15,7 +16,13 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 
-data class DifficultyData(val imageUrl: String, val done: Set<Difficulty>, val picturesToHard: Int) {
+data class DifficultyData(
+    val imageUrl: String,
+    val done: Set<Difficulty>,
+    val picturesToHard: Int,
+    /** An own picture pays no coins. */
+    val custom: Boolean,
+) {
     val hardUnlocked: Boolean get() = picturesToHard == 0
 }
 
@@ -35,6 +42,9 @@ class DifficultyViewModel @Inject constructor(
                     imageUrl = picture.imageUrl,
                     done = state.stars[pictureId].orEmpty(),
                     picturesToHard = state.picturesToHard,
+                    custom = isCustom(pictureId) || current.collections.any { c ->
+                        c.custom && c.pictures.any { it.id == pictureId }
+                    },
                 )
             )
         }

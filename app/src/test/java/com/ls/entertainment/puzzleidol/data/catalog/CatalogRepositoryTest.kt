@@ -1,5 +1,7 @@
 package com.ls.entertainment.puzzleidol.data.catalog
 
+import com.ls.entertainment.puzzleidol.collection
+import com.ls.entertainment.puzzleidol.FakeCustomCollections
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -19,7 +21,8 @@ class CatalogRepositoryTest {
         override suspend fun read() = json("default", "file:///android_asset/images/a.png")
     }
     private val remote = FakeRemote()
-    private val repository = DefaultCatalogRepository(remote, default)
+    private val own = FakeCustomCollections()
+    private val repository = DefaultCatalogRepository(remote, default, own)
 
     private suspend fun currentId() = repository.catalog.first().collections.single().id
 
@@ -53,5 +56,17 @@ class CatalogRepositoryTest {
         remote.onRefresh = { throw java.io.IOException("offline") }
         repository.refresh()
         assertEquals("remote", currentId())
+    }
+
+    @Test
+    fun ownCollections_followTheCatalog() = runTest {
+        own.collections.value = listOf(collection("user_1", 0, "user_p").copy(custom = true))
+        assertEquals(listOf("default", "user_1"), repository.catalog.first().collections.map { it.id })
+    }
+
+    @Test
+    fun remoteCatalog_cannotUseTheOwnPrefix() = runTest {
+        remote.value = json("user_x", "https://x/a.png")
+        assertEquals("default", currentId())
     }
 }

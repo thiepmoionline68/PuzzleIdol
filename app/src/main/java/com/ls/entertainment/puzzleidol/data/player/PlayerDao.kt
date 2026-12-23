@@ -1,5 +1,6 @@
 package com.ls.entertainment.puzzleidol.data.player
 
+import com.ls.entertainment.puzzleidol.data.model.isCustom
 import androidx.room3.Dao
 import androidx.room3.Insert
 import androidx.room3.OnConflictStrategy
@@ -70,8 +71,10 @@ abstract class PlayerDao {
     open suspend fun recordWin(pictureId: String, difficulty: Difficulty, isDaily: Boolean, today: Long): Int {
         val player = playerRow() ?: PlayerEntity().also { createPlayer(it) }
         val firstTime = addStar(StarEntity(pictureId, difficulty.name)) != -1L
-        val bonus = isDaily && player.lastDailyDay != today
-        val earned = (if (firstTime) difficulty.reward else 0) + (if (bonus) DAILY_BONUS else 0)
+        // The player picks what goes into an own collection, so it must not be a source of coins.
+        val pays = !isCustom(pictureId)
+        val bonus = pays && isDaily && player.lastDailyDay != today
+        val earned = (if (pays && firstTime) difficulty.reward else 0) + (if (bonus) DAILY_BONUS else 0)
         val streak = when (player.lastWinDay) {
             today -> player.streakDays
             today - 1 -> player.streakDays + 1
@@ -107,7 +110,7 @@ abstract class PlayerDao {
 
     @Transaction
     open suspend fun openChest(collectionId: String): Boolean {
-        if (addChest(ChestEntity(collectionId)) == -1L) return false
+        if (isCustom(collectionId) || addChest(ChestEntity(collectionId)) == -1L) return false
         val player = playerRow() ?: PlayerEntity().also { createPlayer(it) }
         updatePlayer(player.copy(coins = player.coins + CHEST_REWARD))
         return true

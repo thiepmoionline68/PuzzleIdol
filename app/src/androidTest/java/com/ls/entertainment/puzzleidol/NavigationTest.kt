@@ -1,5 +1,10 @@
 package com.ls.entertainment.puzzleidol
 
+import androidx.test.espresso.action.ViewActions.closeSoftKeyboard
+import androidx.test.espresso.action.ViewActions.replaceText
+import androidx.test.espresso.action.ViewActions.swipeUp
+import androidx.test.espresso.assertion.ViewAssertions.doesNotExist
+import androidx.test.espresso.matcher.ViewMatchers.hasErrorText
 import android.content.pm.ActivityInfo
 import android.view.InputDevice
 import android.view.MotionEvent
@@ -186,6 +191,51 @@ class NavigationTest {
             await(allOf(withId(R.id.hintButton), isEnabled()))
             tap(R.id.hintButton)
             await(withText("Bạn còn thiếu 20 xu để dùng gợi ý. Thắng thêm ván để kiếm xu."))
+        }
+    }
+
+    @Test
+    fun ownCollection_isImported_playableWithoutCoins_andDeletable() {
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            tap(R.id.startButton)
+            await(R.id.homeRoot)
+            scenario.onActivity { activity ->
+                val host = activity.supportFragmentManager
+                    .findFragmentById(R.id.navHost) as NavHostFragment
+                host.navController.navigate(
+                    R.id.importPickFragment,
+                    bundleOf(
+                        "name" to "Của tôi",
+                        "pageUrl" to "https://x/",
+                        "urls" to arrayOf("https://x/1", "https://x/2"),
+                    ),
+                )
+            }
+            tap(withText("THÊM 2 ẢNH"))
+            await(withText("Của tôi"))
+            await(withText("0/2 ảnh"))
+            tap(withContentDescription(startsWith("Của tôi 1")))
+            await(withText("DỄ 3×4"))
+            tap(R.id.backButton)
+            tap(R.id.deleteButton)
+            tap(withText("Xoá"))
+            await(R.id.homeRoot)
+            onView(withText("Của tôi")).check(doesNotExist())
+        }
+    }
+
+    @Test
+    fun newCollectionForm_refusesAnAddressThatIsNotHttps() {
+        ActivityScenario.launch(MainActivity::class.java).use {
+            tap(R.id.startButton)
+            await(R.id.homeRoot)
+            onView(withId(R.id.collectionList)).perform(swipeUp())
+            tap(withText("Tạo bộ mới"))
+            await(R.id.nameInput)
+            onView(withId(R.id.nameInput)).perform(replaceText("Mèo"))
+            onView(withId(R.id.urlInput)).perform(replaceText("http://x.vn"), closeSoftKeyboard())
+            tap(R.id.openButton)
+            await(hasErrorText("Địa chỉ phải là một trang https"))
         }
     }
 

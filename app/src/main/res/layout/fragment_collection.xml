@@ -28,10 +28,16 @@
                 android:id="@+id/title"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="@dimen/touch_target"
                 android:layout_weight="1"
                 android:gravity="center"
                 android:textAppearance="@style/TextAppearance.PuzzleIdol.Title" />
+
+            <ImageButton
+                android:id="@+id/deleteButton"
+                style="@style/Widget.PuzzleIdol.BackButton"
+                android:contentDescription="@string/delete_collection"
+                android:src="@drawable/ic_delete"
+                android:visibility="invisible" />
         </LinearLayout>
 
         <LinearLayout

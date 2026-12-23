@@ -1,5 +1,7 @@
 package com.ls.entertainment.puzzleidol.data.catalog
 
+import kotlinx.coroutines.flow.combine
+import com.ls.entertainment.puzzleidol.data.custom.CustomCollectionRepository
 import com.ls.entertainment.puzzleidol.data.model.Catalog
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -20,12 +22,17 @@ interface CatalogRepository {
 class DefaultCatalogRepository @Inject constructor(
     private val remote: RemoteCatalogSource,
     private val default: DefaultCatalogSource,
+    custom: CustomCollectionRepository,
 ) : CatalogRepository {
     private val state = MutableStateFlow<Catalog?>(null)
 
-    override val catalog: Flow<Catalog> = state
+    private val published: Flow<Catalog> = state
         .onStart { if (state.value == null) state.compareAndSet(null, load()) }
         .filterNotNull()
+
+    override val catalog: Flow<Catalog> = combine(published, custom.collections) { base, own ->
+        base.copy(collections = base.collections + own)
+    }
 
     override suspend fun refresh() {
         try {

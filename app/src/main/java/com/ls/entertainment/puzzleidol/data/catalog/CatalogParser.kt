@@ -3,6 +3,7 @@ package com.ls.entertainment.puzzleidol.data.catalog
 import com.ls.entertainment.puzzleidol.data.model.Catalog
 import com.ls.entertainment.puzzleidol.data.model.Picture
 import com.ls.entertainment.puzzleidol.data.model.PuzzleCollection
+import com.ls.entertainment.puzzleidol.data.model.isCustom
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
@@ -49,9 +50,9 @@ fun parseCatalog(text: String, allowAssetUrls: Boolean): Catalog? {
     val collectionIds = mutableSetOf<String>()
     val pictureIds = mutableSetOf<String>()
     val collections = dto.collections.mapNotNull { c ->
-        if (c.id.isBlank() || c.id in collectionIds) return@mapNotNull null
+        if (c.id.isBlank() || isCustom(c.id) || c.id in collectionIds) return@mapNotNull null
         val pictures = c.pictures
-            .filter { it.id.isNotBlank() && valid(it.imageUrl) && pictureIds.add(it.id) }
+            .filter { it.id.isNotBlank() && !isCustom(it.id) && valid(it.imageUrl) && pictureIds.add(it.id) }
             .map {
                 Picture(it.id, it.title, it.story, it.imageUrl, it.thumbUrl.takeIf(::valid) ?: it.imageUrl)
             }

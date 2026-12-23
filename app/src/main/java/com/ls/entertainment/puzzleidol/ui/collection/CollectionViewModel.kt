@@ -1,5 +1,6 @@
 package com.ls.entertainment.puzzleidol.ui.collection
 
+import com.ls.entertainment.puzzleidol.data.custom.CustomCollectionRepository
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -18,7 +19,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-enum class ChestState { LOCKED, READY, OPENED }
+/** NONE: an own collection, which has no chest and can be deleted. */
+enum class ChestState { NONE, LOCKED, READY, OPENED }
 
 data class CollectionData(
     val title: String,
@@ -35,6 +37,7 @@ class CollectionViewModel @Inject constructor(
     catalog: CatalogRepository,
     private val player: PlayerRepository,
     images: ImageRepository,
+    private val own: CustomCollectionRepository,
 ) : ViewModel() {
     private val collectionId: String = checkNotNull(savedState["collectionId"])
 
@@ -56,6 +59,7 @@ class CollectionViewModel @Inject constructor(
                     title = collection.title,
                     done = done,
                     chest = when {
+                        collection.custom -> ChestState.NONE
                         collectionId in state.openedChests -> ChestState.OPENED
                         done == collection.pictures.size -> ChestState.READY
                         else -> ChestState.LOCKED
@@ -68,6 +72,10 @@ class CollectionViewModel @Inject constructor(
         }
             .catch { emit(UiState.Error) }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), UiState.Loading)
+
+    fun delete() {
+        viewModelScope.launch(NonCancellable) { own.delete(collectionId) }
+    }
 
     fun openChest() {
         viewModelScope.launch(NonCancellable) {

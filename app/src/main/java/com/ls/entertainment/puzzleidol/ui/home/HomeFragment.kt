@@ -1,5 +1,6 @@
 package com.ls.entertainment.puzzleidol.ui.home
 
+import androidx.recyclerview.widget.ConcatAdapter
 import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.Fragment
@@ -37,7 +38,8 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             if (card.locked) confirmUnlock(card, coins)
             else navigateSafely(HomeFragmentDirections.actionHomeToCollection(card.id))
         }
-        binding.collectionList.adapter = adapter
+        val create = CreateCardAdapter { navigateSafely(HomeFragmentDirections.actionHomeToImport()) }
+        binding.collectionList.adapter = ConcatAdapter(adapter, create)
         binding.albumButton.setOnClickListener {
             navigateSafely(HomeFragmentDirections.actionHomeToAlbum())
         }

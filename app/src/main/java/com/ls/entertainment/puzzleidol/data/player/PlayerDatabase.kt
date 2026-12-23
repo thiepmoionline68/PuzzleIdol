@@ -1,5 +1,8 @@
 package com.ls.entertainment.puzzleidol.data.player
 
+import com.ls.entertainment.puzzleidol.data.custom.CustomPictureEntity
+import com.ls.entertainment.puzzleidol.data.custom.CustomCollectionEntity
+import com.ls.entertainment.puzzleidol.data.custom.CustomCollectionDao
 import androidx.room3.ColumnInfo
 import androidx.room3.Database
 import androidx.room3.Entity
@@ -34,11 +37,15 @@ data class UnlockedEntity(@PrimaryKey val collectionId: String)
 data class ChestEntity(@PrimaryKey val collectionId: String)
 
 @Database(
-    entities = [PlayerEntity::class, StarEntity::class, SavedGameEntity::class, UnlockedEntity::class, ChestEntity::class],
-    version = 4,
+    entities = [
+        PlayerEntity::class, StarEntity::class, SavedGameEntity::class, UnlockedEntity::class, ChestEntity::class,
+        CustomCollectionEntity::class, CustomPictureEntity::class,
+    ],
+    version = 5,
 )
 abstract class PlayerDatabase : RoomDatabase() {
     abstract fun playerDao(): PlayerDao
+    abstract fun customDao(): CustomCollectionDao
 }
 
 val MIGRATION_1_2 = object : Migration(1, 2) {
@@ -65,6 +72,18 @@ val MIGRATION_3_4 = object : Migration(3, 4) {
     override suspend fun migrate(connection: SQLiteConnection) {
         connection.execSQL(
             "CREATE TABLE IF NOT EXISTS chest (collectionId TEXT NOT NULL, PRIMARY KEY(collectionId))"
+        )
+    }
+}
+
+val MIGRATION_4_5 = object : Migration(4, 5) {
+    override suspend fun migrate(connection: SQLiteConnection) {
+        connection.execSQL(
+            "CREATE TABLE IF NOT EXISTS custom_collection (id TEXT NOT NULL, name TEXT NOT NULL, PRIMARY KEY(id))"
+        )
+        connection.execSQL(
+            "CREATE TABLE IF NOT EXISTS custom_picture (id TEXT NOT NULL, collectionId TEXT NOT NULL, " +
+                "path TEXT NOT NULL, sourceUrl TEXT NOT NULL, PRIMARY KEY(id))"
         )
     }
 }

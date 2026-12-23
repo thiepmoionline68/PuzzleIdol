@@ -23,6 +23,7 @@ import dagger.hilt.android.AndroidEntryPoint
 class CompleteFragment : Fragment(R.layout.fragment_complete) {
     private val args: CompleteFragmentArgs by navArgs()
     private val viewModel: CompleteViewModel by viewModels()
+    private var celebrated = false
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -32,7 +33,9 @@ class CompleteFragment : Fragment(R.layout.fragment_complete) {
         binding.earned.isVisible = args.earned > 0
         binding.earned.text = getString(R.string.earned_coins, args.earned)
         binding.nextButton.isEnabled = false
-        if (savedInstanceState == null) {
+        // Coming back from the wallpaper viewer must not celebrate again.
+        if (savedInstanceState == null && !celebrated) {
+            celebrated = true
             binding.picture.popIn(from = 0.7f, delay = 150)
             listOf(binding.star1, binding.star2, binding.star3).forEachIndexed { index, star ->
                 star.popIn(from = 0.1f, delay = 350 + 150L * index)

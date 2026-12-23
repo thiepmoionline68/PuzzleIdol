@@ -114,4 +114,7 @@
     <string name="crop_back">Dịch khung về trước</string>
     <string name="crop_forward">Dịch khung về sau</string>
     <string name="replay">CHƠI LẠI</string>
+    <string name="lock_covered_title">Màn hình khoá đang bị che</string>
+    <string name="lock_covered_text">Ảnh đã được đặt, nhưng Băng chuyền hình nền (Wallpaper Carousel) của máy đang hiện ảnh riêng trên màn hình khoá. Tắt nó trong cài đặt, rồi đặt hình nền lại.</string>
+    <string name="open_settings">Mở cài đặt</string>
 </resources>

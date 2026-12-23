@@ -185,6 +185,26 @@ class NavigationTest {
     }
 
     @Test
+    fun picture_whenTheLockScreenIsCovered_saysHowToUncoverIt() {
+        FakeWallpapers.lockScreenCovered = true
+        runBlocking { player.recordWin("aodai_01", Difficulty.EASY, false, epochDay()) }
+        ActivityScenario.launch(MainActivity::class.java).use {
+            tap(R.id.startButton)
+            tap(R.id.albumButton)
+            tap(withContentDescription(startsWith("Nắng chiều")))
+            await(allOf(withId(R.id.setButton), isEnabled()))
+            // the home screen is not covered
+            tap(R.id.setButton)
+            tap(withText("Màn hình chính"))
+            await(withText("Đã đặt hình nền"))
+            tap(R.id.setButton)
+            tap(withText("Màn hình khoá"))
+            await(withText("Màn hình khoá đang bị che"))
+            await(withText("Mở cài đặt"))
+        }
+    }
+
+    @Test
     fun picture_onADeviceThatForbidsWallpapers_offersOnlyReplay() {
         FakeWallpapers.allowed = false
         runBlocking { player.recordWin("aodai_01", Difficulty.EASY, false, epochDay()) }

@@ -13,6 +13,7 @@ import dagger.hilt.testing.TestInstallIn
 /** Records instead of changing the wallpaper of the device under test. */
 object FakeWallpapers : Wallpapers {
     override var allowed = true
+    override var lockScreenCovered = false
     val calls = mutableListOf<Pair<CropRect, WallpaperTarget>>()
 
     override suspend fun set(image: Bitmap, crop: CropRect, width: Int, height: Int, target: WallpaperTarget): Boolean {
@@ -22,6 +23,7 @@ object FakeWallpapers : Wallpapers {
 
     fun reset() {
         allowed = true
+        lockScreenCovered = false
         calls.clear()
     }
 }

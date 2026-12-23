@@ -3,6 +3,7 @@ package com.ls.entertainment.puzzleidol.data.wallpaper
 import android.app.WallpaperManager
 import android.content.Context
 import android.graphics.Bitmap
+import android.provider.Settings
 import com.ls.entertainment.puzzleidol.data.image.CropRect
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
@@ -19,17 +20,28 @@ interface Wallpapers {
     /** False on devices and work profiles that do not let an app change the wallpaper. */
     val allowed: Boolean
 
+    /** True when the phone draws its own pictures over the lock screen wallpaper. */
+    val lockScreenCovered: Boolean
+
     /** Sets [crop] of [image], scaled to the screen size; false leaves the old wallpaper. */
     suspend fun set(image: Bitmap, crop: CropRect, width: Int, height: Int, target: WallpaperTarget): Boolean
 }
 
 class SystemWallpapers @Inject constructor(
-    @ApplicationContext context: Context,
+    @ApplicationContext private val context: Context,
 ) : Wallpapers {
     private val manager = WallpaperManager.getInstance(context)
 
     override val allowed: Boolean
         get() = manager.isWallpaperSupported && manager.isSetWallpaperAllowed
+
+    // Xiaomi's Wallpaper Carousel. An app may read this setting but not change it.
+    override val lockScreenCovered: Boolean
+        get() = try {
+            Settings.Secure.getString(context.contentResolver, "lock_screen_magazine_status") == "1"
+        } catch (_: SecurityException) {
+            false
+        }
 
     override suspend fun set(
         image: Bitmap,

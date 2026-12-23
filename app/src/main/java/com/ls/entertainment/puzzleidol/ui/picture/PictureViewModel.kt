@@ -25,6 +25,8 @@ data class PictureState(
     val setting: Boolean = false,
     /** Outcome to tell the player once; null when there is nothing to say. */
     val done: Boolean? = null,
+    /** It was set, but the player will not see it on the lock screen. */
+    val covered: Boolean = false,
 )
 
 @HiltViewModel
@@ -62,7 +64,8 @@ class PictureViewModel @Inject constructor(
         viewModelScope.launch {
             val crop = wallpaperCrop(image.width, image.height, screenWidth, screenHeight, position)
             val done = wallpapers.set(image, crop, screenWidth, screenHeight, target)
-            state.update { it.copy(setting = false, done = done) }
+            val covered = done && target != WallpaperTarget.HOME && wallpapers.lockScreenCovered
+            state.update { it.copy(setting = false, done = done, covered = covered) }
         }
     }
 

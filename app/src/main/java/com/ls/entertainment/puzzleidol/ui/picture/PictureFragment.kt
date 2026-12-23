@@ -1,6 +1,8 @@
 package com.ls.entertainment.puzzleidol.ui.picture
 
+import android.content.Intent
 import android.os.Bundle
+import android.provider.Settings
 import android.util.DisplayMetrics
 import android.view.View
 import androidx.constraintlayout.widget.ConstraintLayout
@@ -71,12 +73,35 @@ class PictureFragment : Fragment(R.layout.fragment_picture) {
                 if (state.allowed) R.string.wallpaper_drag else R.string.wallpaper_forbidden
             )
             val done = state.done ?: return@collectWhenStarted
-            Snackbar.make(
-                binding.root,
-                if (done) R.string.wallpaper_done else R.string.wallpaper_failed,
-                Snackbar.LENGTH_LONG,
-            ).setAnchorView(binding.setButton).show()
+            if (state.covered) {
+                explainCoveredLockScreen()
+            } else {
+                Snackbar.make(
+                    binding.root,
+                    if (done) R.string.wallpaper_done else R.string.wallpaper_failed,
+                    Snackbar.LENGTH_LONG,
+                ).setAnchorView(binding.setButton).show()
+            }
             viewModel.doneShown()
+        }
+    }
+
+    private fun explainCoveredLockScreen() {
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.lock_covered_title)
+            .setMessage(R.string.lock_covered_text)
+            .setPositiveButton(R.string.open_settings) { _, _ -> openCarouselSettings() }
+            .setNegativeButton(R.string.close, null)
+            .show()
+    }
+
+    private fun openCarouselSettings() {
+        val carousel = Intent("com.miui.android.fashiongallery.setting.SETTING")
+            .setPackage("com.miui.android.fashiongallery")
+        try {
+            startActivity(carousel)
+        } catch (_: Exception) {
+            startActivity(Intent(Settings.ACTION_SETTINGS))
         }
     }
 }

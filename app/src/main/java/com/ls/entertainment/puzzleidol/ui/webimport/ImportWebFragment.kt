@@ -3,6 +3,8 @@ package com.ls.entertainment.puzzleidol.ui.webimport
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.View
+import android.webkit.JsPromptResult
+import android.webkit.JsResult
 import android.webkit.WebChromeClient
 import android.widget.ImageButton
 import androidx.core.view.ViewCompat
@@ -20,6 +22,7 @@ import androidx.navigation.fragment.navArgs
 import com.google.android.material.snackbar.Snackbar
 import com.ls.entertainment.puzzleidol.R
 import com.ls.entertainment.puzzleidol.data.custom.addressFor
+import com.ls.entertainment.puzzleidol.data.custom.domainOf
 import com.ls.entertainment.puzzleidol.data.custom.isSearchPage
 import com.ls.entertainment.puzzleidol.data.custom.pictureUrls
 import com.ls.entertainment.puzzleidol.databinding.FragmentImportWebBinding
@@ -53,31 +56,61 @@ class ImportWebFragment : Fragment(R.layout.fragment_import_web) {
         }
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, back)
 
-        // Without the scheme, so the real domain is what shows first.
+        // Only the domain while closed, so a long or crafted address cannot pose as another site.
         fun showAddress(url: String) {
-            if (!binding.address.isFocused) binding.address.setText(url.removePrefix("https://"))
+            if (!binding.address.isFocused) binding.address.setText(domainOf(url))
         }
         fun showHistory() {
             back.isEnabled = page.canGoBack()
             binding.pageBackButton.enable(page.canGoBack())
             binding.pageForwardButton.enable(page.canGoForward())
         }
-        binding.pageBackButton.setOnClickListener { page.goBack() }
-        binding.pageForwardButton.setOnClickListener { page.goForward() }
-        binding.reloadButton.setOnClickListener { if (loading) page.stopLoading() else page.reload() }
+        // Focus goes to the page, or a half typed address would stay in the bar.
+        binding.pageBackButton.setOnClickListener {
+            page.requestFocus()
+            page.goBack()
+        }
+        binding.pageForwardButton.setOnClickListener {
+            page.requestFocus()
+            page.goForward()
+        }
+        binding.reloadButton.setOnClickListener {
+            page.requestFocus()
+            if (loading) page.stopLoading() else page.reload()
+        }
         binding.address.setOnEditorActionListener { field, _, _ ->
             val url = addressFor(field.text.toString()) ?: return@setOnEditorActionListener true
-            field.clearFocus()
             ViewCompat.getWindowInsetsController(field)?.hide(WindowInsetsCompat.Type.ime())
+            page.requestFocus()
             showAddress(url)
             page.loadUrl(url)
             true
         }
         binding.address.setOnFocusChangeListener { _, focused ->
-            if (!focused) showAddress(page.url ?: args.url)
+            if (focused) {
+                binding.address.setText(page.url ?: args.url)
+                binding.address.selectAll()
+            } else {
+                showAddress(page.url ?: args.url)
+            }
         }
 
         page.webChromeClient = object : WebChromeClient() {
+            // A page looping dialogs would otherwise lock the player in it.
+            override fun onJsAlert(view: WebView, url: String, message: String, result: JsResult) = dismiss(result)
+            override fun onJsConfirm(view: WebView, url: String, message: String, result: JsResult) = dismiss(result)
+            override fun onJsBeforeUnload(view: WebView, url: String, message: String, result: JsResult) =
+                result.confirm().let { true }
+
+            override fun onJsPrompt(
+                view: WebView, url: String, message: String, defaultValue: String?, result: JsPromptResult,
+            ) = dismiss(result)
+
+            private fun dismiss(result: JsResult): Boolean {
+                result.cancel()
+                return true
+            }
+
             override fun onProgressChanged(view: WebView, newProgress: Int) {
                 loading = newProgress < 100
                 binding.loading.progress = newProgress
@@ -160,7 +193,9 @@ class ImportWebFragment : Fragment(R.layout.fragment_import_web) {
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        web?.let { page -> outState.putBundle(STATE, Bundle().also { page.saveState(it) }) }
+        // While another screen is on top there is no view; keep what was saved when it went.
+        val state = web?.let { page -> Bundle().also { page.saveState(it) } } ?: webState
+        state?.let { outState.putBundle(STATE, it) }
     }
 
     override fun onDestroyView() {

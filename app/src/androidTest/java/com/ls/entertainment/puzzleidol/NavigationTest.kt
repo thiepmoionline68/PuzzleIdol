@@ -1,5 +1,6 @@
 package com.ls.entertainment.puzzleidol
 
+import androidx.test.espresso.matcher.ViewMatchers.hasFocus
 import androidx.test.espresso.action.ViewActions.pressImeActionButton
 import org.junit.Assert.assertTrue
 import com.ls.entertainment.puzzleidol.data.wallpaper.WallpaperTarget
@@ -324,7 +325,10 @@ class NavigationTest {
             await(R.id.nameInput)
             onView(withId(R.id.nameInput)).perform(replaceText("meo con"), closeSoftKeyboard())
             tap(R.id.openButton)
-            await(withText("www.google.com/search?safe=active&q=meo+con"))
+            // only the domain until the bar is tapped
+            await(withText("www.google.com"))
+            onView(withId(R.id.address)).perform(click())
+            await(withText("https://www.google.com/search?safe=active&q=meo+con"))
         }
     }
 
@@ -341,14 +345,17 @@ class NavigationTest {
                     bundleOf("name" to "a", "url" to "https://one.invalid/"),
                 )
             }
-            await(withText("one.invalid/"))
+            await(withText("one.invalid"))
             onView(withId(R.id.pageBackButton)).check(matches(not(isEnabled())))
             onView(withId(R.id.pageForwardButton)).check(matches(not(isEnabled())))
             onView(withId(R.id.address)).perform(click(), replaceText("http://two.invalid"), pressImeActionButton())
-            await(withText("two.invalid/"))
+            await(withText("two.invalid"))
+            onView(withId(R.id.address)).check(matches(not(hasFocus())))
             await(allOf(withId(R.id.pageBackButton), isEnabled()))
+            // a half typed address must not stay after moving in the history
+            onView(withId(R.id.address)).perform(click(), replaceText("half"), closeSoftKeyboard())
             tap(R.id.pageBackButton)
-            await(withText("one.invalid/"))
+            await(withText("one.invalid"))
             await(allOf(withId(R.id.pageForwardButton), isEnabled()))
             tap(R.id.backButton)
             await(R.id.homeRoot)

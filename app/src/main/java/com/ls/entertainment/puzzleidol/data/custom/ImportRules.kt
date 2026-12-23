@@ -55,6 +55,18 @@ fun searchUrl(words: String): String = SEARCH + URLEncoder.encode(words.trim(), 
 
 fun isSearchPage(url: String): Boolean = url.startsWith("https://www.google.") && "/search" in url
 
+const val DOMAIN_CHARS = 28
+
+/** The domain a page is really on; a long one keeps its end, which is what names the owner. */
+fun domainOf(url: String): String {
+    val host = try {
+        URL(url).host
+    } catch (_: Exception) {
+        ""
+    }.ifEmpty { url }
+    return if (host.length <= DOMAIN_CHARS) host else "…" + host.takeLast(DOMAIN_CHARS - 1)
+}
+
 /** The result of collect_images.js. It comes from a web page, so nothing in it is trusted. */
 fun pictureUrls(scriptResult: String): List<String> = try {
     Json.decodeFromString<List<String>>(scriptResult)

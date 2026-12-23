@@ -56,6 +56,16 @@ class ImportRulesTest {
     }
 
     @Test
+    fun closedAddressBar_showsTheRealDomain() {
+        assertEquals("x.vn", domainOf("https://x.vn/a/b?q=1"))
+        assertEquals("evil.example", domainOf("https://accounts.google.com@evil.example/login"))
+        val long = domainOf("https://accounts.google.com.verify-login.security-check.example/")
+        assertEquals(true, long.startsWith("…") && long.endsWith("security-check.example"))
+        assertEquals(DOMAIN_CHARS, long.length)
+        assertEquals("not a url", domainOf("not a url"))
+    }
+
+    @Test
     fun scriptResult_keepsDistinctHttpsAddresses() {
         val json = """["https://x/a.jpg","http://x/b.jpg","data:image/png;base64,AA","https://x/a.jpg","https://x/c"]"""
         assertEquals(listOf("https://x/a.jpg", "https://x/c"), pictureUrls(json))

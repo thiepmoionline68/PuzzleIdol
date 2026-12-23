@@ -5,6 +5,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import java.io.ByteArrayOutputStream
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 
@@ -20,6 +21,21 @@ class ImageProbeTest {
             val bytes = image(format)
             val head = bytes.copyOf(bytes.size / 2)
             assertEquals(format.name, ImageSize(640, 960), sizeOf(head.inputStream()))
+        }
+    }
+
+    @Test
+    fun aLargeFile_isNotReadToTheEnd() {
+        val noise = java.util.Random(1)
+        val bitmap = Bitmap.createBitmap(
+            IntArray(1500 * 1500) { noise.nextInt() or -0x1000000 }, 1500, 1500, Bitmap.Config.ARGB_8888,
+        )
+        for (format in listOf(Bitmap.CompressFormat.JPEG, Bitmap.CompressFormat.PNG, Bitmap.CompressFormat.WEBP)) {
+            val bytes = ByteArrayOutputStream().also { bitmap.compress(format, 100, it) }.toByteArray()
+            val source = bytes.inputStream()
+            assertEquals(format.name, ImageSize(1500, 1500), sizeOf(source))
+            val read = bytes.size - source.available()
+            assertTrue("${format.name} read $read of ${bytes.size}", read <= 300 * 1024)
         }
     }
 

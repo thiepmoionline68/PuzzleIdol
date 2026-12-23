@@ -11,14 +11,16 @@ import java.net.URL
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** Asks for the picture the way the web page itself did, so hotlink protection lets it through. */
 class HttpImageFetcher @Inject constructor(
     @ApplicationContext private val context: Context,
 ) : ImageFetcher, ImageProbe {
-    override suspend fun fetch(url: String, pageUrl: String): ByteArray? = read(url, pageUrl) { input ->
+    override suspend fun fetch(url: String, pageUrl: String): ByteArray? = read(url, pageUrl, FETCH_MILLIS) { input ->
         val output = ByteArrayOutputStream()
         val buffer = ByteArray(16 * 1024)
         while (true) {
@@ -32,13 +34,27 @@ class HttpImageFetcher @Inject constructor(
     }
 
     override suspend fun size(url: String, pageUrl: String): ImageSize? =
-        read(url, pageUrl) { sizeOf(it) }
+        read(url, pageUrl, PROBE_MILLIS) { sizeOf(it) }
 
     /** Opens [url] and hands over its body; null on any network failure or unusable answer. */
-    private suspend fun <T> read(url: String, pageUrl: String, body: suspend (InputStream) -> T?): T? =
+    private suspend fun <T> read(
+        url: String,
+        pageUrl: String,
+        deadline: Long,
+        body: suspend (InputStream) -> T?,
+    ): T? =
         withContext(Dispatchers.IO) {
             if (!url.startsWith("https://")) return@withContext null
             var connection: HttpURLConnection? = null
+            // A blocking read ignores cancellation and a trickling server never times out;
+            // closing the connection from another coroutine ends both.
+            val guard = launch {
+                try {
+                    delay(deadline)
+                } finally {
+                    connection?.disconnect()
+                }
+            }
             try {
                 var address = url
                 // Redirects are followed by hand, so each host only gets its own cookies.
@@ -63,7 +79,13 @@ class HttpImageFetcher @Inject constructor(
             } catch (e: java.io.IOException) {
                 null
             } finally {
+                guard.cancel()
                 connection?.disconnect()
             }
         }
+
+    private companion object {
+        const val PROBE_MILLIS = 12_000L
+        const val FETCH_MILLIS = 60_000L
+    }
 }

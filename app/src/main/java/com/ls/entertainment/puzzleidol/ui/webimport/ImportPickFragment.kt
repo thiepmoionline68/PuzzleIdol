@@ -34,7 +34,11 @@ class ImportPickFragment : Fragment(R.layout.fragment_import_pick) {
             Snackbar.make(binding.root, text, Snackbar.LENGTH_LONG).setAnchorView(binding.importButton).show()
 
         val adapter = PickAdapter(args.pageUrl) { item ->
-            if (!viewModel.toggle(item.url)) message(getString(R.string.import_full, MAX_PICTURES))
+            if (!item.selectable) {
+                message(getString(R.string.import_too_small))
+            } else if (!viewModel.toggle(item.url)) {
+                message(getString(R.string.import_full, MAX_PICTURES))
+            }
         }
         binding.pickList.adapter = adapter
         binding.pickList.itemAnimator = null
@@ -61,6 +65,10 @@ class ImportPickFragment : Fragment(R.layout.fragment_import_pick) {
             }
             adapter.submitList(items)
             binding.emptyText.isVisible = items.isEmpty() && state.urls.isNotEmpty()
+            // Blocked measuring hides everything; say where the pictures went.
+            binding.emptyText.setText(
+                if (state.sizes.values.all { it == null }) R.string.filter_unmeasured else R.string.filter_empty
+            )
             val count = state.selected.size
             binding.summary.text = when {
                 state.urls.isEmpty() -> getString(R.string.import_all_added)

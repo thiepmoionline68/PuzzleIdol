@@ -124,4 +124,6 @@
     <string name="import_measuring">Đang đo %1$d/%2$d</string>
     <string name="import_size">%1$d×%2$d</string>
     <string name="import_picture_size">Ảnh %1$d, %2$s</string>
+    <string name="import_too_small">Ảnh này quá nhỏ để ghép (dưới 500 px).</string>
+    <string name="filter_unmeasured">Không đo được kích cỡ ảnh. Xem ở mục Tất cả.</string>
 </resources>

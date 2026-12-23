@@ -57,12 +57,15 @@ class PickAdapter(private val pageUrl: String, private val onClick: (PickItem) -
     }
 
     private fun ItemPickBinding.mark(item: PickItem) {
-        picture.alpha = if (item.selected) 1f else 0.4f
+        picture.alpha = when {
+            item.selected -> 1f
+            item.selectable -> 0.5f
+            else -> 0.2f
+        }
         check.isVisible = item.selected
         dimensions.text = item.size
         root.contentDescription = root.context.getString(R.string.import_picture_size, item.number, item.size)
         root.isSelected = item.selected
-        root.isEnabled = item.selectable
         root.setOnClickListener { onClick(item) }
     }
 

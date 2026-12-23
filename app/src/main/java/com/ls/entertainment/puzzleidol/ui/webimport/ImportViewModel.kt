@@ -49,8 +49,8 @@ data class PickState(
 ) {
     val measuring: Boolean get() = sizes.size < urls.size
 
-    /** A picture still being measured is not hidden yet. */
-    fun shows(url: String): Boolean = filter == SizeFilter.ALL || url !in sizes ||
+    /** Nothing is hidden until all are measured, so pictures do not move under a finger. */
+    fun shows(url: String): Boolean = filter == SizeFilter.ALL || measuring ||
         (sizes[url]?.shortSide ?: 0) >= filter.minSide
 
     /** Too small to be imported is visible under ALL but cannot be chosen. */
@@ -106,20 +106,24 @@ class ImportViewModel @Inject constructor(
         }
     }
 
-    // A chosen picture that turns out hidden or too small hands its place to the next one.
+    // The app never picks an unmeasured address by itself: most turn out not to be pictures.
+    private fun choosable(state: PickState, url: String) =
+        state.selectable(url) && (state.measuring || state.sizes[url] != null || url in picked)
+
+    // Once all are known, chosen pictures that are hidden or too small make room for others.
     private fun measured(current: PickState, url: String, size: ImageSize?): PickState {
         val next = current.copy(sizes = current.sizes + (url to size))
-        if (url !in next.selected || next.selectable(url)) return next
-        val kept = next.selected - url
-        val replacement = next.urls.firstOrNull { it !in kept && it !in refused && next.selectable(it) }
-        return next.copy(selected = kept + listOfNotNull(replacement))
+        if (next.measuring) return next
+        val kept = next.selected.filter { choosable(next, it) }
+        val others = next.urls.filter { it !in kept && it !in refused && choosable(next, it) }
+        return next.copy(selected = (kept + others.take(next.selected.size - kept.size)).toSet())
     }
 
     fun setFilter(filter: SizeFilter) {
         state.update { current ->
             if (current.progress != null || current.filter == filter) return@update current
             val next = current.copy(filter = filter)
-            val candidates = next.urls.filter { it !in refused && next.selectable(it) }
+            val candidates = next.urls.filter { it !in refused && choosable(next, it) }
             val chosen = candidates.sortedByDescending { it in picked }.take(next.room).toSet()
             next.copy(selected = chosen)
         }

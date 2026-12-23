@@ -9,6 +9,7 @@ import com.ls.entertainment.puzzleidol.MainDispatcherRule
 import com.ls.entertainment.puzzleidol.data.custom.ImageImporter
 import com.ls.entertainment.puzzleidol.data.custom.MAX_PICTURES
 import java.io.File
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.job
@@ -104,7 +105,9 @@ class ImportViewModelTest {
 
         viewModel.setFilter(SizeFilter.ALL)
         assertEquals(5, viewModel.visible().size)
-        // too small cannot be chosen; unmeasured may turn out fine
+        // too small cannot be chosen; unmeasured can, but only by hand
+        assertEquals(setOf("600x800", "1200x900", "2000x1500"), viewModel.chosen())
+        viewModel.toggle("https://x/broken")
         assertEquals(setOf("600x800", "1200x900", "2000x1500", "broken"), viewModel.chosen())
         viewModel.toggle("https://x/400x3000")
         assertFalse("400x3000" in viewModel.chosen())
@@ -139,6 +142,25 @@ class ImportViewModelTest {
         assertEquals(true, viewModel.uiState.value.measuring)
         viewModel.import()
         assertEquals(null, viewModel.uiState.value.progress)
+    }
+
+    @Test
+    fun nothingMovesUntilTheLastPictureIsMeasured() = runTest {
+        val last = CompletableDeferred<ImageSize>()
+        val viewModel = ImportViewModel(
+            SavedStateHandle(
+                mapOf("name" to "a", "pageUrl" to "https://x/", "urls" to arrayOf("https://x/small", "https://x/slow"))
+            ),
+            own,
+            ImageImporter({ _, _ -> null }, File("unused")),
+            { url, _ -> if (url.endsWith("slow")) last.await() else ImageSize(100, 100) },
+        )
+        assertEquals(listOf("small", "slow"), viewModel.visible())
+
+        last.complete(ImageSize(800, 1200))
+
+        assertEquals(listOf("slow"), viewModel.visible())
+        assertEquals(setOf("slow"), viewModel.chosen())
     }
 
     @Test

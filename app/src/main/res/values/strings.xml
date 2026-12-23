@@ -101,4 +101,17 @@
     <string name="difficulty_medium_free">VỪA  4×5</string>
     <string name="difficulty_hard_free">KHÓ  5×7</string>
     <string name="import_page_crashed">Trang này quá nặng nên đã bị đóng. Thử một trang khác.</string>
+    <string name="set_wallpaper">ĐẶT LÀM HÌNH NỀN</string>
+    <string name="set_wallpaper_title">Đặt hình nền cho</string>
+    <string name="wallpaper_home">Màn hình chính</string>
+    <string name="wallpaper_lock">Màn hình khoá</string>
+    <string name="wallpaper_both">Cả hai</string>
+    <string name="wallpaper_done">Đã đặt hình nền</string>
+    <string name="wallpaper_failed">Không đặt được hình nền. Hình nền cũ vẫn giữ nguyên.</string>
+    <string name="wallpaper_forbidden">Máy này không cho đổi hình nền.</string>
+    <string name="wallpaper_drag">Kéo ảnh để chọn phần muốn giữ</string>
+    <string name="wallpaper_preview">Xem trước hình nền</string>
+    <string name="crop_back">Dịch khung về trước</string>
+    <string name="crop_forward">Dịch khung về sau</string>
+    <string name="replay">CHƠI LẠI</string>
 </resources>

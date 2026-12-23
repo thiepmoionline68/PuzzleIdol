@@ -103,6 +103,14 @@
                 android:text="@string/next_picture" />
 
             <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/wallpaperButton"
+                style="@style/Widget.PuzzleIdol.Button.Blue"
+                android:layout_marginTop="12dp"
+                android:minHeight="@dimen/touch_target"
+                android:text="@string/set_wallpaper"
+                android:textSize="16sp" />
+
+            <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/albumButton"
                 style="@style/Widget.PuzzleIdol.Button.Purple"
                 android:layout_marginTop="12dp"

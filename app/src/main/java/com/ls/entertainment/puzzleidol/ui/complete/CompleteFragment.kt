@@ -39,6 +39,9 @@ class CompleteFragment : Fragment(R.layout.fragment_complete) {
             }
             binding.confetti.burst()
         }
+        binding.wallpaperButton.setOnClickListener {
+            navigateSafely(CompleteFragmentDirections.actionCompleteToPicture(args.pictureId))
+        }
         binding.albumButton.setOnClickListener {
             navigateSafely(CompleteFragmentDirections.actionCompleteToAlbum())
         }

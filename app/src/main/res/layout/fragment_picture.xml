@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/pictureRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_screen">
+
+    <ImageButton
+        android:id="@+id/backButton"
+        style="@style/Widget.PuzzleIdol.BackButton"
+        android:layout_margin="@dimen/screen_padding"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <com.ls.entertainment.puzzleidol.ui.picture.CropView
+        android:id="@+id/crop"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginHorizontal="@dimen/screen_padding"
+        android:layout_marginVertical="8dp"
+        android:background="@drawable/bg_placeholder"
+        android:contentDescription="@string/wallpaper_preview"
+        app:layout_constraintBottom_toTopOf="@id/hint"
+        app:layout_constraintDimensionRatio="9:20"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/backButton" />
+
+    <ProgressBar
+        android:id="@+id/loading"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="@id/crop"
+        app:layout_constraintEnd_toEndOf="@id/crop"
+        app:layout_constraintStart_toStartOf="@id/crop"
+        app:layout_constraintTop_toTopOf="@id/crop" />
+
+    <LinearLayout
+        android:id="@+id/errorPanel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="12dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/crop"
+        app:layout_constraintEnd_toEndOf="@id/crop"
+        app:layout_constraintStart_toStartOf="@id/crop"
+        app:layout_constraintTop_toTopOf="@id/crop">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:gravity="center"
+            android:text="@string/image_error"
+            android:textColor="@color/text_primary" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/retryButton"
+            style="@style/Widget.PuzzleIdol.Button.Blue"
+            android:text="@string/retry" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/hint"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/screen_padding"
+        android:layout_marginBottom="8dp"
+        android:gravity="center"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        app:layout_constraintBottom_toTopOf="@id/setButton"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/setButton"
+        style="@style/Widget.PuzzleIdol.Button.Green"
+        android:layout_width="0dp"
+        android:layout_marginHorizontal="@dimen/screen_padding"
+        android:layout_marginBottom="10dp"
+        android:enabled="false"
+        android:text="@string/set_wallpaper"
+        app:layout_constraintBottom_toTopOf="@id/replayButton"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintWidth_max="@dimen/content_max_width" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/replayButton"
+        style="@style/Widget.PuzzleIdol.Button.Purple"
+        android:layout_width="0dp"
+        android:layout_marginHorizontal="@dimen/screen_padding"
+        android:layout_marginBottom="@dimen/screen_padding"
+        android:minHeight="@dimen/touch_target"
+        android:text="@string/replay"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintWidth_max="@dimen/content_max_width" />
+</androidx.constraintlayout.widget.ConstraintLayout>

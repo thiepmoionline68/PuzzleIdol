@@ -1,5 +1,9 @@
 package com.ls.entertainment.puzzleidol
 
+import org.junit.Assert.assertTrue
+import com.ls.entertainment.puzzleidol.data.wallpaper.WallpaperTarget
+import androidx.test.espresso.action.ViewActions.swipeLeft
+import androidx.test.espresso.action.ViewActions.scrollTo
 import androidx.test.espresso.action.ViewActions.closeSoftKeyboard
 import androidx.test.espresso.action.ViewActions.replaceText
 import androidx.test.espresso.action.ViewActions.swipeUp
@@ -61,7 +65,10 @@ class NavigationTest {
     lateinit var player: PlayerRepository
 
     @Before
-    fun inject() = hilt.inject()
+    fun inject() {
+        hilt.inject()
+        FakeWallpapers.reset()
+    }
 
     @Test
     fun firstRun_tutorialThenHome_nothingBehindHome() {
@@ -150,7 +157,43 @@ class NavigationTest {
             tap(R.id.albumButton)
             await(withText("1 ảnh đã ghép · chưa có huy hiệu"))
             tap(withContentDescription(startsWith("Nắng chiều")))
+            await(R.id.pictureRoot)
+            tap(R.id.replayButton)
             await(R.id.difficultyRoot)
+        }
+    }
+
+    @Test
+    fun picture_dragTheFrame_thenSetTheWallpaper() {
+        runBlocking { player.recordWin("aodai_01", Difficulty.EASY, false, epochDay()) }
+        ActivityScenario.launch(MainActivity::class.java).use {
+            tap(R.id.startButton)
+            tap(R.id.albumButton)
+            tap(withContentDescription(startsWith("Nắng chiều")))
+            await(allOf(withId(R.id.setButton), isEnabled()))
+            tap(R.id.setButton)
+            tap(withText("Màn hình khoá"))
+            await(withText("Đã đặt hình nền"))
+            onView(withId(R.id.crop)).perform(swipeLeft())
+            tap(R.id.setButton)
+            tap(withText("Cả hai"))
+            val (centred, moved) = FakeWallpapers.calls
+            assertEquals(WallpaperTarget.LOCK, centred.second)
+            assertEquals(WallpaperTarget.BOTH, moved.second)
+            assertTrue("dragging left shows more of the right side", moved.first.x > centred.first.x)
+        }
+    }
+
+    @Test
+    fun picture_onADeviceThatForbidsWallpapers_offersOnlyReplay() {
+        FakeWallpapers.allowed = false
+        runBlocking { player.recordWin("aodai_01", Difficulty.EASY, false, epochDay()) }
+        ActivityScenario.launch(MainActivity::class.java).use {
+            tap(R.id.startButton)
+            tap(R.id.albumButton)
+            tap(withContentDescription(startsWith("Nắng chiều")))
+            await(withText("Máy này không cho đổi hình nền."))
+            onView(withId(R.id.setButton)).check(matches(not(isDisplayed())))
         }
     }
 
@@ -280,6 +323,10 @@ class NavigationTest {
             // tap the two swapped pieces
             onView(withId(R.id.puzzle)).perform(tapCell(0))
             onView(withId(R.id.puzzle)).perform(tapCell(1))
+            await(R.id.completeRoot)
+            onView(withId(R.id.wallpaperButton)).perform(scrollTo(), click())
+            await(R.id.pictureRoot)
+            pressBack()
             await(R.id.completeRoot)
             pressBack()
             await(R.id.difficultyRoot)

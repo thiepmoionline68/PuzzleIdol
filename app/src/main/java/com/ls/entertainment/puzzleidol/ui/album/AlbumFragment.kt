@@ -32,7 +32,7 @@ class AlbumFragment : Fragment(R.layout.fragment_album) {
         waitForContent()
         binding.backButton.setOnClickListener { findNavController().navigateUp() }
         val adapter = PictureCardAdapter { picture ->
-            navigateSafely(AlbumFragmentDirections.actionAlbumToDifficulty(picture.id))
+            navigateSafely(AlbumFragmentDirections.actionAlbumToPicture(picture.id))
         }
         binding.pictureList.adapter = adapter
 

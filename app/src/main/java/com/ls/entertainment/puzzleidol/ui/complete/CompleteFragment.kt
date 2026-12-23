@@ -15,6 +15,7 @@ import com.ls.entertainment.puzzleidol.ui.common.collectWhenStarted
 import com.ls.entertainment.puzzleidol.ui.common.contentReady
 import com.ls.entertainment.puzzleidol.ui.common.loadPicture
 import com.ls.entertainment.puzzleidol.ui.common.navigateSafely
+import com.ls.entertainment.puzzleidol.ui.common.popIn
 import com.ls.entertainment.puzzleidol.ui.common.waitForContent
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -31,6 +32,13 @@ class CompleteFragment : Fragment(R.layout.fragment_complete) {
         binding.earned.isVisible = args.earned > 0
         binding.earned.text = getString(R.string.earned_coins, args.earned)
         binding.nextButton.isEnabled = false
+        if (savedInstanceState == null) {
+            binding.picture.popIn(from = 0.7f, delay = 150)
+            listOf(binding.star1, binding.star2, binding.star3).forEachIndexed { index, star ->
+                star.popIn(from = 0.1f, delay = 350 + 150L * index)
+            }
+            binding.confetti.burst()
+        }
         binding.albumButton.setOnClickListener {
             navigateSafely(CompleteFragmentDirections.actionCompleteToAlbum())
         }

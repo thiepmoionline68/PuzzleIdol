@@ -73,6 +73,20 @@ class PuzzleBoardTest {
     }
 
     @Test
+    fun newlyJoined_isTheClusterThatGrew() {
+        // 0 and 1 are joined already; 2 lands next to them
+        val before = board(0, 1, 9, 8, 7, 6, 5, 4, 3, 2, 11, 10)
+        val after = before.move(9, 2)!!
+        assertEquals(listOf(setOf(0, 1, 2)), after.newlyJoined(before))
+    }
+
+    @Test
+    fun newlyJoined_ignoresClustersThatOnlyMoved() {
+        val before = board(0, 1, 9, 8, 7, 6, 5, 4, 3, 2, 11, 10)
+        assertEquals(emptyList<Set<Int>>(), before.move(0, 1)!!.newlyJoined(before))
+    }
+
+    @Test
     fun offset_stopsAtTheEdges() {
         val board = board(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)
         assertEquals(7, board.offset(3, 1, 1))

@@ -7,6 +7,7 @@ import androidx.room3.Query
 import androidx.room3.Transaction
 import androidx.room3.Update
 import androidx.room3.Upsert
+import com.ls.entertainment.puzzleidol.data.model.CHEST_REWARD
 import com.ls.entertainment.puzzleidol.data.model.DAILY_BONUS
 import com.ls.entertainment.puzzleidol.data.model.Difficulty
 import com.ls.entertainment.puzzleidol.data.model.PlayerState
@@ -25,6 +26,13 @@ abstract class PlayerDao {
 
     @Query("SELECT * FROM unlocked")
     abstract fun unlocked(): Flow<List<UnlockedEntity>>
+
+    @Query("SELECT * FROM chest")
+    abstract fun chests(): Flow<List<ChestEntity>>
+
+    /** Returns -1 when the chest was already opened. */
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    abstract suspend fun addChest(row: ChestEntity): Long
 
     @Query("SELECT * FROM saved_game WHERE pictureId = :pictureId AND difficulty = :difficulty")
     abstract suspend fun savedGame(pictureId: String, difficulty: String): SavedGameEntity?
@@ -95,6 +103,14 @@ abstract class PlayerDao {
             updatePlayer(player.copy(coins = player.coins + earned, lastClaimDay = player.lastWinDay))
         }
         return earned
+    }
+
+    @Transaction
+    open suspend fun openChest(collectionId: String): Boolean {
+        if (addChest(ChestEntity(collectionId)) == -1L) return false
+        val player = playerRow() ?: PlayerEntity().also { createPlayer(it) }
+        updatePlayer(player.copy(coins = player.coins + CHEST_REWARD))
+        return true
     }
 
     @Transaction

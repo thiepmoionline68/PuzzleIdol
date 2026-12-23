@@ -87,4 +87,24 @@ class PuzzleBoardViewTest {
         }
         assertEquals(listOf(1 to 11), moves)
     }
+
+    @Test
+    fun whenSettled_waitsForTheSlide() {
+        var settled = false
+        lateinit var view: PuzzleBoardView
+        onBoard(1, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11) {
+            view = this
+            val image = Bitmap.createBitmap(300, 400, Bitmap.Config.ARGB_8888)
+            show(image, PuzzleBoard(3, 4, (0..11).toList()))
+            whenSettled { settled = true }
+        }
+        val deadline = SystemClock.uptimeMillis() + 5_000
+        while (!settled && SystemClock.uptimeMillis() < deadline) SystemClock.sleep(20)
+        assertEquals(true, settled)
+        InstrumentationRegistry.getInstrumentation().runOnMainSync {
+            settled = false
+            view.whenSettled { settled = true }
+        }
+        assertEquals("nothing is moving any more, so it runs at once", true, settled)
+    }
 }

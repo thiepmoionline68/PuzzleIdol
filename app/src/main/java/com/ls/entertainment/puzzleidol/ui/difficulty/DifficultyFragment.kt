@@ -2,6 +2,7 @@ package com.ls.entertainment.puzzleidol.ui.difficulty
 
 import android.os.Bundle
 import android.view.View
+import android.view.animation.DecelerateInterpolator
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -31,6 +32,12 @@ class DifficultyFragment : Fragment(R.layout.fragment_difficulty) {
         binding.root.applySystemBarsPadding()
         waitForContent()
         binding.backButton.setOnClickListener { findNavController().navigateUp() }
+
+        if (savedInstanceState == null) {
+            binding.sheet.translationY = resources.displayMetrics.heightPixels / 2f
+            binding.sheet.animate().translationY(0f).setStartDelay(100).setDuration(400)
+                .setInterpolator(DecelerateInterpolator())
+        }
 
         val buttons = mapOf(
             binding.easyButton to Difficulty.EASY,

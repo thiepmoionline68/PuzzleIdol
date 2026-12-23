@@ -33,6 +33,7 @@ import com.ls.entertainment.puzzleidol.data.player.PlayerRepository
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import javax.inject.Inject
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.hamcrest.Matcher
 import org.hamcrest.Matchers.allOf
@@ -185,6 +186,24 @@ class NavigationTest {
             await(allOf(withId(R.id.hintButton), isEnabled()))
             tap(R.id.hintButton)
             await(withText("Bạn còn thiếu 20 xu để dùng gợi ý. Thắng thêm ván để kiếm xu."))
+        }
+    }
+
+    @Test
+    fun finishedCollection_opensItsChest() {
+        runBlocking {
+            for (i in 1..10) {
+                player.recordWin("aodai_%02d".format(i), Difficulty.EASY, false, epochDay())
+            }
+        }
+        ActivityScenario.launch(MainActivity::class.java).use {
+            tap(R.id.startButton)
+            tap(withText("Áo dài"))
+            await(withText("Đủ bộ! Chạm rương để nhận 100 xu"))
+            tap(R.id.chest)
+            await(withText("Bạn nhận được 100 xu!"))
+            await(withText("10/10 ảnh · đã mở rương"))
+            assertEquals(200, runBlocking { player.player.first().coins })
         }
     }
 

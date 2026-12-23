@@ -25,6 +25,8 @@ data class PlayerState(
     val lastClaimDay: Long = 0,
     /** Collections bought with coins. */
     val unlocked: Set<String> = emptySet(),
+    /** Finished collections whose chest was opened. */
+    val openedChests: Set<String> = emptySet(),
 ) {
     val completedCount: Int get() = stars.size
     /** Pictures still to finish before the hard level opens. */
@@ -34,6 +36,7 @@ data class PlayerState(
 
 const val HINT_PRICE = 30
 const val DAILY_BONUS = 30
+const val CHEST_REWARD = 100
 
 /** A game left unfinished. */
 data class SavedGame(val tiles: String, val moves: Int)

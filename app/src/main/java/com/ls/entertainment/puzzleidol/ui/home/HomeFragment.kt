@@ -4,6 +4,9 @@ import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.ls.entertainment.puzzleidol.ui.common.loadPicture
 import com.ls.entertainment.puzzleidol.R
 import com.ls.entertainment.puzzleidol.databinding.FragmentHomeBinding
@@ -12,9 +15,12 @@ import com.ls.entertainment.puzzleidol.ui.common.applySystemBarsPadding
 import com.ls.entertainment.puzzleidol.ui.common.collectWhenStarted
 import com.ls.entertainment.puzzleidol.ui.common.contentReady
 import com.ls.entertainment.puzzleidol.ui.common.navigateSafely
+import com.ls.entertainment.puzzleidol.ui.common.pulse
+import com.ls.entertainment.puzzleidol.ui.common.runUntilCancelled
 import com.ls.entertainment.puzzleidol.ui.common.waitForContent
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
 class HomeFragment : Fragment(R.layout.fragment_home) {
@@ -37,6 +43,13 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         }
         binding.streakChip.root.setOnClickListener {
             navigateSafely(HomeFragmentDirections.actionHomeToStreak())
+        }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch { binding.dailyButton.pulse(1.08f).runUntilCancelled() }
+                launch { binding.streakChip.flame.pulse(1.3f).runUntilCancelled() }
+            }
         }
 
         collectWhenStarted(viewModel.uiState) { state ->

@@ -1,17 +1,22 @@
 package com.ls.entertainment.puzzleidol.ui.game
 
+import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
+import android.graphics.PointF
 import android.graphics.Rect
 import android.graphics.RectF
 import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
+import android.view.animation.DecelerateInterpolator
+import androidx.core.animation.doOnEnd
+import androidx.core.graphics.withScale
 import androidx.core.view.ViewCompat
 import com.ls.entertainment.puzzleidol.game.PuzzleBoard
 import kotlin.math.abs
@@ -49,11 +54,99 @@ class PuzzleBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
     private var dragY = 0f
     private var dragging = false
 
+    /** How long pieces take to reach their new cells. */
+    var slideMillis = 220L
+
+    /** Where each position is drawn, relative to its cell, at the start of the slide. */
+    private var slideFrom = emptyMap<Int, PointF>()
+    private var slideLeft = 0f
+    private val slide = ValueAnimator.ofFloat(1f, 0f).apply {
+        interpolator = DecelerateInterpolator()
+        addUpdateListener {
+            slideLeft = it.animatedValue as Float
+            invalidate()
+        }
+        doOnEnd {
+            slideFrom = emptyMap()
+            if (joined.isEmpty()) settle() else pop.start()
+        }
+    }
+
+    /** Clusters that just grew; they pop once the pieces have arrived. */
+    private var joined = emptyList<Set<Int>>()
+    private var popScale = 1f
+    private val pop = ValueAnimator.ofFloat(1f, 1.06f, 1f).apply {
+        duration = 200
+        addUpdateListener {
+            popScale = it.animatedValue as Float
+            invalidate()
+        }
+        doOnEnd {
+            joined = emptyList()
+            settle()
+        }
+    }
+    private var onSettled: (() -> Unit)? = null
+
     fun show(image: Bitmap?, board: PuzzleBoard?) {
-        if (board?.tiles != this.board?.tiles) reset()
+        val previous = this.board
         this.image = image
         this.board = board
+        if (board?.tiles != previous?.tiles) {
+            val from = if (board != null && previous != null && previous.tiles.size == board.tiles.size) {
+                board.tiles.indices.associateWith { position ->
+                    val before = previous.tiles.indexOf(board.tiles[position])
+                    val offset = offsetOf(before)
+                    PointF(
+                        (before % board.columns - position % board.columns) * cellWidth(board) + offset.x,
+                        (before / board.columns - position / board.columns) * cellHeight(board) + offset.y,
+                    )
+                }
+            } else {
+                emptyMap()
+            }
+            reset()
+            slideFrom(from, if (from.isEmpty()) emptyList() else board!!.newlyJoined(previous!!))
+        }
         invalidate()
+    }
+
+    /** Runs [action] when no piece is moving: now, or after the current animation. */
+    fun whenSettled(action: () -> Unit) {
+        if (slide.isRunning || pop.isRunning) onSettled = action else action()
+    }
+
+    private fun settle() {
+        onSettled?.also { onSettled = null }?.invoke()
+    }
+
+    private fun slideFrom(offsets: Map<Int, PointF>, joinedAfter: List<Set<Int>>) {
+        joined = emptyList()
+        slide.cancel()
+        pop.cancel()
+        joined = joinedAfter
+        slideFrom = offsets.filterValues { it.x != 0f || it.y != 0f }
+        slideLeft = 1f
+        slide.duration = slideMillis
+        if (slideFrom.isNotEmpty()) slide.start()
+    }
+
+    override fun onDetachedFromWindow() {
+        super.onDetachedFromWindow()
+        onSettled = null
+        joined = emptyList()
+        slide.cancel()
+        pop.cancel()
+    }
+
+    private fun cellWidth(board: PuzzleBoard) = width.toFloat() / board.columns
+    private fun cellHeight(board: PuzzleBoard) = height.toFloat() / board.rows
+
+    private fun offsetOf(position: Int): PointF {
+        val offset = PointF()
+        slideFrom[position]?.let { offset.set(it.x * slideLeft, it.y * slideLeft) }
+        if (position in dragged) offset.offset(dragX, dragY)
+        return offset
     }
 
     override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
@@ -65,11 +158,25 @@ class PuzzleBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
     override fun onDraw(canvas: Canvas) {
         val board = board ?: return
         val image = image ?: return
-        for (position in board.tiles.indices) {
-            if (position !in dragged) drawPiece(canvas, board, image, position, 0f, 0f)
+        val popping = if (pop.isRunning) joined else emptyList()
+        // Pieces that move are drawn over the ones that stay.
+        val (moving, still) = board.tiles.indices.partition { it in dragged || it in slideFrom }
+        for (position in still) {
+            if (popping.none { position in it }) drawPiece(canvas, board, image, position, 0f, 0f)
         }
-        // The dragged cluster goes on top.
-        for (position in dragged) drawPiece(canvas, board, image, position, dragX, dragY)
+        for (position in moving) {
+            val offset = offsetOf(position)
+            drawPiece(canvas, board, image, position, offset.x, offset.y)
+        }
+        for (cluster in popping) {
+            canvas.withScale(
+                popScale, popScale,
+                cluster.map { it % board.columns + 0.5f }.average().toFloat() * cellWidth(board),
+                cluster.map { it / board.columns + 0.5f }.average().toFloat() * cellHeight(board),
+            ) {
+                for (position in cluster) drawPiece(canvas, board, image, position, 0f, 0f)
+            }
+        }
         selected?.let { position ->
             val width = width.toFloat() / board.columns
             val height = height.toFloat() / board.rows
@@ -118,6 +225,8 @@ class PuzzleBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
                 grabbed = positionAt(board, event.x, event.y) ?: return false
+                if (slide.isRunning) slide.end()
+                if (pop.isRunning) pop.end()
                 downX = event.x
                 downY = event.y
                 parent.requestDisallowInterceptTouchEvent(true)
@@ -141,7 +250,10 @@ class PuzzleBoardView @JvmOverloads constructor(context: Context, attrs: Attribu
                         (dragX / (width.toFloat() / board.columns)).roundToInt(),
                         (dragY / (height.toFloat() / board.rows)).roundToInt(),
                     )
+                    // Glide home from here; an accepted move redirects the glide to the new cells.
+                    val released = dragged.associateWith(::offsetOf)
                     reset()
+                    slideFrom(released, emptyList())
                     if (to != null && to != from) onMove(from, to)
                 } else {
                     tap(from)

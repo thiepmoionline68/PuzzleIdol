@@ -9,6 +9,7 @@ import com.ls.entertainment.puzzleidol.data.player.PlayerRepository
 import com.ls.entertainment.puzzleidol.ui.common.UiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
@@ -17,7 +18,14 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-data class CollectionData(val title: String, val done: Int, val pictures: List<PictureItem>)
+enum class ChestState { LOCKED, READY, OPENED }
+
+data class CollectionData(
+    val title: String,
+    val done: Int,
+    val pictures: List<PictureItem>,
+    val chest: ChestState,
+)
 
 data class PictureItem(val id: String, val title: String, val imageUrl: String, val stars: Int)
 
@@ -25,7 +33,7 @@ data class PictureItem(val id: String, val title: String, val imageUrl: String, 
 class CollectionViewModel @Inject constructor(
     savedState: SavedStateHandle,
     catalog: CatalogRepository,
-    player: PlayerRepository,
+    private val player: PlayerRepository,
     images: ImageRepository,
 ) : ViewModel() {
     private val collectionId: String = checkNotNull(savedState["collectionId"])
@@ -42,10 +50,16 @@ class CollectionViewModel @Inject constructor(
         combine(catalog.catalog, player.player) { current, state ->
             val collection = current.collection(collectionId)
                 ?: return@combine UiState.Error
+            val done = collection.pictures.count { it.id in state.stars }
             UiState.Success(
                 CollectionData(
                     title = collection.title,
-                    done = collection.pictures.count { it.id in state.stars },
+                    done = done,
+                    chest = when {
+                        collectionId in state.openedChests -> ChestState.OPENED
+                        done == collection.pictures.size -> ChestState.READY
+                        else -> ChestState.LOCKED
+                    },
                     pictures = collection.pictures.map {
                         PictureItem(it.id, it.title, it.thumbUrl, state.stars[it.id]?.size ?: 0)
                     },
@@ -54,4 +68,11 @@ class CollectionViewModel @Inject constructor(
         }
             .catch { emit(UiState.Error) }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), UiState.Loading)
+
+    fun openChest() {
+        viewModelScope.launch(NonCancellable) {
+            val data = (uiState.value as? UiState.Success)?.data
+            if (data?.chest == ChestState.READY) player.openChest(collectionId)
+        }
+    }
 }

@@ -5,28 +5,67 @@
     android:layout_height="match_parent"
     android:background="@drawable/bg_screen">
 
-    <LinearLayout
-        android:layout_width="0dp"
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="@dimen/screen_padding"
+        android:layout_marginTop="32dp"
+        android:text="@string/tutorial_title"
+        android:textAppearance="@style/TextAppearance.PuzzleIdol.Title"
+        android:textSize="32sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/subtitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/screen_padding"
+        android:gravity="center"
+        android:text="@string/tutorial_text"
+        android:textColor="@color/white"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/title" />
+
+    <FrameLayout
+        android:id="@+id/board"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_margin="22dp"
+        android:background="@drawable/bg_card"
+        android:importantForAccessibility="noHideDescendants"
+        android:padding="6dp"
+        android:paddingBottom="11dp"
+        app:layout_constraintBottom_toTopOf="@id/startButton"
+        app:layout_constraintDimensionRatio="3:4"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/subtitle"
         app:layout_constraintWidth_max="@dimen/content_max_width">
 
-        <TextView
+        <com.ls.entertainment.puzzleidol.ui.game.PuzzleBoardView
+            android:id="@+id/puzzle"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="24dp"
-            android:gravity="center"
-            android:text="@string/tutorial_title"
-            android:textAppearance="@style/TextAppearance.PuzzleIdol.Title" />
+            android:layout_height="match_parent" />
 
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/startButton"
-            style="@style/Widget.PuzzleIdol.Button.Green"
-            android:layout_marginBottom="12dp"
-            android:text="@string/try_now" />
-    </LinearLayout>
+        <View
+            android:id="@+id/finger"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:alpha="0"
+            android:background="@drawable/bg_finger" />
+    </FrameLayout>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/startButton"
+        style="@style/Widget.PuzzleIdol.Button.Green"
+        android:layout_width="220dp"
+        android:layout_marginBottom="48dp"
+        android:text="@string/try_now"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

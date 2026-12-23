@@ -6,6 +6,7 @@
     android:background="@drawable/bg_card"
     android:clickable="true"
     android:focusable="true"
+    android:stateListAnimator="@animator/button_press"
     android:padding="5dp"
     android:paddingBottom="10dp">
 

@@ -93,6 +93,14 @@ class PlayerRepositoryTest {
     }
 
     @Test
+    fun chest_pays100_once() = runBlocking {
+        assertTrue(repository.openChest("cafe"))
+        assertFalse(repository.openChest("cafe"))
+        assertEquals(100, state().coins)
+        assertEquals(setOf("cafe"), state().openedChests)
+    }
+
+    @Test
     fun savedGame_roundTrips_andIsRemovedByWinning() = runBlocking {
         repository.saveGame("a", Difficulty.EASY, SavedGame("1,0", 4))
         repository.saveGame("a", Difficulty.EASY, SavedGame("0,1", 5))
@@ -136,7 +144,7 @@ class PlayerRepositoryTest {
         }
         val migrated = Room.databaseBuilder(context, PlayerDatabase::class.java, name)
             .setDriver(BundledSQLiteDriver())
-            .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+            .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
             .build()
         val state = RoomPlayerRepository(migrated.playerDao()).player.first()
         migrated.close()

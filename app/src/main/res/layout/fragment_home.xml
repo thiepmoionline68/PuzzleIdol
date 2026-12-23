@@ -41,6 +41,8 @@
             android:layout_marginHorizontal="@dimen/screen_padding"
             android:layout_marginTop="8dp"
             android:background="@drawable/bg_card_today"
+            android:clipChildren="false"
+            android:clipToPadding="false"
             android:orientation="horizontal"
             android:padding="12dp"
             android:paddingBottom="18dp">
@@ -58,6 +60,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
                 android:layout_weight="1"
+                android:clipChildren="false"
                 android:orientation="vertical">
 
                 <TextView

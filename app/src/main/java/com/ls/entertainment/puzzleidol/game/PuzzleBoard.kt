@@ -34,6 +34,18 @@ class PuzzleBoard(val columns: Int, val rows: Int, val tiles: List<Int>) {
         return found
     }
 
+    /** Clusters holding two pieces that were not joined in [previous]. */
+    fun newlyJoined(previous: PuzzleBoard): List<Set<Int>> = tiles.indices
+        .filter { position ->
+            listOf(position + 1, position + columns).any { next ->
+                joined(position, next) && !previous.joined(
+                    previous.tiles.indexOf(tiles[position]), previous.tiles.indexOf(tiles[next]),
+                )
+            }
+        }
+        .map(::group)
+        .distinct()
+
     /** The position [columnStep] right and [rowStep] down, or null when off the board. */
     fun offset(position: Int, columnStep: Int, rowStep: Int): Int? {
         val column = column(position) + columnStep

@@ -3,6 +3,7 @@
     android:layout_width="wrap_content"
     android:layout_height="@dimen/touch_target"
     android:background="@drawable/bg_chip"
+    android:clipToPadding="false"
     android:gravity="center_vertical"
     android:minWidth="104dp"
     android:orientation="horizontal"
@@ -11,6 +12,7 @@
     android:paddingBottom="3dp">
 
     <ImageView
+        android:id="@+id/flame"
         android:layout_width="24dp"
         android:layout_height="24dp"
         android:contentDescription="@string/streak"

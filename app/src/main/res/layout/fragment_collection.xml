@@ -41,23 +41,43 @@
             android:background="@drawable/bg_chip"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="12dp"
-            android:paddingBottom="15dp">
+            android:clipToPadding="false"
+            android:paddingStart="14dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="7dp">
 
-            <ProgressBar
-                android:id="@+id/progress"
-                style="?android:attr/progressBarStyleHorizontal"
+            <LinearLayout
                 android:layout_width="0dp"
-                android:layout_height="10dp"
-                android:layout_weight="1"
-                android:progressDrawable="@drawable/progress_collection" />
-
-            <TextView
-                android:id="@+id/progressText"
-                style="@style/TextAppearance.PuzzleIdol.CardTitle"
-                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="10dp" />
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/progressText"
+                    style="@style/TextAppearance.PuzzleIdol.CardTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <ProgressBar
+                    android:id="@+id/progress"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="10dp"
+                    android:layout_marginTop="4dp"
+                    android:progressDrawable="@drawable/progress_collection" />
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/chest"
+                android:layout_width="@dimen/touch_target"
+                android:layout_height="@dimen/touch_target"
+                android:layout_marginStart="8dp"
+                android:background="@null"
+                android:contentDescription="@string/chest"
+                android:padding="7dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_chest" />
         </LinearLayout>
 
         <TextView

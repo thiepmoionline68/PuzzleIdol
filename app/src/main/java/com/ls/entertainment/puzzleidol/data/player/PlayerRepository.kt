@@ -23,11 +23,14 @@ interface PlayerRepository {
 
     /** Collects the streak rewards still owed; returns the coins. */
     suspend fun claimStreak(today: Long): Int
+
+    /** Pays the reward for a finished collection; false when it was paid before. */
+    suspend fun openChest(collectionId: String): Boolean
 }
 
 class RoomPlayerRepository @Inject constructor(private val dao: PlayerDao) : PlayerRepository {
     override val player: Flow<PlayerState> =
-        combine(dao.player(), dao.stars(), dao.unlocked()) { row, stars, unlocked ->
+        combine(dao.player(), dao.stars(), dao.unlocked(), dao.chests()) { row, stars, unlocked, chests ->
             PlayerState(
                 coins = row?.coins ?: 0,
                 streakDays = row?.streakDays ?: 0,
@@ -42,6 +45,7 @@ class RoomPlayerRepository @Inject constructor(private val dao: PlayerDao) : Pla
                 lastDailyDay = row?.lastDailyDay ?: 0,
                 lastClaimDay = row?.lastClaimDay ?: 0,
                 unlocked = unlocked.map { it.collectionId }.toSet(),
+                openedChests = chests.map { it.collectionId }.toSet(),
             )
         }
 
@@ -69,4 +73,6 @@ class RoomPlayerRepository @Inject constructor(private val dao: PlayerDao) : Pla
     override suspend fun unlock(collectionId: String, price: Int): Boolean = dao.unlock(collectionId, price)
 
     override suspend fun claimStreak(today: Long): Int = dao.claimStreak(today)
+
+    override suspend fun openChest(collectionId: String): Boolean = dao.openChest(collectionId)
 }

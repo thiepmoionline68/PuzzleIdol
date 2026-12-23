@@ -30,9 +30,12 @@ data class SavedGameEntity(val pictureId: String, val difficulty: String, val ti
 @Entity(tableName = "unlocked")
 data class UnlockedEntity(@PrimaryKey val collectionId: String)
 
+@Entity(tableName = "chest")
+data class ChestEntity(@PrimaryKey val collectionId: String)
+
 @Database(
-    entities = [PlayerEntity::class, StarEntity::class, SavedGameEntity::class, UnlockedEntity::class],
-    version = 3,
+    entities = [PlayerEntity::class, StarEntity::class, SavedGameEntity::class, UnlockedEntity::class, ChestEntity::class],
+    version = 4,
 )
 abstract class PlayerDatabase : RoomDatabase() {
     abstract fun playerDao(): PlayerDao
@@ -55,5 +58,13 @@ val MIGRATION_1_2 = object : Migration(1, 2) {
 val MIGRATION_2_3 = object : Migration(2, 3) {
     override suspend fun migrate(connection: SQLiteConnection) {
         connection.execSQL("ALTER TABLE player ADD COLUMN lastClaimDay INTEGER NOT NULL DEFAULT 0")
+    }
+}
+
+val MIGRATION_3_4 = object : Migration(3, 4) {
+    override suspend fun migrate(connection: SQLiteConnection) {
+        connection.execSQL(
+            "CREATE TABLE IF NOT EXISTS chest (collectionId TEXT NOT NULL, PRIMARY KEY(collectionId))"
+        )
     }
 }

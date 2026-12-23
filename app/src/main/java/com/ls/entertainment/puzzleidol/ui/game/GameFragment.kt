@@ -62,9 +62,12 @@ class GameFragment : Fragment(R.layout.fragment_game) {
                 }
             }
             val earned = game?.earned ?: return@collectWhenStarted
-            navigateSafely(
-                GameFragmentDirections.actionGameToComplete(args.pictureId, args.difficulty, earned)
-            )
+            // Let the last piece land before leaving.
+            binding.puzzle.whenSettled {
+                navigateSafely(
+                    GameFragmentDirections.actionGameToComplete(args.pictureId, args.difficulty, earned)
+                )
+            }
         }
     }
 }

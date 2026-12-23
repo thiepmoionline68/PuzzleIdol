@@ -63,4 +63,12 @@
     <string name="close_caps">ĐÓNG</string>
     <string name="hard_locked_hint">Ghép xong thêm %1$d ảnh nữa để mở mức Khó.</string>
     <string name="hint_missing_coins">Bạn còn thiếu %1$d xu để dùng gợi ý. Thắng thêm ván để kiếm xu.</string>
+    <string name="tutorial_text">Ghép đúng cạnh, các mảnh sẽ dính lại</string>
+    <string name="chest">Rương thưởng</string>
+    <string name="chest_locked">%1$d/%2$d ảnh · đủ bộ mở rương %3$d xu</string>
+    <string name="chest_ready">Đủ bộ! Chạm rương để nhận %1$d xu</string>
+    <string name="chest_opened">%1$d/%2$d ảnh · đã mở rương</string>
+    <string name="chest_missing">Ghép thêm %1$d ảnh để mở rương %2$d xu.</string>
+    <string name="chest_reward">Bạn nhận được %1$d xu!</string>
+    <string name="chest_done">Bạn đã nhận thưởng của bộ này.</string>
 </resources>

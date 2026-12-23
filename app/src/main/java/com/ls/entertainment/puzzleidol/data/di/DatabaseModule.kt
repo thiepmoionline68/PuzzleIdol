@@ -5,6 +5,7 @@ import androidx.room3.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import com.ls.entertainment.puzzleidol.data.player.MIGRATION_1_2
 import com.ls.entertainment.puzzleidol.data.player.MIGRATION_2_3
+import com.ls.entertainment.puzzleidol.data.player.MIGRATION_3_4
 import com.ls.entertainment.puzzleidol.data.player.PlayerDatabase
 import dagger.Module
 import dagger.Provides
@@ -21,6 +22,6 @@ object DatabaseModule {
     fun database(@ApplicationContext context: Context): PlayerDatabase = Room
         .databaseBuilder(context, PlayerDatabase::class.java, "player.db")
         .setDriver(BundledSQLiteDriver())
-        .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+        .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
         .build()
 }

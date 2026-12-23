@@ -52,6 +52,23 @@ class CollectionViewModelTest {
     }
 
     @Test
+    fun chest_opensOnlyForAFinishedCollection_andOnce() = runTest {
+        val viewModel = viewModel("c")
+        suspend fun chest() = (viewModel.uiState.first { it !is UiState.Loading } as UiState.Success).data.chest
+
+        assertEquals(ChestState.LOCKED, chest())
+        viewModel.openChest()
+        assertEquals(emptySet<String>(), player.player.value.openedChests)
+
+        player.player.value = player.player.value.copy(
+            stars = mapOf("a" to setOf(Difficulty.EASY), "b" to setOf(Difficulty.EASY))
+        )
+        assertEquals(ChestState.READY, chest())
+        viewModel.openChest()
+        assertEquals(ChestState.OPENED, chest())
+    }
+
+    @Test
     fun starsPerPicture() = runTest {
         val data = (viewModel("c").uiState.first { it !is UiState.Loading } as UiState.Success).data
 

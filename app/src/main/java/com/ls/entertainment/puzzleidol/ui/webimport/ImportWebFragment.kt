@@ -3,18 +3,24 @@ package com.ls.entertainment.puzzleidol.ui.webimport
 import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.View
+import android.webkit.WebChromeClient
+import android.widget.ImageButton
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isInvisible
 import android.widget.Toast
 import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.activity.OnBackPressedCallback
-import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.google.android.material.snackbar.Snackbar
 import com.ls.entertainment.puzzleidol.R
+import com.ls.entertainment.puzzleidol.data.custom.addressFor
+import com.ls.entertainment.puzzleidol.data.custom.isSearchPage
 import com.ls.entertainment.puzzleidol.data.custom.pictureUrls
 import com.ls.entertainment.puzzleidol.databinding.FragmentImportWebBinding
 import com.ls.entertainment.puzzleidol.ui.common.applySystemBarsPadding
@@ -34,6 +40,7 @@ class ImportWebFragment : Fragment(R.layout.fragment_import_web) {
         val binding = FragmentImportWebBinding.bind(view)
         binding.root.applySystemBarsPadding()
         binding.backButton.setOnClickListener { findNavController().navigateUp() }
+        var loading = false
 
         val page = binding.web.also { web = it }
         page.settings.javaScriptEnabled = true
@@ -46,14 +53,55 @@ class ImportWebFragment : Fragment(R.layout.fragment_import_web) {
         }
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, back)
 
+        // Without the scheme, so the real domain is what shows first.
+        fun showAddress(url: String) {
+            if (!binding.address.isFocused) binding.address.setText(url.removePrefix("https://"))
+        }
+        fun showHistory() {
+            back.isEnabled = page.canGoBack()
+            binding.pageBackButton.enable(page.canGoBack())
+            binding.pageForwardButton.enable(page.canGoForward())
+        }
+        binding.pageBackButton.setOnClickListener { page.goBack() }
+        binding.pageForwardButton.setOnClickListener { page.goForward() }
+        binding.reloadButton.setOnClickListener { if (loading) page.stopLoading() else page.reload() }
+        binding.address.setOnEditorActionListener { field, _, _ ->
+            val url = addressFor(field.text.toString()) ?: return@setOnEditorActionListener true
+            field.clearFocus()
+            ViewCompat.getWindowInsetsController(field)?.hide(WindowInsetsCompat.Type.ime())
+            showAddress(url)
+            page.loadUrl(url)
+            true
+        }
+        binding.address.setOnFocusChangeListener { _, focused ->
+            if (!focused) showAddress(page.url ?: args.url)
+        }
+
+        page.webChromeClient = object : WebChromeClient() {
+            override fun onProgressChanged(view: WebView, newProgress: Int) {
+                loading = newProgress < 100
+                binding.loading.progress = newProgress
+                binding.loading.isInvisible = !loading
+                binding.reloadButton.setImageResource(if (loading) R.drawable.ic_close else R.drawable.ic_refresh)
+                binding.reloadButton.contentDescription =
+                    getString(if (loading) R.string.browser_stop else R.string.browser_reload)
+            }
+        }
+
         page.webViewClient = object : WebViewClient() {
             // Only https pages: no app links, no plain http, no files.
-            override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) =
-                request.url.scheme != "https"
+            override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+                if (request.url.scheme == "https") return false
+                if (request.isForMainFrame) {
+                    Snackbar.make(binding.root, R.string.browser_https_only, Snackbar.LENGTH_LONG)
+                        .setAnchorView(binding.collectButton).show()
+                }
+                return true
+            }
 
             override fun doUpdateVisitedHistory(view: WebView, url: String, isReload: Boolean) {
-                back.isEnabled = view.canGoBack()
-                binding.host.text = android.net.Uri.parse(url).host
+                showHistory()
+                showAddress(url)
             }
 
             // A heavy page can crash the renderer; without this the whole app dies with it.
@@ -66,14 +114,15 @@ class ImportWebFragment : Fragment(R.layout.fragment_import_web) {
                 findNavController().popBackStack()
                 return true
             }
-
-            override fun onPageFinished(view: WebView, url: String) {
-                binding.loading.isVisible = false
-            }
         }
         val saved = webState ?: savedInstanceState?.getBundle(STATE)
-        if (saved == null || page.restoreState(saved) == null) page.loadUrl(args.url)
-        binding.host.text = android.net.Uri.parse(args.url).host
+        if (saved == null || page.restoreState(saved) == null) {
+            showAddress(args.url)
+            page.loadUrl(args.url)
+        } else {
+            showAddress(page.url ?: args.url)
+        }
+        showHistory()
 
         val script = requireContext().assets.open("collect_images.js").bufferedReader().use { it.readText() }
         binding.collectButton.setOnClickListener {
@@ -81,7 +130,12 @@ class ImportWebFragment : Fragment(R.layout.fragment_import_web) {
                 if (getView() == null) return@evaluateJavascript
                 val urls = pictureUrls(result)
                 if (urls.isEmpty()) {
-                    Snackbar.make(binding.root, R.string.import_no_pictures, Snackbar.LENGTH_LONG)
+                    val hint = if (isSearchPage(page.url.orEmpty())) {
+                        R.string.import_open_result
+                    } else {
+                        R.string.import_no_pictures
+                    }
+                    Snackbar.make(binding.root, hint, Snackbar.LENGTH_LONG)
                         .setAnchorView(binding.collectButton).show()
                 } else {
                     navigateSafely(
@@ -117,6 +171,11 @@ class ImportWebFragment : Fragment(R.layout.fragment_import_web) {
         }
         web = null
         super.onDestroyView()
+    }
+
+    private fun ImageButton.enable(enabled: Boolean) {
+        isEnabled = enabled
+        alpha = if (enabled) 1f else 0.4f
     }
 
     private companion object {

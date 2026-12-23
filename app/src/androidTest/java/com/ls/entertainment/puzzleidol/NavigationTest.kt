@@ -1,5 +1,6 @@
 package com.ls.entertainment.puzzleidol
 
+import androidx.test.espresso.action.ViewActions.pressImeActionButton
 import org.junit.Assert.assertTrue
 import com.ls.entertainment.puzzleidol.data.wallpaper.WallpaperTarget
 import androidx.test.espresso.action.ViewActions.swipeLeft
@@ -8,7 +9,6 @@ import androidx.test.espresso.action.ViewActions.closeSoftKeyboard
 import androidx.test.espresso.action.ViewActions.replaceText
 import androidx.test.espresso.action.ViewActions.swipeUp
 import androidx.test.espresso.assertion.ViewAssertions.doesNotExist
-import androidx.test.espresso.matcher.ViewMatchers.hasErrorText
 import android.content.pm.ActivityInfo
 import android.view.InputDevice
 import android.view.MotionEvent
@@ -315,17 +315,43 @@ class NavigationTest {
     }
 
     @Test
-    fun newCollectionForm_refusesAnAddressThatIsNotHttps() {
+    fun newCollectionForm_withoutAnAddress_searchesForTheName() {
         ActivityScenario.launch(MainActivity::class.java).use {
             tap(R.id.startButton)
             await(R.id.homeRoot)
             onView(withId(R.id.collectionList)).perform(swipeUp())
             tap(withText("Tạo bộ mới"))
             await(R.id.nameInput)
-            onView(withId(R.id.nameInput)).perform(replaceText("Mèo"))
-            onView(withId(R.id.urlInput)).perform(replaceText("http://x.vn"), closeSoftKeyboard())
+            onView(withId(R.id.nameInput)).perform(replaceText("meo con"), closeSoftKeyboard())
             tap(R.id.openButton)
-            await(hasErrorText("Địa chỉ phải là một trang https"))
+            await(withText("www.google.com/search?safe=active&q=meo+con"))
+        }
+    }
+
+    @Test
+    fun browser_takesANewAddress_andGoesBackAndForward() {
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            tap(R.id.startButton)
+            await(R.id.homeRoot)
+            scenario.onActivity { activity ->
+                val host = activity.supportFragmentManager
+                    .findFragmentById(R.id.navHost) as NavHostFragment
+                host.navController.navigate(
+                    R.id.importWebFragment,
+                    bundleOf("name" to "a", "url" to "https://one.invalid/"),
+                )
+            }
+            await(withText("one.invalid/"))
+            onView(withId(R.id.pageBackButton)).check(matches(not(isEnabled())))
+            onView(withId(R.id.pageForwardButton)).check(matches(not(isEnabled())))
+            onView(withId(R.id.address)).perform(click(), replaceText("http://two.invalid"), pressImeActionButton())
+            await(withText("two.invalid/"))
+            await(allOf(withId(R.id.pageBackButton), isEnabled()))
+            tap(R.id.pageBackButton)
+            await(withText("one.invalid/"))
+            await(allOf(withId(R.id.pageForwardButton), isEnabled()))
+            tap(R.id.backButton)
+            await(R.id.homeRoot)
         }
     }
 

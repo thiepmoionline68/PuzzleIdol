@@ -35,6 +35,27 @@ class ImportRulesTest {
     }
 
     @Test
+    fun addressBar_opensAddresses_andUpgradesHttp() {
+        assertEquals("https://x.vn/a", addressFor(" x.vn/a "))
+        assertEquals("https://x.vn/a?q=1", addressFor("http://x.vn/a?q=1"))
+        assertEquals("https://x.vn/", addressFor("HTTPS://x.vn/"))
+    }
+
+    @Test
+    fun addressBar_searchesEverythingElse_safely() {
+        assertEquals("https://www.google.com/search?safe=active&q=%E1%BA%A3nh+%C3%A1o+d%C3%A0i", addressFor("ảnh áo dài"))
+        listOf("meo", "a.b c", "javascript:alert(1)", "file:///sdcard/a.jpg", "intent://x").forEach {
+            val url = addressFor(it)!!
+            assertEquals(it, true, url.startsWith("https://www.google.com/search?safe=active&q="))
+        }
+    }
+
+    @Test
+    fun addressBar_nothingTyped_isNothing() {
+        assertNull(addressFor("   "))
+    }
+
+    @Test
     fun scriptResult_keepsDistinctHttpsAddresses() {
         val json = """["https://x/a.jpg","http://x/b.jpg","data:image/png;base64,AA","https://x/a.jpg","https://x/c"]"""
         assertEquals(listOf("https://x/a.jpg", "https://x/c"), pictureUrls(json))

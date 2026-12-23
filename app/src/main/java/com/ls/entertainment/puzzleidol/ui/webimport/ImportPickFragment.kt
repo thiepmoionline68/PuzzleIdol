@@ -11,6 +11,7 @@ import androidx.navigation.fragment.navArgs
 import com.google.android.material.snackbar.Snackbar
 import com.ls.entertainment.puzzleidol.R
 import com.ls.entertainment.puzzleidol.data.custom.MAX_PICTURES
+import com.ls.entertainment.puzzleidol.data.custom.isSearchPage
 import com.ls.entertainment.puzzleidol.databinding.FragmentImportPickBinding
 import com.ls.entertainment.puzzleidol.ui.common.applySystemBarsPadding
 import com.ls.entertainment.puzzleidol.ui.common.collectWhenStarted
@@ -67,7 +68,11 @@ class ImportPickFragment : Fragment(R.layout.fragment_import_pick) {
             binding.emptyText.isVisible = items.isEmpty() && state.urls.isNotEmpty()
             // Blocked measuring hides everything; say where the pictures went.
             binding.emptyText.setText(
-                if (state.sizes.values.all { it == null }) R.string.filter_unmeasured else R.string.filter_empty
+                when {
+                    isSearchPage(args.pageUrl) -> R.string.import_open_result
+                    state.sizes.values.all { it == null } -> R.string.filter_unmeasured
+                    else -> R.string.filter_empty
+                }
             )
             val count = state.selected.size
             binding.summary.text = when {

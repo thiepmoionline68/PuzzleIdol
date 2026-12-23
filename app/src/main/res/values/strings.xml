@@ -75,9 +75,8 @@
     <string name="import_name">Tên bộ sưu tập</string>
     <string name="import_name_hint">Ví dụ: Mèo của tôi</string>
     <string name="import_url">Trang web</string>
-    <string name="import_url_hint">pexels.com/…</string>
+    <string name="import_url_hint">Để trống để tìm theo tên bộ</string>
     <string name="import_name_missing">Nhập tên bộ sưu tập</string>
-    <string name="import_bad_url">Địa chỉ phải là một trang https</string>
     <string name="import_rights">Chỉ nhập ảnh bạn có quyền sử dụng.</string>
     <string name="import_open">MỞ TRANG</string>
     <string name="import_collect">LẤY ẢNH</string>
@@ -126,4 +125,11 @@
     <string name="import_picture_size">Ảnh %1$d, %2$s</string>
     <string name="import_too_small">Ảnh này quá nhỏ để ghép (dưới 500 px).</string>
     <string name="filter_unmeasured">Không đo được kích cỡ ảnh. Xem ở mục Tất cả.</string>
+    <string name="browser_hint">Địa chỉ hoặc từ cần tìm</string>
+    <string name="browser_back">Trang trước</string>
+    <string name="browser_forward">Trang sau</string>
+    <string name="browser_reload">Tải lại</string>
+    <string name="browser_stop">Dừng tải</string>
+    <string name="browser_https_only">Chỉ mở được trang https.</string>
+    <string name="import_open_result">Hãy mở một trang web trong kết quả rồi lấy ảnh.</string>
 </resources>

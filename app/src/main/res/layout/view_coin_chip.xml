@@ -4,7 +4,7 @@
     android:layout_height="@dimen/touch_target"
     android:background="@drawable/bg_chip"
     android:gravity="center_vertical"
-    android:minWidth="104dp"
+    android:minWidth="80dp"
     android:orientation="horizontal"
     android:paddingStart="8dp"
     android:paddingEnd="14dp"

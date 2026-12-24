@@ -1,5 +1,14 @@
 package com.ls.entertainment.puzzleidol.ui.game
 
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.Lifecycle
+import com.ls.entertainment.puzzleidol.ui.common.watchRewardedAd
+import com.ls.entertainment.puzzleidol.ui.common.rewardCoins
+import com.ls.entertainment.puzzleidol.ui.common.clock
+import com.ls.entertainment.puzzleidol.ui.common.CoinCounter
 import javax.inject.Inject
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.ls.entertainment.puzzleidol.data.model.AD_REWARD
@@ -36,6 +45,16 @@ class GameFragment : Fragment(R.layout.fragment_game) {
         binding.puzzle.onMove = viewModel::move
         binding.previewButton.setOnClickListener { binding.preview.isVisible = true }
         binding.preview.setOnClickListener { binding.preview.isVisible = false }
+        val counter = CoinCounter { binding.coinChip.coinText.text = it.toString() }
+        // Counts only while this screen is in front: not behind an ad, another app or the lock.
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                while (true) {
+                    delay(1_000)
+                    viewModel.tick()
+                }
+            }
+        }
         binding.board.doOnLayout {
             viewModel.load(binding.puzzle.width, binding.puzzle.height)
         }
@@ -48,6 +67,8 @@ class GameFragment : Fragment(R.layout.fragment_game) {
             binding.preview.setImageBitmap(game?.image)
             binding.moves.text = getString(R.string.moves_format, game?.moves ?: 0)
             binding.previewButton.isEnabled = game != null
+            binding.time.text = clock(game?.seconds ?: 0)
+            if (game != null) counter.set(game.coins)
             val missing = game?.missingCoins ?: 0
             // Stays tappable without coins, so a tap can explain why instead of doing nothing.
             binding.hintButton.isEnabled = game?.canHint == true || missing > 0
@@ -55,8 +76,8 @@ class GameFragment : Fragment(R.layout.fragment_game) {
                 if (missing > 0) R.drawable.bg_button_disabled else R.drawable.bg_button_orange
             )
             binding.hintButton.setOnClickListener {
-                if (missing > 0 && game != null && ads.hasRewarded() && game.adRewards < ads.limits.rewardedPerDay) {
-                    offerAd(binding)
+                if (missing > 0 && game != null && ads.limits.enabled && game.adRewards < ads.limits.rewardedPerDay) {
+                    offerAd(binding, counter, missing)
                 } else if (missing > 0) {
                     Snackbar.make(
                         binding.root,
@@ -72,26 +93,30 @@ class GameFragment : Fragment(R.layout.fragment_game) {
             // Let the last piece land before leaving.
             binding.puzzle.whenSettled {
                 navigateSafely(
-                    GameFragmentDirections.actionGameToComplete(args.pictureId, args.difficulty, earned)
+                    GameFragmentDirections.actionGameToComplete(
+                        args.pictureId, args.difficulty, earned, game.seconds, game.moves,
+                    )
                 )
             }
         }
     }
 
-    private fun offerAd(binding: FragmentGameBinding) {
+    private fun offerAd(binding: FragmentGameBinding, counter: CoinCounter, missing: Int) {
         MaterialAlertDialogBuilder(requireContext())
-            .setTitle(getString(R.string.ad_reward_title, AD_REWARD))
+            .setTitle(getString(R.string.hint_missing_title, missing))
             .setMessage(R.string.ad_reward_text)
-            .setPositiveButton(R.string.ad_watch) { _, _ ->
-                ads.rewarded(requireActivity()) {
+            .setPositiveButton(getString(R.string.ad_watch_for_coins, AD_REWARD)) { _, _ ->
+                watchRewardedAd(ads, binding.root) {
+                    rewardCoins(binding.root, binding.coinChip.root, counter, AD_REWARD)
                     viewModel.adWatched(ads.limits.rewardedPerDay)
-                    if (view != null) {
-                        Snackbar.make(binding.root, getString(R.string.ad_rewarded, AD_REWARD), Snackbar.LENGTH_LONG)
-                            .setAnchorView(binding.hintButton).show()
-                    }
                 }
             }
-            .setNegativeButton(R.string.ad_skip, null)
+            .setNegativeButton(R.string.close, null)
             .show()
+    }
+
+    override fun onPause() {
+        viewModel.pause()
+        super.onPause()
     }
 }

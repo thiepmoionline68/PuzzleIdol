@@ -13,21 +13,43 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
-        android:id="@+id/moves"
+        android:id="@+id/time"
         android:layout_width="wrap_content"
         android:layout_height="@dimen/touch_target"
         android:background="@drawable/bg_chip"
         android:fontFamily="@font/baloo2_extrabold"
         android:gravity="center"
-        android:minWidth="120dp"
+        android:minWidth="112dp"
         android:paddingHorizontal="14dp"
         android:paddingBottom="3dp"
         android:textColor="@color/text_primary"
-        android:textSize="16sp"
+        android:textSize="19sp"
         app:layout_constraintBottom_toBottomOf="@id/backButton"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@id/backButton" />
+
+    <include
+        android:id="@+id/coinChip"
+        layout="@layout/view_coin_chip"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/touch_target"
+        android:layout_marginEnd="@dimen/screen_padding"
+        app:layout_constraintBottom_toBottomOf="@id/backButton"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/backButton" />
+
+    <TextView
+        android:id="@+id/moves"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:fontFamily="@font/baloo2_extrabold"
+        android:textColor="@color/white"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/time" />
 
     <FrameLayout
         android:id="@+id/board"
@@ -41,7 +63,7 @@
         app:layout_constraintDimensionRatio="3:4"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/backButton"
+        app:layout_constraintTop_toBottomOf="@id/moves"
         app:layout_constraintWidth_max="@dimen/content_max_width">
 
         <com.ls.entertainment.puzzleidol.ui.game.PuzzleBoardView

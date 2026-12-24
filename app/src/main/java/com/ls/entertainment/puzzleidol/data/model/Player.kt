@@ -44,7 +44,7 @@ const val CHEST_REWARD = 100
 const val AD_REWARD = 30
 
 /** A game left unfinished. */
-data class SavedGame(val tiles: String, val moves: Int)
+data class SavedGame(val tiles: String, val moves: Int, val seconds: Int = 0)
 
 /** Days since 1970 in local time. java.time needs API 26; minSdk is 24. */
 fun epochDay(now: Long = System.currentTimeMillis()): Long =

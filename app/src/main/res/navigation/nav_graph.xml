@@ -51,6 +51,8 @@
         <action android:id="@+id/action_complete_to_album" app:destination="@id/albumFragment" app:popUpTo="@id/homeFragment" app:popUpToInclusive="false" app:enterAnim="@animator/screen_enter" app:exitAnim="@animator/screen_exit" app:popEnterAnim="@animator/screen_pop_enter" app:popExitAnim="@animator/screen_pop_exit" />
         <action android:id="@+id/action_complete_to_collection" app:destination="@id/collectionFragment" app:popUpTo="@id/homeFragment" app:popUpToInclusive="false" app:enterAnim="@animator/screen_enter" app:exitAnim="@animator/screen_exit" app:popEnterAnim="@animator/screen_pop_enter" app:popExitAnim="@animator/screen_pop_exit" />
         <argument android:name="earned" app:argType="integer" />
+        <argument android:name="seconds" app:argType="integer" />
+        <argument android:name="moves" app:argType="integer" />
     </fragment>
 
     <fragment

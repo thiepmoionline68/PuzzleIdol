@@ -63,13 +63,13 @@ class RoomPlayerRepository @Inject constructor(private val dao: PlayerDao) : Pla
     }
 
     override suspend fun savedGame(pictureId: String, difficulty: Difficulty): SavedGame? =
-        dao.savedGame(pictureId, difficulty.name)?.let { SavedGame(it.tiles, it.moves) }
+        dao.savedGame(pictureId, difficulty.name)?.let { SavedGame(it.tiles, it.moves, it.seconds) }
 
     override suspend fun saveGame(pictureId: String, difficulty: Difficulty, game: SavedGame) =
-        dao.saveGame(SavedGameEntity(pictureId, difficulty.name, game.tiles, game.moves))
+        dao.saveGame(SavedGameEntity(pictureId, difficulty.name, game.tiles, game.moves, game.seconds))
 
     override suspend fun buyHint(pictureId: String, difficulty: Difficulty, after: SavedGame): Boolean =
-        dao.buy(HINT_PRICE, SavedGameEntity(pictureId, difficulty.name, after.tiles, after.moves))
+        dao.buy(HINT_PRICE, SavedGameEntity(pictureId, difficulty.name, after.tiles, after.moves, after.seconds))
 
     override suspend fun recordWin(
         pictureId: String,

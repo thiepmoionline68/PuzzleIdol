@@ -59,11 +59,32 @@
                 android:scaleType="centerCrop"
                 app:shapeAppearanceOverlay="@style/ShapeAppearance.PuzzleIdol.Picture" />
 
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:clipToPadding="false"
+                android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/time"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/bg_chip"
+                android:drawablePadding="6dp"
+                android:fontFamily="@font/baloo2_extrabold"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:paddingBottom="3dp"
+                android:textColor="@color/text_primary"
+                 />
+
             <TextView
                 android:id="@+id/earned"
                 android:layout_width="wrap_content"
                 android:layout_height="36dp"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="0dp"
                 android:background="@drawable/bg_chip"
                 android:drawablePadding="6dp"
                 android:fontFamily="@font/baloo2_extrabold"
@@ -72,6 +93,7 @@
                 android:paddingBottom="3dp"
                 android:textColor="@color/text_primary"
                 app:drawableStartCompat="@drawable/ic_coin" />
+            </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -94,6 +116,14 @@
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:textColor="@color/text_muted" />
+
+                <TextView
+                    android:id="@+id/moves"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textColor="@color/text_muted"
+                    android:textSize="12sp" />
             </LinearLayout>
 
             <androidx.appcompat.widget.AppCompatButton

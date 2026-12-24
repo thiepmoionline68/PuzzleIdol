@@ -1,5 +1,6 @@
 package com.ls.entertainment.puzzleidol.ui.complete
 
+import com.ls.entertainment.puzzleidol.ui.common.clock
 import javax.inject.Inject
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.ls.entertainment.puzzleidol.data.model.isCustom
@@ -36,6 +37,8 @@ class CompleteFragment : Fragment(R.layout.fragment_complete) {
         val binding = FragmentCompleteBinding.bind(view)
         binding.root.applySystemBarsPadding()
         waitForContent()
+        binding.time.text = clock(args.seconds)
+        binding.moves.text = getString(R.string.moves_count, args.moves)
         binding.earned.isVisible = args.earned > 0
         fun showEarned() {
             binding.earned.text = getString(R.string.earned_coins, args.earned * if (viewModel.doubled) 2 else 1)

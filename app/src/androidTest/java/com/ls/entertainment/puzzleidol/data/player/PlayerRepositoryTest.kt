@@ -144,7 +144,7 @@ class PlayerRepositoryTest {
         }
         val migrated = Room.databaseBuilder(context, PlayerDatabase::class.java, name)
             .setDriver(BundledSQLiteDriver())
-            .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
+            .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7)
             .build()
         val state = RoomPlayerRepository(migrated.playerDao()).player.first()
         assertEquals(emptyList<Any>(), migrated.customDao().pictures().first())
@@ -173,5 +173,11 @@ class PlayerRepositoryTest {
         assertTrue(repository.claimAdReward(101, 2))
         repository.addCoins(10)
         assertEquals(100, state().coins)
+    }
+
+    @Test
+    fun savedGame_keepsItsPlayTime() = runBlocking {
+        repository.saveGame("a", Difficulty.EASY, SavedGame("1,0", 4, 75))
+        assertEquals(75, repository.savedGame("a", Difficulty.EASY)!!.seconds)
     }
 }

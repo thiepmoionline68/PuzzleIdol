@@ -255,8 +255,9 @@ class NavigationTest {
             tap(R.id.easyButton)
             await(R.id.gameRoot)
             await(allOf(withId(R.id.hintButton), isEnabled()))
+            await(allOf(withId(R.id.coinText), withText("10")))
             tap(R.id.hintButton)
-            await(withText("Bạn còn thiếu 20 xu để dùng gợi ý. Thắng thêm ván để kiếm xu."))
+            await(withText("Bạn còn thiếu 20 xu"))
         }
     }
 
@@ -375,7 +376,7 @@ class NavigationTest {
             await(withText("Đang tải quảng cáo…"))
             assertEquals(0, runBlocking { player.player.first().coins })
             load.complete(true)
-            await(withText("Đã nhận 30 xu"))
+            await(allOf(withId(R.id.coinText), withText("30")))
             assertEquals(30, runBlocking { player.player.first().coins })
         }
     }
@@ -419,8 +420,8 @@ class NavigationTest {
             tap(R.id.easyButton)
             await(allOf(withId(R.id.hintButton), isEnabled()))
             tap(R.id.hintButton)
-            tap(withText("Xem quảng cáo"))
-            await(withText("Đã nhận 30 xu"))
+            tap(withText("Xem quảng cáo +30 xu"))
+            await(allOf(withId(R.id.coinText), withText("30")))
             assertEquals(30, runBlocking { player.player.first().coins })
         }
     }
@@ -440,6 +441,8 @@ class NavigationTest {
             onView(withId(R.id.puzzle)).perform(tapCell(0))
             onView(withId(R.id.puzzle)).perform(tapCell(1))
             await(R.id.completeRoot)
+            await(withText(startsWith("00:0")))
+            await(withText("4 lượt"))
             val before = runBlocking { player.player.first().coins }
             onView(withId(R.id.doubleButton)).perform(scrollTo(), click())
             tap(withText("Xem quảng cáo"))
@@ -472,6 +475,7 @@ class NavigationTest {
             }
             tap(R.id.easyButton)
             await(withText("Lượt: 3"))
+            await(withText(startsWith("00:0")))
             // tap the two swapped pieces
             onView(withId(R.id.puzzle)).perform(tapCell(0))
             onView(withId(R.id.puzzle)).perform(tapCell(1))

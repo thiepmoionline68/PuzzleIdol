@@ -133,7 +133,6 @@
     <string name="browser_https_only">Chỉ mở được trang https.</string>
     <string name="import_open_result">Hãy mở một trang web trong kết quả rồi lấy ảnh.</string>
     <string name="ad_label">Quảng cáo</string>
-    <string name="ad_reward_title">Nhận %1$d xu</string>
     <string name="ad_reward_text">Xem một quảng cáo ngắn để nhận xu dùng cho gợi ý.</string>
     <string name="ad_watch">Xem quảng cáo</string>
     <string name="ad_skip">Bỏ qua</string>
@@ -144,4 +143,6 @@
     <string name="ad_watch_for_coins">Xem quảng cáo +%1$d xu</string>
     <string name="ad_loading">Đang tải quảng cáo…</string>
     <string name="ad_unavailable">Chưa tải được quảng cáo. Thử lại sau.</string>
+    <string name="hint_missing_title">Bạn còn thiếu %1$d xu</string>
+    <string name="moves_count">%1$d lượt</string>
 </resources>

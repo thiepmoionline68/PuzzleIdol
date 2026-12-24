@@ -35,6 +35,8 @@ data class GameState(
     val image: Bitmap,
     val board: PuzzleBoard,
     val moves: Int,
+    val seconds: Int,
+    val coins: Int,
     val canHint: Boolean,
     /** Coins still needed for a hint. */
     val missingCoins: Int,
@@ -49,6 +51,7 @@ private data class Session(
     val board: PuzzleBoard,
     val moves: Int,
     val catalog: Catalog,
+    val seconds: Int = 0,
     val buyingHint: Boolean = false,
     val earned: Int? = null,
 )
@@ -72,7 +75,7 @@ class GameViewModel @Inject constructor(
                 is UiState.Success -> with(current.data) {
                     UiState.Success(
                         GameState(
-                            image, board, moves,
+                            image, board, moves, seconds, state.coins,
                             canHint = !board.isSolved && !buyingHint && state.coins >= HINT_PRICE,
                             missingCoins = (HINT_PRICE - state.coins).coerceAtLeast(0),
                             adRewards = state.adRewardsOn(epochDay()),
@@ -119,6 +122,7 @@ class GameViewModel @Inject constructor(
             image = image,
             board = restored ?: PuzzleBoard.shuffled(difficulty.columns, difficulty.rows),
             moves = if (restored != null) saved.moves else 0,
+            seconds = if (restored != null) saved.seconds else 0,
             catalog = current,
         )
     }
@@ -128,6 +132,21 @@ class GameViewModel @Inject constructor(
     private fun playing(): Session? =
         (session.value as? UiState.Success)?.data?.takeUnless { it.board.isSolved || it.buyingHint }
 
+    /** One second of play; the screen calls this only while it is in front. */
+    fun tick() {
+        session.update { current ->
+            val data = (current as? UiState.Success)?.data
+            if (data == null || data.board.isSolved) current else UiState.Success(data.copy(seconds = data.seconds + 1))
+        }
+    }
+
+    /** Keeps the time of a game that is being left. */
+    fun pause() {
+        val current = playing() ?: return
+        if (current.seconds == 0) return
+        write { player.saveGame(pictureId, difficulty, SavedGame(current.board.save(), current.moves, current.seconds)) }
+    }
+
     fun move(from: Int, to: Int) {
         val current = playing() ?: return
         val next = current.board.move(from, to) ?: return
@@ -135,7 +154,7 @@ class GameViewModel @Inject constructor(
         session.value = UiState.Success(updated)
         write {
             if (next.isSolved) finish(updated)
-            else player.saveGame(pictureId, difficulty, SavedGame(next.save(), updated.moves))
+            else player.saveGame(pictureId, difficulty, SavedGame(next.save(), updated.moves, updated.seconds))
         }
     }
 
@@ -147,8 +166,10 @@ class GameViewModel @Inject constructor(
         val next = current.board.hint() ?: return
         session.value = UiState.Success(current.copy(buyingHint = true))
         write {
-            val paid = player.buyHint(pictureId, difficulty, SavedGame(next.save(), current.moves))
-            val updated = current.copy(board = if (paid) next else current.board)
+            val paid = player.buyHint(pictureId, difficulty, SavedGame(next.save(), current.moves, current.seconds))
+            // The clock kept running while the hint was being paid for.
+            val latest = (session.value as? UiState.Success)?.data ?: current
+            val updated = latest.copy(board = if (paid) next else current.board, buyingHint = false)
             session.value = UiState.Success(updated)
             if (paid && next.isSolved) finish(updated)
         }

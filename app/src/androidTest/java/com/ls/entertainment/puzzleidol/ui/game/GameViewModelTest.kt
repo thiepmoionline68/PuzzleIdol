@@ -161,4 +161,20 @@ class GameViewModelTest {
         kotlinx.coroutines.delay(200)
         assertEquals(almostSolved, player.savedGame("a", Difficulty.EASY))
     }
+
+    @Test
+    fun clock_counts_isSaved_resumes_andStopsWhenSolved() = runBlocking {
+        player.saveGame("a", Difficulty.EASY, SavedGame(almostSolved.tiles, 7, 60))
+        val viewModel = viewModel()
+        assertEquals(60, viewModel.loaded().seconds)
+
+        onMain { repeat(3) { viewModel.tick() } }
+        onMain { viewModel.pause() }
+        eventually { player.savedGame("a", Difficulty.EASY)?.seconds == 63 }
+
+        onMain { viewModel.move(0, 1) }
+        onMain { viewModel.tick() }
+        val done = viewModel.await { (it as? UiState.Success)?.data?.earned != null }
+        assertEquals(63, (done as UiState.Success).data.seconds)
+    }
 }

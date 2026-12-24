@@ -30,7 +30,13 @@ data class PlayerEntity(
 data class StarEntity(val pictureId: String, val difficulty: String)
 
 @Entity(tableName = "saved_game", primaryKeys = ["pictureId", "difficulty"])
-data class SavedGameEntity(val pictureId: String, val difficulty: String, val tiles: String, val moves: Int)
+data class SavedGameEntity(
+    val pictureId: String,
+    val difficulty: String,
+    val tiles: String,
+    val moves: Int,
+    @ColumnInfo(defaultValue = "0") val seconds: Int = 0,
+)
 
 @Entity(tableName = "unlocked")
 data class UnlockedEntity(@PrimaryKey val collectionId: String)
@@ -43,7 +49,7 @@ data class ChestEntity(@PrimaryKey val collectionId: String)
         PlayerEntity::class, StarEntity::class, SavedGameEntity::class, UnlockedEntity::class, ChestEntity::class,
         CustomCollectionEntity::class, CustomPictureEntity::class,
     ],
-    version = 6,
+    version = 7,
 )
 abstract class PlayerDatabase : RoomDatabase() {
     abstract fun playerDao(): PlayerDao
@@ -94,5 +100,11 @@ val MIGRATION_5_6 = object : Migration(5, 6) {
     override suspend fun migrate(connection: SQLiteConnection) {
         connection.execSQL("ALTER TABLE player ADD COLUMN adRewardCount INTEGER NOT NULL DEFAULT 0")
         connection.execSQL("ALTER TABLE player ADD COLUMN adRewardDay INTEGER NOT NULL DEFAULT 0")
+    }
+}
+
+val MIGRATION_6_7 = object : Migration(6, 7) {
+    override suspend fun migrate(connection: SQLiteConnection) {
+        connection.execSQL("ALTER TABLE saved_game ADD COLUMN seconds INTEGER NOT NULL DEFAULT 0")
     }
 }

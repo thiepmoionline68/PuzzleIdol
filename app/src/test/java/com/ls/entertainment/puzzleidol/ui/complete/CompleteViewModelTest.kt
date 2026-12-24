@@ -41,4 +41,18 @@ class CompleteViewModelTest {
         assertNull(data.nextPictureId)
         assertEquals("c", data.collectionId)
     }
+
+    @Test
+    fun coinsAreDoubled_onlyOnce() = runTest {
+        val player = FakePlayerRepository()
+        val viewModel = CompleteViewModel(
+            SavedStateHandle(mapOf("pictureId" to "a")),
+            FakeCatalogRepository(catalogOf(collection("c", 0, "a"))),
+            player,
+        )
+        viewModel.doubleCoins(10)
+        viewModel.doubleCoins(10)
+        assertEquals(10, player.player.value.coins)
+        assertEquals(true, viewModel.doubled)
+    }
 }

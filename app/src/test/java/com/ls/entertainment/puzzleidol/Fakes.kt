@@ -76,6 +76,10 @@ class FakePlayerRepository(initial: PlayerState = PlayerState()) : PlayerReposit
         player.value = player.value.copy(openedChests = player.value.openedChests + collectionId)
         return true
     }
+    override suspend fun claimAdReward(today: Long, perDay: Int) = false
+    override suspend fun addCoins(amount: Int) {
+        player.value = player.value.copy(coins = player.value.coins + amount)
+    }
     override suspend fun claimStreak(today: Long) = 0
     override suspend fun unlock(collectionId: String, price: Int): Boolean {
         if (player.value.coins < price) return false

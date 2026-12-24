@@ -27,16 +27,21 @@ data class PlayerState(
     val unlocked: Set<String> = emptySet(),
     /** Finished collections whose chest was opened. */
     val openedChests: Set<String> = emptySet(),
+    /** Rewarded ads paid on [adRewardDay]. */
+    val adRewardCount: Int = 0,
+    val adRewardDay: Long = 0,
 ) {
     val completedCount: Int get() = stars.size
     /** Pictures still to finish before the hard level opens. */
     val picturesToHard: Int get() = (HARD_UNLOCK_PICTURES - completedCount).coerceAtLeast(0)
     val hardUnlocked: Boolean get() = picturesToHard == 0
+    fun adRewardsOn(day: Long): Int = if (adRewardDay == day) adRewardCount else 0
 }
 
 const val HINT_PRICE = 30
 const val DAILY_BONUS = 30
 const val CHEST_REWARD = 100
+const val AD_REWARD = 30
 
 /** A game left unfinished. */
 data class SavedGame(val tiles: String, val moves: Int)

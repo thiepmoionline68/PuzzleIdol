@@ -97,6 +97,15 @@
             </LinearLayout>
 
             <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/doubleButton"
+                style="@style/Widget.PuzzleIdol.Button.Orange"
+                android:layout_marginTop="12dp"
+                android:minHeight="@dimen/touch_target"
+                android:text="@string/double_coins"
+                android:textSize="16sp"
+                android:visibility="gone" />
+
+            <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/nextButton"
                 style="@style/Widget.PuzzleIdol.Button.Green"
                 android:layout_marginTop="20dp"

@@ -38,6 +38,8 @@ data class GameState(
     val canHint: Boolean,
     /** Coins still needed for a hint. */
     val missingCoins: Int,
+    /** Rewarded ads already paid today. */
+    val adRewards: Int,
     /** Set once the puzzle is solved and the reward is stored. */
     val earned: Int?,
 )
@@ -73,6 +75,7 @@ class GameViewModel @Inject constructor(
                             image, board, moves,
                             canHint = !board.isSolved && !buyingHint && state.coins >= HINT_PRICE,
                             missingCoins = (HINT_PRICE - state.coins).coerceAtLeast(0),
+                            adRewards = state.adRewardsOn(epochDay()),
                             earned = earned,
                         )
                     )
@@ -135,6 +138,9 @@ class GameViewModel @Inject constructor(
             else player.saveGame(pictureId, difficulty, SavedGame(next.save(), updated.moves))
         }
     }
+
+    /** The ad was watched to the end. */
+    fun adWatched(perDay: Int) = write { player.claimAdReward(epochDay(), perDay) }
 
     fun hint() {
         val current = playing() ?: return

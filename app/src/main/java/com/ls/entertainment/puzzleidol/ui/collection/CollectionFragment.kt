@@ -1,5 +1,9 @@
 package com.ls.entertainment.puzzleidol.ui.collection
 
+import javax.inject.Inject
+import androidx.navigation.fragment.navArgs
+import com.ls.entertainment.puzzleidol.data.model.isCustom
+import com.ls.entertainment.puzzleidol.ads.AdsManager
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import android.animation.AnimatorInflater
 import android.os.Bundle
@@ -32,6 +36,8 @@ import kotlinx.coroutines.launch
 @AndroidEntryPoint
 class CollectionFragment : Fragment(R.layout.fragment_collection) {
     private val viewModel: CollectionViewModel by viewModels()
+    private val args: CollectionFragmentArgs by navArgs()
+    @Inject lateinit var ads: AdsManager
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -55,6 +61,7 @@ class CollectionFragment : Fragment(R.layout.fragment_collection) {
             navigateSafely(CollectionFragmentDirections.actionCollectionToDifficulty(picture.id))
         }
         binding.pictureList.adapter = adapter
+        if (!isCustom(args.collectionId)) ads.banner(binding.adSlot, viewLifecycleOwner)
 
         val shake = AnimatorInflater.loadAnimator(requireContext(), R.animator.chest_shake)
         shake.setTarget(binding.chest)

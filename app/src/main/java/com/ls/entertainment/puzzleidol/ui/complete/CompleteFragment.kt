@@ -1,5 +1,9 @@
 package com.ls.entertainment.puzzleidol.ui.complete
 
+import javax.inject.Inject
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.ls.entertainment.puzzleidol.data.model.isCustom
+import com.ls.entertainment.puzzleidol.ads.AdsManager
 import android.os.Bundle
 import android.view.View
 import androidx.core.view.isVisible
@@ -24,6 +28,8 @@ class CompleteFragment : Fragment(R.layout.fragment_complete) {
     private val args: CompleteFragmentArgs by navArgs()
     private val viewModel: CompleteViewModel by viewModels()
     private var celebrated = false
+    private var leaving = false
+    @Inject lateinit var ads: AdsManager
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -31,7 +37,27 @@ class CompleteFragment : Fragment(R.layout.fragment_complete) {
         binding.root.applySystemBarsPadding()
         waitForContent()
         binding.earned.isVisible = args.earned > 0
-        binding.earned.text = getString(R.string.earned_coins, args.earned)
+        fun showEarned() {
+            binding.earned.text = getString(R.string.earned_coins, args.earned * if (viewModel.doubled) 2 else 1)
+            binding.doubleButton.isVisible =
+                args.earned > 0 && !viewModel.doubled && ads.hasRewardedInterstitial()
+        }
+        showEarned()
+        // The reward is announced first and can be refused, as the format requires.
+        binding.doubleButton.setOnClickListener {
+            MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.double_coins)
+                .setMessage(getString(R.string.double_coins_text, args.earned))
+                .setPositiveButton(R.string.ad_watch) { _, _ ->
+                    ads.rewardedInterstitial(requireActivity()) {
+                        viewModel.doubleCoins(args.earned)
+                        if (this.view != null) showEarned()
+                    }
+                }
+                .setNegativeButton(R.string.ad_skip, null)
+                .show()
+        }
+        leaving = false
         binding.nextButton.isEnabled = false
         // Coming back from the wallpaper viewer must not celebrate again.
         if (savedInstanceState == null && !celebrated) {
@@ -45,8 +71,18 @@ class CompleteFragment : Fragment(R.layout.fragment_complete) {
         binding.wallpaperButton.setOnClickListener {
             navigateSafely(CompleteFragmentDirections.actionCompleteToPicture(args.pictureId))
         }
+        // Leaving the win screen is the natural break; own pictures may hold anything, so no ad there.
+        fun leave(go: () -> Unit) {
+            if (leaving) return
+            leaving = true
+            val done = {
+                leaving = false
+                go()
+            }
+            if (isCustom(args.pictureId)) done() else ads.interstitial(requireActivity(), done)
+        }
         binding.albumButton.setOnClickListener {
-            navigateSafely(CompleteFragmentDirections.actionCompleteToAlbum())
+            leave { navigateSafely(CompleteFragmentDirections.actionCompleteToAlbum()) }
         }
 
         collectWhenStarted(viewModel.uiState) { state ->
@@ -74,13 +110,15 @@ class CompleteFragment : Fragment(R.layout.fragment_complete) {
                 if (next == null) R.string.back_to_collection else R.string.next_picture
             )
             binding.nextButton.setOnClickListener {
-                navigateSafely(
-                    if (next == null) {
-                        CompleteFragmentDirections.actionCompleteToCollection(data.collectionId)
-                    } else {
-                        CompleteFragmentDirections.actionCompleteToDifficulty(next)
-                    }
-                )
+                leave {
+                    navigateSafely(
+                        if (next == null) {
+                            CompleteFragmentDirections.actionCompleteToCollection(data.collectionId)
+                        } else {
+                            CompleteFragmentDirections.actionCompleteToDifficulty(next)
+                        }
+                    )
+                }
             }
         }
     }

@@ -13,6 +13,26 @@ if (file("google-services.json").exists()) {
     apply(plugin = libs.plugins.crashlytics.get().pluginId)
 }
 
+// Debug builds only ever request Google's test units: tapping a live ad can get the account banned.
+val testUnits = mapOf(
+    "BANNER" to "ca-app-pub-3940256099942544/9214589741",
+    "NATIVE" to "ca-app-pub-3940256099942544/2247696110",
+    "APP_OPEN" to "ca-app-pub-3940256099942544/9257395921",
+    "REWARDED" to "ca-app-pub-3940256099942544/5224354917",
+    "INTERSTITIAL" to "ca-app-pub-3940256099942544/1033173712",
+    "REWARDED_INTERSTITIAL" to "ca-app-pub-3940256099942544/5354046379",
+)
+
+// An empty unit turns its format off in release; a test unit must never ship.
+val liveUnits = mapOf(
+    "BANNER" to "ca-app-pub-4945756407745123/5848173029",
+    "NATIVE" to "ca-app-pub-4945756407745123/5656601337",
+    "APP_OPEN" to "ca-app-pub-4945756407745123/6827725541",
+    "REWARDED" to "ca-app-pub-4945756407745123/1908928013",
+    "INTERSTITIAL" to "ca-app-pub-4945756407745123/1836262474",
+    "REWARDED_INTERSTITIAL" to "",
+)
+
 android {
     namespace = "com.ls.entertainment.puzzleidol"
     compileSdk {
@@ -27,10 +47,18 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "com.ls.entertainment.puzzleidol.HiltTestRunner"
+
+        val admobAppId = "ca-app-pub-4945756407745123~7280160841"
+        manifestPlaceholders["admobAppId"] = admobAppId
+        buildConfigField("String", "ADMOB_APP_ID", "\"$admobAppId\"")
     }
 
     buildTypes {
+        debug {
+            testUnits.forEach { (name, id) -> buildConfigField("String", "AD_$name", "\"$id\"") }
+        }
         release {
+            liveUnits.forEach { (name, id) -> buildConfigField("String", "AD_$name", "\"$id\"") }
             optimization {
                 enable = true
             }
@@ -42,6 +70,7 @@ android {
     }
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
     testOptions {
         unitTests.isReturnDefaultValues = true
@@ -60,12 +89,15 @@ dependencies {
     implementation(libs.androidx.fragment.ktx)
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.lifecycle.process)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.recyclerview)
     implementation(libs.androidx.splashscreen)
     implementation(libs.androidx.navigation.fragment)
     implementation(libs.androidx.navigation.ui)
     implementation(libs.material)
+    implementation(libs.admob)
+    implementation(libs.ump)
 
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)

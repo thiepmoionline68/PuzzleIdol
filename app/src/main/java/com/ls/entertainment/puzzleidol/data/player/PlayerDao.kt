@@ -1,5 +1,6 @@
 package com.ls.entertainment.puzzleidol.data.player
 
+import com.ls.entertainment.puzzleidol.data.model.AD_REWARD
 import com.ls.entertainment.puzzleidol.data.model.isCustom
 import androidx.room3.Dao
 import androidx.room3.Insert
@@ -114,6 +115,21 @@ abstract class PlayerDao {
         val player = playerRow() ?: PlayerEntity().also { createPlayer(it) }
         updatePlayer(player.copy(coins = player.coins + CHEST_REWARD))
         return true
+    }
+
+    @Transaction
+    open suspend fun claimAdReward(today: Long, perDay: Int): Boolean {
+        val player = playerRow() ?: PlayerEntity().also { createPlayer(it) }
+        val paid = if (player.adRewardDay == today) player.adRewardCount else 0
+        if (paid >= perDay) return false
+        updatePlayer(player.copy(coins = player.coins + AD_REWARD, adRewardCount = paid + 1, adRewardDay = today))
+        return true
+    }
+
+    @Transaction
+    open suspend fun addCoins(amount: Int) {
+        val player = playerRow() ?: PlayerEntity().also { createPlayer(it) }
+        updatePlayer(player.copy(coins = player.coins + amount))
     }
 
     @Transaction

@@ -1,8 +1,14 @@
 package com.ls.entertainment.puzzleidol.ui.home
 
+import javax.inject.Inject
+import androidx.core.view.isVisible
+import androidx.recyclerview.widget.GridLayoutManager
+import com.ls.entertainment.puzzleidol.data.model.isCustom
+import com.ls.entertainment.puzzleidol.ads.AdsManager
 import androidx.recyclerview.widget.ConcatAdapter
 import android.os.Bundle
 import android.view.View
+import android.widget.FrameLayout
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -26,6 +32,7 @@ import kotlinx.coroutines.launch
 @AndroidEntryPoint
 class HomeFragment : Fragment(R.layout.fragment_home) {
     private val viewModel: HomeViewModel by viewModels()
+    @Inject lateinit var ads: AdsManager
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -39,7 +46,18 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             else navigateSafely(HomeFragmentDirections.actionHomeToCollection(card.id))
         }
         val create = CreateCardAdapter { navigateSafely(HomeFragmentDirections.actionHomeToImport()) }
-        binding.collectionList.adapter = ConcatAdapter(adapter, create)
+        val slot = FrameLayout(requireContext())
+        val native = NativeAdAdapter(slot)
+        var adAsked = false
+        val grid = ConcatAdapter(adapter, create, native)
+        binding.collectionList.adapter = grid
+        (binding.collectionList.layoutManager as GridLayoutManager).spanSizeLookup =
+            object : GridLayoutManager.SpanSizeLookup() {
+                override fun getSpanSize(position: Int) =
+                    if (native.visible && position == grid.itemCount - 1) 2 else 1
+            }
+        binding.privacyButton.setOnClickListener { ads.showPrivacyOptions(requireActivity()) }
+        collectWhenStarted(ads.privacyOptionsRequired) { binding.privacyButton.isVisible = it }
         binding.albumButton.setOnClickListener {
             navigateSafely(HomeFragmentDirections.actionHomeToAlbum())
         }
@@ -61,6 +79,12 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             binding.coinChip.coinText.text = data.coins.toString()
             binding.streakChip.streakText.text = getString(R.string.streak_days, data.streakDays)
             adapter.submitList(data.collections) { contentReady() }
+            // Covers of own collections may hold anything, so then no ad beside them.
+            native.allowed = data.collections.none { isCustom(it.id) }
+            if (native.allowed && !adAsked) {
+                adAsked = true
+                ads.native(slot, viewLifecycleOwner)
+            }
             val daily = data.daily
             binding.dailyCard.visibility = if (daily == null) View.GONE else View.VISIBLE
             if (daily != null) {

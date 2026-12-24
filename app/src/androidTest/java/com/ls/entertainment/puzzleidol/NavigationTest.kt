@@ -69,6 +69,7 @@ class NavigationTest {
     fun inject() {
         hilt.inject()
         FakeWallpapers.reset()
+        FakeAds.reset()
     }
 
     @Test
@@ -377,6 +378,49 @@ class NavigationTest {
             await(withText("Bạn nhận được 100 xu!"))
             await(withText("10/10 ảnh · đã mở rương"))
             assertEquals(200, runBlocking { player.player.first().coins })
+        }
+    }
+
+    @Test
+    fun hintWithoutCoins_canBeEarnedByWatchingAnAd() {
+        FakeAds.rewardedReady = true
+        ActivityScenario.launch(MainActivity::class.java).use {
+            tap(R.id.startButton)
+            tap(withText("Áo dài"))
+            tap(withContentDescription(startsWith("Nắng chiều")))
+            tap(R.id.easyButton)
+            await(allOf(withId(R.id.hintButton), isEnabled()))
+            tap(R.id.hintButton)
+            tap(withText("Xem quảng cáo"))
+            await(withText("Đã nhận 30 xu"))
+            assertEquals(30, runBlocking { player.player.first().coins })
+        }
+    }
+
+    @Test
+    fun winScreen_doublesTheCoinsOnce_andLeavingIsAnAdBreak() {
+        FakeAds.rewardedReady = true
+        ActivityScenario.launch(MainActivity::class.java).use {
+            tap(R.id.startButton)
+            tap(withText("Áo dài"))
+            tap(withContentDescription(startsWith("Nắng chiều")))
+            runBlocking {
+                player.saveGame("aodai_01", Difficulty.EASY, SavedGame("1,0,2,3,4,5,6,7,8,9,10,11", 3))
+            }
+            tap(R.id.easyButton)
+            await(withText("Lượt: 3"))
+            onView(withId(R.id.puzzle)).perform(tapCell(0))
+            onView(withId(R.id.puzzle)).perform(tapCell(1))
+            await(R.id.completeRoot)
+            val before = runBlocking { player.player.first().coins }
+            onView(withId(R.id.doubleButton)).perform(scrollTo(), click())
+            tap(withText("Xem quảng cáo"))
+            await(withText("+20 xu"))
+            onView(withId(R.id.doubleButton)).check(matches(not(isDisplayed())))
+            assertEquals(before + 10, runBlocking { player.player.first().coins })
+            onView(withId(R.id.nextButton)).perform(scrollTo(), click())
+            await(R.id.difficultyRoot)
+            assertEquals(1, FakeAds.interstitialBreaks)
         }
     }
 

@@ -1,5 +1,7 @@
 package com.ls.entertainment.puzzleidol.ui.complete
 
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.NonCancellable
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -26,9 +28,9 @@ data class CompleteData(
 
 @HiltViewModel
 class CompleteViewModel @Inject constructor(
-    savedState: SavedStateHandle,
+    private val savedState: SavedStateHandle,
     catalog: CatalogRepository,
-    player: PlayerRepository,
+    private val player: PlayerRepository,
 ) : ViewModel() {
     private val pictureId: String = checkNotNull(savedState["pictureId"])
 
@@ -52,4 +54,17 @@ class CompleteViewModel @Inject constructor(
         }
             .catch { emit(UiState.Error) }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), UiState.Loading)
+
+    /** Kept in saved state, so a recreated screen cannot offer it twice. */
+    val doubled: Boolean get() = savedState.get<Boolean>(DOUBLED) == true
+
+    fun doubleCoins(amount: Int) {
+        if (doubled) return
+        savedState[DOUBLED] = true
+        viewModelScope.launch(NonCancellable) { player.addCoins(amount) }
+    }
+
+    private companion object {
+        const val DOUBLED = "doubled"
+    }
 }

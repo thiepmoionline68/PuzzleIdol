@@ -1,5 +1,8 @@
 package com.ls.entertainment.puzzleidol.ui.album
 
+import javax.inject.Inject
+import com.ls.entertainment.puzzleidol.data.model.isCustom
+import com.ls.entertainment.puzzleidol.ads.AdsManager
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
@@ -24,6 +27,7 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class AlbumFragment : Fragment(R.layout.fragment_album) {
     private val viewModel: AlbumViewModel by viewModels()
+    @Inject lateinit var ads: AdsManager
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -35,6 +39,7 @@ class AlbumFragment : Fragment(R.layout.fragment_album) {
             navigateSafely(AlbumFragmentDirections.actionAlbumToPicture(picture.id))
         }
         binding.pictureList.adapter = adapter
+        var bannerAsked = false
 
         collectWhenStarted(viewModel.uiState) { state ->
             val data = (state as? UiState.Success)?.data
@@ -48,6 +53,11 @@ class AlbumFragment : Fragment(R.layout.fragment_album) {
                 else getString(R.string.album_summary, data.pictures.size, data.earnedBadges)
             showBadges(binding.badges, data.badges)
             adapter.submitList(data.pictures) { contentReady() }
+            // Own pictures may hold anything, so no ad beside them.
+            if (!bannerAsked && data.pictures.none { isCustom(it.id) }) {
+                bannerAsked = true
+                ads.banner(binding.adSlot, viewLifecycleOwner)
+            }
         }
     }
 

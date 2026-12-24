@@ -1,5 +1,6 @@
 package com.ls.entertainment.puzzleidol.data.player
 
+import com.ls.entertainment.puzzleidol.data.model.AD_REWARD
 import com.ls.entertainment.puzzleidol.data.model.Difficulty
 import com.ls.entertainment.puzzleidol.data.model.HINT_PRICE
 import com.ls.entertainment.puzzleidol.data.model.PlayerState
@@ -24,6 +25,11 @@ interface PlayerRepository {
     /** Collects the streak rewards still owed; returns the coins. */
     suspend fun claimStreak(today: Long): Int
 
+    /** Pays [AD_REWARD] for a watched ad; false once the day's limit is reached. */
+    suspend fun claimAdReward(today: Long, perDay: Int): Boolean
+
+    suspend fun addCoins(amount: Int)
+
     /** Pays the reward for a finished collection; false when it was paid before. */
     suspend fun openChest(collectionId: String): Boolean
 }
@@ -44,6 +50,8 @@ class RoomPlayerRepository @Inject constructor(private val dao: PlayerDao) : Pla
                 lastWinDay = row?.lastWinDay ?: 0,
                 lastDailyDay = row?.lastDailyDay ?: 0,
                 lastClaimDay = row?.lastClaimDay ?: 0,
+                adRewardCount = row?.adRewardCount ?: 0,
+                adRewardDay = row?.adRewardDay ?: 0,
                 unlocked = unlocked.map { it.collectionId }.toSet(),
                 openedChests = chests.map { it.collectionId }.toSet(),
             )
@@ -73,6 +81,10 @@ class RoomPlayerRepository @Inject constructor(private val dao: PlayerDao) : Pla
     override suspend fun unlock(collectionId: String, price: Int): Boolean = dao.unlock(collectionId, price)
 
     override suspend fun claimStreak(today: Long): Int = dao.claimStreak(today)
+
+    override suspend fun claimAdReward(today: Long, perDay: Int): Boolean = dao.claimAdReward(today, perDay)
+
+    override suspend fun addCoins(amount: Int) = dao.addCoins(amount)
 
     override suspend fun openChest(collectionId: String): Boolean = dao.openChest(collectionId)
 }

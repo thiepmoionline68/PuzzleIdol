@@ -1,5 +1,9 @@
 package com.ls.entertainment.puzzleidol.ui.game
 
+import javax.inject.Inject
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.ls.entertainment.puzzleidol.data.model.AD_REWARD
+import com.ls.entertainment.puzzleidol.ads.AdsManager
 import android.os.Bundle
 import android.view.View
 import androidx.core.view.doOnLayout
@@ -21,6 +25,7 @@ import dagger.hilt.android.AndroidEntryPoint
 class GameFragment : Fragment(R.layout.fragment_game) {
     private val args: GameFragmentArgs by navArgs()
     private val viewModel: GameViewModel by viewModels()
+    @Inject lateinit var ads: AdsManager
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -50,7 +55,9 @@ class GameFragment : Fragment(R.layout.fragment_game) {
                 if (missing > 0) R.drawable.bg_button_disabled else R.drawable.bg_button_orange
             )
             binding.hintButton.setOnClickListener {
-                if (missing > 0) {
+                if (missing > 0 && game != null && ads.hasRewarded() && game.adRewards < ads.limits.rewardedPerDay) {
+                    offerAd(binding)
+                } else if (missing > 0) {
                     Snackbar.make(
                         binding.root,
                         getString(R.string.hint_missing_coins, missing),
@@ -69,5 +76,22 @@ class GameFragment : Fragment(R.layout.fragment_game) {
                 )
             }
         }
+    }
+
+    private fun offerAd(binding: FragmentGameBinding) {
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(getString(R.string.ad_reward_title, AD_REWARD))
+            .setMessage(R.string.ad_reward_text)
+            .setPositiveButton(R.string.ad_watch) { _, _ ->
+                ads.rewarded(requireActivity()) {
+                    viewModel.adWatched(ads.limits.rewardedPerDay)
+                    if (view != null) {
+                        Snackbar.make(binding.root, getString(R.string.ad_rewarded, AD_REWARD), Snackbar.LENGTH_LONG)
+                            .setAnchorView(binding.hintButton).show()
+                    }
+                }
+            }
+            .setNegativeButton(R.string.ad_skip, null)
+            .show()
     }
 }

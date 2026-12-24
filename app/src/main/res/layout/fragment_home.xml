@@ -32,6 +32,20 @@
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/touch_target"
                 android:layout_marginStart="10dp" />
+
+                <TextView
+                    android:id="@+id/privacyButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/touch_target"
+                    android:layout_marginStart="12dp"
+                    android:background="@drawable/bg_chip"
+                    android:gravity="center"
+                    android:paddingHorizontal="14dp"
+                    android:paddingBottom="3dp"
+                    android:text="@string/privacy"
+                    android:textColor="@color/text_primary"
+                    android:textSize="13sp"
+                    android:visibility="gone" />
         </LinearLayout>
 
         <LinearLayout

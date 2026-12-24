@@ -1,5 +1,7 @@
 package com.ls.entertainment.puzzleidol.ui.picture
 
+import javax.inject.Inject
+import com.ls.entertainment.puzzleidol.ads.AdsManager
 import android.content.Intent
 import android.os.Bundle
 import android.provider.Settings
@@ -28,6 +30,7 @@ import dagger.hilt.android.AndroidEntryPoint
 class PictureFragment : Fragment(R.layout.fragment_picture) {
     private val args: PictureFragmentArgs by navArgs()
     private val viewModel: PictureViewModel by viewModels()
+    @Inject lateinit var ads: AdsManager
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -96,6 +99,7 @@ class PictureFragment : Fragment(R.layout.fragment_picture) {
     }
 
     private fun openCarouselSettings() {
+        ads.skipNextAppOpen()
         val carousel = Intent("com.miui.android.fashiongallery.setting.SETTING")
             .setPackage("com.miui.android.fashiongallery")
         try {

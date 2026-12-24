@@ -5,6 +5,8 @@ import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.view.View
 import android.view.animation.OvershootInterpolator
+import androidx.core.os.bundleOf
+import androidx.fragment.app.setFragmentResult
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.viewModels
 import com.ls.entertainment.puzzleidol.R
@@ -50,6 +52,8 @@ class StreakDialogFragment : DialogFragment(R.layout.dialog_streak) {
             if (data.claimable > 0) {
                 binding.button.text = getString(R.string.claim, data.claimable)
                 binding.button.setOnClickListener {
+                    // Before claiming: Home must hold the old balance until the coins land on it.
+                    setFragmentResult(CLAIMED, bundleOf(CLAIMED to data.claimable))
                     viewModel.claim()
                     dismiss()
                 }
@@ -71,5 +75,10 @@ class StreakDialogFragment : DialogFragment(R.layout.dialog_streak) {
                 DayState.FUTURE -> R.drawable.bg_day_future
             }
         )
+    }
+
+    companion object {
+        /** Result key, and the key of the number of coins in it. */
+        const val CLAIMED = "streak_claimed"
     }
 }

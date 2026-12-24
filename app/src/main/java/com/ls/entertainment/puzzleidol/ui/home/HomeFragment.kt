@@ -16,6 +16,8 @@ import android.view.View
 import android.widget.FrameLayout
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
+import androidx.fragment.app.setFragmentResultListener
+import com.ls.entertainment.puzzleidol.ui.streak.StreakDialogFragment
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -48,6 +50,9 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         var coins = 0
         val counter = CoinCounter { binding.coinChip.coinText.text = it.toString() }
         var adRewards = 0
+        setFragmentResultListener(StreakDialogFragment.CLAIMED) { key, result ->
+            rewardCoins(binding.root as ViewGroup, binding.coinChip.root, counter, result.getInt(key))
+        }
         val adapter = CollectionCardAdapter { card ->
             if (card.locked) {
                 confirmUnlock(card, coins, adRewards) {

@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">戻る</string>
+    <string name="coins">コイン</string>
+    <plurals name="streak_days">
+        <item quantity="other">%1$d日</item>
+    </plurals>
+    <string name="locked">ロック中</string>
+    <string name="stars_format">星%1$d/3</string>
+    <string name="tutorial_title">ドラッグで入れ替え！</string>
+    <string name="try_now">やってみる</string>
+    <string name="home_title">ホーム</string>
+    <string name="play">プレイ</string>
+    <string name="load_error">データを読み込めませんでした</string>
+    <string name="collections">コレクション</string>
+    <string name="daily_picture">今日の写真</string>
+    <string name="album">アルバム</string>
+    <string name="streak">連続記録</string>
+    <string name="choose_difficulty">難易度を選ぶ</string>
+    <string name="difficulty_easy">かんたん  3×4   +10コイン</string>
+    <string name="difficulty_medium">ふつう  4×5   +20コイン</string>
+    <string name="difficulty_hard">むずかしい  5×7   +35コイン</string>
+    <string name="difficulty_hard_locked">むずかしい  5×7（5枚クリアで解放）</string>
+    <string name="star_rule">難易度をクリアするごとに星1つ</string>
+    <string name="puzzle_board">パズル盤</string>
+    <string name="image_error">画像を読み込めませんでした。通信を確認してもう一度お試しください。</string>
+    <string name="retry">再試行</string>
+    <string name="great">すばらしい！</string>
+    <string name="next_picture">次の写真</string>
+    <string name="your_album">あなたのアルバム</string>
+    <string name="close">閉じる</string>
+    <string name="play_bonus">プレイ  +30コイン</string>
+    <string name="tap_to_unlock">タップして解放</string>
+    <string name="unlock">解放する</string>
+    <string name="cancel">キャンセル</string>
+    <plurals name="unlock_question">
+        <item quantity="other">%1$dコインでこのコレクションを解放しますか？</item>
+    </plurals>
+    <plurals name="unlock_missing">
+        <item quantity="other">あと%1$dコイン足りません。</item>
+    </plurals>
+    <string name="moves_format">手数：%1$d</string>
+    <string name="show_preview">見本を見る</string>
+    <string name="close_preview">見本画像。タップで閉じる</string>
+    <string name="hint">ヒント  30コイン</string>
+    <plurals name="earned_coins">
+        <item quantity="other">+%1$dコイン</item>
+    </plurals>
+    <string name="back_to_collection">コレクションへ</string>
+    <string name="back_home">ホームへ</string>
+    <string name="difficulty_easy_done">かんたん  3×4   ✓</string>
+    <string name="difficulty_medium_done">ふつう  4×5   ✓</string>
+    <string name="difficulty_hard_done">むずかしい  5×7   ✓</string>
+    <string name="view_album">アルバムを見る</string>
+    <plurals name="album_no_badge">
+        <item quantity="other">完成%1$d枚・バッジはまだありません</item>
+    </plurals>
+    <string name="album_summary">完成：%1$d・バッジ：%2$d</string>
+    <string name="album_empty">まだ写真がありません。1枚完成させるとここに追加されます。</string>
+    <string name="badge_earned">%1$sのバッジ、獲得済み</string>
+    <string name="badge_locked">%1$sのバッジ、未獲得、%3$d枚中%2$d枚</string>
+    <plurals name="streak_title">
+        <item quantity="other">%1$d日連続！</item>
+    </plurals>
+    <string name="streak_none">連続記録を始めよう</string>
+    <string name="streak_hint_start">1日1回クリアするとコインがもらえます。</string>
+    <string name="streak_hint_keep">今日1回クリアして記録を続けよう。</string>
+    <string name="streak_hint_tomorrow">また明日受け取りに来てね。</string>
+    <string name="day_number">%1$d日目</string>
+    <string name="day_claimed">✓ %1$d日目</string>
+    <plurals name="claim">
+        <item quantity="other">%1$dコインを受け取る</item>
+    </plurals>
+    <string name="close_caps">閉じる</string>
+    <plurals name="hard_locked_hint">
+        <item quantity="other">あと%1$d枚完成すると「むずかしい」が解放されます。</item>
+    </plurals>
+    <plurals name="hint_missing_coins">
+        <item quantity="other">ヒントにはあと%1$dコイン必要です。クリアしてコインを集めよう。</item>
+    </plurals>
+    <string name="tutorial_text">合う辺どうしはピースがくっつきます</string>
+    <string name="chest">ごほうび宝箱</string>
+    <string name="chest_locked">%1$d/%2$d枚・全部そろえると宝箱（+%3$dコイン）</string>
+    <plurals name="chest_ready">
+        <item quantity="other">コンプリート！宝箱をタップして%1$dコインを受け取ろう</item>
+    </plurals>
+    <string name="chest_opened">%1$d/%2$d枚・宝箱は開封済み</string>
+    <plurals name="chest_missing">
+        <item quantity="other">あと%1$d枚完成すると宝箱が開きます（+%2$dコイン）。</item>
+    </plurals>
+    <plurals name="chest_reward">
+        <item quantity="other">%1$dコインを獲得しました！</item>
+    </plurals>
+    <string name="chest_done">このコレクションのごほうびは受け取り済みです。</string>
+    <string name="import_title">新しいコレクション</string>
+    <string name="import_name">コレクション名</string>
+    <string name="import_name_hint">例：うちの猫</string>
+    <string name="import_url">ウェブサイト</string>
+    <string name="import_url_hint">空欄なら名前で検索します</string>
+    <string name="import_name_missing">コレクション名を入力してください</string>
+    <string name="import_rights">使用する権利のある画像だけを追加してください。</string>
+    <string name="import_open">ページを開く</string>
+    <string name="import_collect">画像を取得</string>
+    <string name="import_no_pictures">画像がまだ見つかりません。読み込みを待ち、下にスクロールしてもう一度お試しください。</string>
+    <string name="import_pick_title">画像を選ぶ</string>
+    <string name="import_selected">%2$d枚中%1$d枚を選択</string>
+    <string name="import_all_added">このページの画像はすでにコレクションにあります。</string>
+    <plurals name="import_full">
+        <item quantity="other">1つのコレクションは%1$d枚までです。先に1枚の選択を外してください。</item>
+    </plurals>
+    <plurals name="import_add">
+        <item quantity="other">%1$d枚を追加</item>
+    </plurals>
+    <string name="import_progress">ダウンロード中 %1$d/%2$d</string>
+    <plurals name="import_done">
+        <item quantity="other">%1$d枚追加しました。</item>
+    </plurals>
+    <string name="import_done_skipped">追加：%1$d枚。スキップ（小さすぎる・失敗）：%2$d枚。</string>
+    <string name="import_nothing">使える画像がありません。小さすぎるか、ダウンロードに失敗しました。</string>
+    <string name="import_failed">画像を保存できませんでした。空き容量を確認してもう一度お試しください。</string>
+    <string name="own_progress">%1$d/%2$d枚</string>
+    <string name="delete_collection">コレクションを削除</string>
+    <string name="delete_question">このコレクションを画像・星・プレイ中のゲームごと削除しますか？</string>
+    <string name="delete">削除</string>
+    <string name="difficulty_easy_free">かんたん  3×4</string>
+    <string name="difficulty_medium_free">ふつう  4×5</string>
+    <string name="difficulty_hard_free">むずかしい  5×7</string>
+    <string name="import_page_crashed">このページは重すぎるため閉じました。別のページをお試しください。</string>
+    <string name="set_wallpaper">壁紙にする</string>
+    <string name="set_wallpaper_title">壁紙の設定先</string>
+    <string name="wallpaper_home">ホーム画面</string>
+    <string name="wallpaper_lock">ロック画面</string>
+    <string name="wallpaper_both">両方</string>
+    <string name="wallpaper_done">壁紙を設定しました</string>
+    <string name="wallpaper_failed">壁紙を設定できませんでした。以前の壁紙のままです。</string>
+    <string name="wallpaper_forbidden">この端末では壁紙を変更できません。</string>
+    <string name="wallpaper_drag">画像をドラッグして残す部分を選んでください</string>
+    <string name="wallpaper_preview">壁紙のプレビュー</string>
+    <string name="crop_back">枠を前へ移動</string>
+    <string name="crop_forward">枠を後ろへ移動</string>
+    <string name="replay">もう一度遊ぶ</string>
+    <string name="lock_covered_title">ロック画面が隠れています</string>
+    <string name="lock_covered_text">画像は設定されましたが、端末の壁紙カルーセルがロック画面に独自の画像を表示しています。設定でオフにしてから、もう一度壁紙を設定してください。</string>
+    <string name="open_settings">設定を開く</string>
+    <string name="filter_fit">使える</string>
+    <string name="filter_all">すべて</string>
+    <string name="filter_empty">このサイズの画像はありません</string>
+    <string name="import_measuring">サイズ確認中 %1$d/%2$d</string>
+    <string name="import_picture_size">画像%1$d、%2$s</string>
+    <string name="import_too_small">この画像はパズルには小さすぎます（500px未満）。</string>
+    <string name="filter_unmeasured">画像サイズを確認できませんでした。「すべて」で確認してください。</string>
+    <string name="browser_hint">アドレスまたは検索語</string>
+    <string name="browser_back">前のページ</string>
+    <string name="browser_forward">次のページ</string>
+    <string name="browser_reload">再読み込み</string>
+    <string name="browser_stop">読み込みを中止</string>
+    <string name="browser_https_only">httpsのページのみ開けます。</string>
+    <string name="import_open_result">検索結果からページを開いて画像を取得してください。</string>
+    <string name="ad_label">広告</string>
+    <string name="ad_reward_text">短い広告を見て、ヒントに使えるコインをもらいましょう。</string>
+    <string name="ad_watch">広告を見る</string>
+    <string name="ad_skip">スキップ</string>
+    <plurals name="ad_rewarded">
+        <item quantity="other">%1$dコインを獲得しました</item>
+    </plurals>
+    <string name="double_coins">コインを2倍</string>
+    <plurals name="double_coins_text">
+        <item quantity="other">短い広告を見ると、さらに%1$dコインもらえます。</item>
+    </plurals>
+    <string name="privacy">プライバシー</string>
+    <plurals name="ad_watch_for_coins">
+        <item quantity="other">広告を見て+%1$dコイン</item>
+    </plurals>
+    <string name="ad_loading">広告を読み込み中…</string>
+    <string name="ad_unavailable">広告の準備ができていません。後でもう一度お試しください。</string>
+    <plurals name="hint_missing_title">
+        <item quantity="other">あと%1$dコイン足りません</item>
+    </plurals>
+    <plurals name="moves_count">
+        <item quantity="other">%1$d手</item>
+    </plurals>
+</resources>

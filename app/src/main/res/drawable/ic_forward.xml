@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="22dp" android:height="22dp" android:viewportWidth="22" android:viewportHeight="22">
+<vector android:autoMirrored="true" xmlns:android="http://schemas.android.com/apk/res/android" android:width="22dp" android:height="22dp" android:viewportWidth="22" android:viewportHeight="22">
     <path android:pathData="M8.25,3.67L15.58,11L8.25,18.33" android:strokeColor="#3B1D6E" android:strokeWidth="3.67" android:strokeLineJoin="round" android:strokeLineCap="round" />
 </vector>

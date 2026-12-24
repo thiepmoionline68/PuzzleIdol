@@ -89,7 +89,7 @@ class CollectionFragment : Fragment(R.layout.fragment_collection) {
             binding.progressText.text = when (data.chest) {
                 ChestState.NONE -> getString(R.string.own_progress, data.done, total)
                 ChestState.LOCKED -> getString(R.string.chest_locked, data.done, total, CHEST_REWARD)
-                ChestState.READY -> getString(R.string.chest_ready, CHEST_REWARD)
+                ChestState.READY -> resources.getQuantityString(R.plurals.chest_ready, CHEST_REWARD, CHEST_REWARD)
                 ChestState.OPENED -> getString(R.string.chest_opened, data.done, total)
             }
             binding.chest.isVisible = data.chest != ChestState.NONE
@@ -98,8 +98,8 @@ class CollectionFragment : Fragment(R.layout.fragment_collection) {
             binding.chest.setOnClickListener {
                 val message = when (data.chest) {
                     ChestState.NONE -> return@setOnClickListener
-                    ChestState.LOCKED -> getString(R.string.chest_missing, total - data.done, CHEST_REWARD)
-                    ChestState.READY -> getString(R.string.chest_reward, CHEST_REWARD)
+                    ChestState.LOCKED -> resources.getQuantityString(R.plurals.chest_missing, total - data.done, total - data.done, CHEST_REWARD)
+                    ChestState.READY -> resources.getQuantityString(R.plurals.chest_reward, CHEST_REWARD, CHEST_REWARD)
                     ChestState.OPENED -> getString(R.string.chest_done)
                 }
                 viewModel.openChest()

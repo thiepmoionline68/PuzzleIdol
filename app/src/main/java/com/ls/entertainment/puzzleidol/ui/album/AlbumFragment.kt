@@ -49,7 +49,7 @@ class AlbumFragment : Fragment(R.layout.fragment_album) {
             )
             if (data == null) return@collectWhenStarted
             binding.summary.text =
-                if (data.earnedBadges == 0) getString(R.string.album_no_badge, data.pictures.size)
+                if (data.earnedBadges == 0) resources.getQuantityString(R.plurals.album_no_badge, data.pictures.size, data.pictures.size)
                 else getString(R.string.album_summary, data.pictures.size, data.earnedBadges)
             showBadges(binding.badges, data.badges)
             adapter.submitList(data.pictures) { contentReady() }

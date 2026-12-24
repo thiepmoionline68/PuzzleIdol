@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">بازگشت</string>
+    <string name="coins">سکه‌ها</string>
+    <plurals name="streak_days">
+        <item quantity="one">%1$d روز</item>
+        <item quantity="other">%1$d روز</item>
+    </plurals>
+    <string name="locked">قفل</string>
+    <string name="stars_format">%1$d/3 ستاره</string>
+    <string name="tutorial_title">برای جابه‌جایی بکشید!</string>
+    <string name="try_now">امتحان کنید</string>
+    <string name="home_title">خانه</string>
+    <string name="play">بازی</string>
+    <string name="load_error">داده‌ها بارگیری نشد</string>
+    <string name="collections">مجموعه‌ها</string>
+    <string name="daily_picture">تصویر امروز</string>
+    <string name="album">آلبوم</string>
+    <string name="streak">روزهای پیاپی</string>
+    <string name="choose_difficulty">سطح را انتخاب کنید</string>
+    <string name="difficulty_easy">آسان  3×4   +10 سکه</string>
+    <string name="difficulty_medium">متوسط  4×5   +20 سکه</string>
+    <string name="difficulty_hard">سخت  5×7   +35 سکه</string>
+    <string name="difficulty_hard_locked">سخت  5×7  (5 تصویر را کامل کنید)</string>
+    <string name="star_rule">هر سطحی که تمام کنید 1 ستاره دارد</string>
+    <string name="puzzle_board">صفحه پازل</string>
+    <string name="image_error">تصویر بارگیری نشد. اتصال را بررسی و دوباره امتحان کنید.</string>
+    <string name="retry">تلاش دوباره</string>
+    <string name="great">عالی!</string>
+    <string name="next_picture">تصویر بعدی</string>
+    <string name="your_album">آلبوم شما</string>
+    <string name="close">بستن</string>
+    <string name="play_bonus">بازی  +30 سکه</string>
+    <string name="tap_to_unlock">برای باز کردن بزنید</string>
+    <string name="unlock">باز کردن</string>
+    <string name="cancel">لغو</string>
+    <plurals name="unlock_question">
+        <item quantity="one">این مجموعه با %1$d سکه باز شود؟</item>
+        <item quantity="other">این مجموعه با %1$d سکه باز شود؟</item>
+    </plurals>
+    <plurals name="unlock_missing">
+        <item quantity="one">%1$d سکه کم دارید.</item>
+        <item quantity="other">%1$d سکه کم دارید.</item>
+    </plurals>
+    <string name="moves_format">حرکت‌ها: %1$d</string>
+    <string name="show_preview">دیدن نمونه</string>
+    <string name="close_preview">تصویر نمونه، برای بستن بزنید</string>
+    <string name="hint">راهنما  30 سکه</string>
+    <plurals name="earned_coins">
+        <item quantity="one">+%1$d سکه</item>
+        <item quantity="other">+%1$d سکه</item>
+    </plurals>
+    <string name="back_to_collection">رفتن به مجموعه</string>
+    <string name="back_home">رفتن به خانه</string>
+    <string name="difficulty_easy_done">آسان  3×4   ✓</string>
+    <string name="difficulty_medium_done">متوسط  4×5   ✓</string>
+    <string name="difficulty_hard_done">سخت  5×7   ✓</string>
+    <string name="view_album">دیدن آلبوم</string>
+    <plurals name="album_no_badge">
+        <item quantity="one">%1$d تصویر کامل شد · هنوز نشانی ندارید</item>
+        <item quantity="other">%1$d تصویر کامل شد · هنوز نشانی ندارید</item>
+    </plurals>
+    <string name="album_summary">کامل‌شده: %1$d · نشان‌ها: %2$d</string>
+    <string name="album_empty">هنوز تصویری نیست. یکی را کامل کنید تا اینجا بیاید.</string>
+    <string name="badge_earned">نشان %1$s، به‌دست آمده</string>
+    <string name="badge_locked">نشان %1$s، هنوز به‌دست نیامده، %2$d از %3$d</string>
+    <plurals name="streak_title">
+        <item quantity="one">%1$d روز پیاپی!</item>
+        <item quantity="other">%1$d روز پیاپی!</item>
+    </plurals>
+    <string name="streak_none">زنجیره‌تان را شروع کنید</string>
+    <string name="streak_hint_start">هر روز یک بازی ببرید تا سکه بگیرید.</string>
+    <string name="streak_hint_keep">امروز یک بازی ببرید تا زنجیره حفظ شود.</string>
+    <string name="streak_hint_tomorrow">فردا برای سکه بیشتر برگردید.</string>
+    <string name="day_number">روز %1$d</string>
+    <string name="day_claimed">✓ روز %1$d</string>
+    <plurals name="claim">
+        <item quantity="one">دریافت %1$d سکه</item>
+        <item quantity="other">دریافت %1$d سکه</item>
+    </plurals>
+    <string name="close_caps">بستن</string>
+    <plurals name="hard_locked_hint">
+        <item quantity="one">%1$d تصویر دیگر کامل کنید تا سطح سخت باز شود.</item>
+        <item quantity="other">%1$d تصویر دیگر کامل کنید تا سطح سخت باز شود.</item>
+    </plurals>
+    <plurals name="hint_missing_coins">
+        <item quantity="one">برای راهنما %1$d سکه کم دارید. با بردن بازی‌ها سکه بگیرید.</item>
+        <item quantity="other">برای راهنما %1$d سکه کم دارید. با بردن بازی‌ها سکه بگیرید.</item>
+    </plurals>
+    <string name="tutorial_text">لبه‌های جور، تکه‌ها را به هم می‌چسبانند</string>
+    <string name="chest">صندوق جایزه</string>
+    <string name="chest_locked">%1$d/%2$d تصویر · مجموعه را کامل کنید تا صندوق باز شود (+%3$d سکه)</string>
+    <plurals name="chest_ready">
+        <item quantity="one">مجموعه کامل شد! برای گرفتن %1$d سکه صندوق را بزنید</item>
+        <item quantity="other">مجموعه کامل شد! برای گرفتن %1$d سکه صندوق را بزنید</item>
+    </plurals>
+    <string name="chest_opened">%1$d/%2$d تصویر · صندوق باز شده</string>
+    <plurals name="chest_missing">
+        <item quantity="one">%1$d تصویر دیگر کامل کنید تا صندوق باز شود (+%2$d سکه).</item>
+        <item quantity="other">%1$d تصویر دیگر کامل کنید تا صندوق باز شود (+%2$d سکه).</item>
+    </plurals>
+    <plurals name="chest_reward">
+        <item quantity="one">%1$d سکه گرفتید!</item>
+        <item quantity="other">%1$d سکه گرفتید!</item>
+    </plurals>
+    <string name="chest_done">جایزه این مجموعه را قبلاً گرفته‌اید.</string>
+    <string name="import_title">مجموعه جدید</string>
+    <string name="import_name">نام مجموعه</string>
+    <string name="import_name_hint">مثلاً: گربه‌های من</string>
+    <string name="import_url">وب‌سایت</string>
+    <string name="import_url_hint">برای جستجو با نام، خالی بگذارید</string>
+    <string name="import_name_missing">نام مجموعه را وارد کنید</string>
+    <string name="import_rights">فقط تصاویری را وارد کنید که حق استفاده از آن‌ها را دارید.</string>
+    <string name="import_open">باز کردن صفحه</string>
+    <string name="import_collect">گرفتن تصاویر</string>
+    <string name="import_no_pictures">هنوز تصویری پیدا نشد. صبر کنید صفحه بارگیری شود، پایین بروید و دوباره امتحان کنید.</string>
+    <string name="import_pick_title">انتخاب تصاویر</string>
+    <string name="import_selected">%1$d از %2$d انتخاب شد</string>
+    <string name="import_all_added">تصاویر این صفحه از قبل در مجموعه هستند.</string>
+    <plurals name="import_full">
+        <item quantity="one">هر مجموعه حداکثر %1$d تصویر دارد. اول انتخاب یکی را بردارید.</item>
+        <item quantity="other">هر مجموعه حداکثر %1$d تصویر دارد. اول انتخاب یکی را بردارید.</item>
+    </plurals>
+    <plurals name="import_add">
+        <item quantity="one">افزودن %1$d تصویر</item>
+        <item quantity="other">افزودن %1$d تصویر</item>
+    </plurals>
+    <string name="import_progress">در حال دانلود %1$d/%2$d</string>
+    <plurals name="import_done">
+        <item quantity="one">%1$d تصویر افزوده شد.</item>
+        <item quantity="other">%1$d تصویر افزوده شد.</item>
+    </plurals>
+    <string name="import_done_skipped">افزوده‌شده: %1$d. ردشده (خیلی کوچک یا ناموفق): %2$d.</string>
+    <string name="import_nothing">هیچ تصویری قابل استفاده نبود: خیلی کوچک بودند یا دانلود نشدند.</string>
+    <string name="import_failed">تصاویر ذخیره نشدند. فضای خالی را بررسی و دوباره امتحان کنید.</string>
+    <string name="own_progress">%1$d/%2$d تصویر</string>
+    <string name="delete_collection">حذف مجموعه</string>
+    <string name="delete_question">این مجموعه همراه تصاویر، ستاره‌ها و بازی‌های ناتمام حذف شود؟</string>
+    <string name="delete">حذف</string>
+    <string name="difficulty_easy_free">آسان  3×4</string>
+    <string name="difficulty_medium_free">متوسط  4×5</string>
+    <string name="difficulty_hard_free">سخت  5×7</string>
+    <string name="import_page_crashed">این صفحه خیلی سنگین بود و بسته شد. صفحه دیگری را امتحان کنید.</string>
+    <string name="set_wallpaper">تنظیم به‌عنوان تصویر زمینه</string>
+    <string name="set_wallpaper_title">تصویر زمینه برای</string>
+    <string name="wallpaper_home">صفحه اصلی</string>
+    <string name="wallpaper_lock">صفحه قفل</string>
+    <string name="wallpaper_both">هر دو</string>
+    <string name="wallpaper_done">تصویر زمینه تنظیم شد</string>
+    <string name="wallpaper_failed">تصویر زمینه تنظیم نشد. قبلی باقی ماند.</string>
+    <string name="wallpaper_forbidden">این دستگاه اجازه تغییر تصویر زمینه را نمی‌دهد.</string>
+    <string name="wallpaper_drag">تصویر را بکشید تا بخش دلخواه را انتخاب کنید</string>
+    <string name="wallpaper_preview">پیش‌نمایش تصویر زمینه</string>
+    <string name="crop_back">بردن کادر به عقب</string>
+    <string name="crop_forward">بردن کادر به جلو</string>
+    <string name="replay">دوباره بازی کنید</string>
+    <string name="lock_covered_title">صفحه قفل پوشیده شده است</string>
+    <string name="lock_covered_text">تصویر تنظیم شد، اما چرخ‌فلک تصویر زمینه گوشی تصاویر خودش را روی صفحه قفل نشان می‌دهد. آن را در تنظیمات خاموش کنید و دوباره تصویر زمینه را تنظیم کنید.</string>
+    <string name="open_settings">باز کردن تنظیمات</string>
+    <string name="filter_fit">قابل استفاده</string>
+    <string name="filter_all">همه</string>
+    <string name="filter_empty">تصویری با این اندازه نیست</string>
+    <string name="import_measuring">در حال اندازه‌گیری %1$d/%2$d</string>
+    <string name="import_picture_size">تصویر %1$d، %2$s</string>
+    <string name="import_too_small">این تصویر برای پازل خیلی کوچک است (کمتر از 500 px).</string>
+    <string name="filter_unmeasured">اندازه تصاویر مشخص نشد. آن‌ها را در «همه» ببینید.</string>
+    <string name="browser_hint">نشانی یا عبارت جستجو</string>
+    <string name="browser_back">صفحه قبل</string>
+    <string name="browser_forward">صفحه بعد</string>
+    <string name="browser_reload">بارگیری مجدد</string>
+    <string name="browser_stop">توقف بارگیری</string>
+    <string name="browser_https_only">فقط صفحه‌های https باز می‌شوند.</string>
+    <string name="import_open_result">از نتایج یک صفحه را باز کنید و سپس تصاویرش را بگیرید.</string>
+    <string name="ad_label">تبلیغ</string>
+    <string name="ad_reward_text">یک تبلیغ کوتاه ببینید و برای راهنما سکه بگیرید.</string>
+    <string name="ad_watch">دیدن تبلیغ</string>
+    <string name="ad_skip">رد کردن</string>
+    <plurals name="ad_rewarded">
+        <item quantity="one">%1$d سکه گرفتید</item>
+        <item quantity="other">%1$d سکه گرفتید</item>
+    </plurals>
+    <string name="double_coins">دو برابر کردن سکه</string>
+    <plurals name="double_coins_text">
+        <item quantity="one">یک تبلیغ کوتاه ببینید و %1$d سکه دیگر بگیرید.</item>
+        <item quantity="other">یک تبلیغ کوتاه ببینید و %1$d سکه دیگر بگیرید.</item>
+    </plurals>
+    <string name="privacy">حریم خصوصی</string>
+    <plurals name="ad_watch_for_coins">
+        <item quantity="one">دیدن تبلیغ: +%1$d سکه</item>
+        <item quantity="other">دیدن تبلیغ: +%1$d سکه</item>
+    </plurals>
+    <string name="ad_loading">در حال بارگیری تبلیغ…</string>
+    <string name="ad_unavailable">تبلیغ هنوز آماده نیست. بعداً امتحان کنید.</string>
+    <plurals name="hint_missing_title">
+        <item quantity="one">%1$d سکه کم دارید</item>
+        <item quantity="other">%1$d سکه کم دارید</item>
+    </plurals>
+    <plurals name="moves_count">
+        <item quantity="one">%1$d حرکت</item>
+        <item quantity="other">%1$d حرکت</item>
+    </plurals>
+</resources>

@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Bumalik</string>
+    <string name="coins">Coins</string>
+    <plurals name="streak_days">
+        <item quantity="one">%1$d araw</item>
+        <item quantity="other">%1$d araw</item>
+    </plurals>
+    <string name="locked">Naka-lock</string>
+    <string name="stars_format">%1$d/3 bituin</string>
+    <string name="tutorial_title">I-drag para magpalit!</string>
+    <string name="try_now">SUBUKAN</string>
+    <string name="home_title">Home</string>
+    <string name="play">MAGLARO</string>
+    <string name="load_error">Hindi na-load ang data</string>
+    <string name="collections">Mga koleksyon</string>
+    <string name="daily_picture">Larawan ng araw</string>
+    <string name="album">Album</string>
+    <string name="streak">Araw-araw na streak</string>
+    <string name="choose_difficulty">Pumili ng level</string>
+    <string name="difficulty_easy">MADALI  3×4   +10 coins</string>
+    <string name="difficulty_medium">KATAMTAMAN  4×5   +20 coins</string>
+    <string name="difficulty_hard">MAHIRAP  5×7   +35 coins</string>
+    <string name="difficulty_hard_locked">MAHIRAP  5×7  (tapusin ang 5)</string>
+    <string name="star_rule">Bawat level na natapos ay 1 bituin</string>
+    <string name="puzzle_board">Puzzle board</string>
+    <string name="image_error">Hindi na-load ang larawan. Tingnan ang koneksyon at subukan ulit.</string>
+    <string name="retry">Subukan ulit</string>
+    <string name="great">ANG GALING!</string>
+    <string name="next_picture">SUSUNOD NA LARAWAN</string>
+    <string name="your_album">Album mo</string>
+    <string name="close">Isara</string>
+    <string name="play_bonus">MAGLARO  +30 coins</string>
+    <string name="tap_to_unlock">I-tap para i-unlock</string>
+    <string name="unlock">I-unlock</string>
+    <string name="cancel">Kanselahin</string>
+    <plurals name="unlock_question">
+        <item quantity="one">I-unlock ang koleksyong ito sa %1$d coin?</item>
+        <item quantity="other">I-unlock ang koleksyong ito sa %1$d coins?</item>
+    </plurals>
+    <plurals name="unlock_missing">
+        <item quantity="one">Kulang ka ng %1$d coin.</item>
+        <item quantity="other">Kulang ka ng %1$d coins.</item>
+    </plurals>
+    <string name="moves_format">Galaw: %1$d</string>
+    <string name="show_preview">TINGNAN ANG BUO</string>
+    <string name="close_preview">Halimbawang larawan, i-tap para isara</string>
+    <string name="hint">HINT  30 coins</string>
+    <plurals name="earned_coins">
+        <item quantity="one">+%1$d coin</item>
+        <item quantity="other">+%1$d coins</item>
+    </plurals>
+    <string name="back_to_collection">SA KOLEKSYON</string>
+    <string name="back_home">SA HOME</string>
+    <string name="difficulty_easy_done">MADALI  3×4   ✓</string>
+    <string name="difficulty_medium_done">KATAMTAMAN  4×5   ✓</string>
+    <string name="difficulty_hard_done">MAHIRAP  5×7   ✓</string>
+    <string name="view_album">TINGNAN ANG ALBUM</string>
+    <plurals name="album_no_badge">
+        <item quantity="one">%1$d larawang nabuo · wala pang badge</item>
+        <item quantity="other">%1$d larawang nabuo · wala pang badge</item>
+    </plurals>
+    <string name="album_summary">Nabuo: %1$d · Badge: %2$d</string>
+    <string name="album_empty">Wala pang larawan. Bumuo ng isa para lumabas dito.</string>
+    <string name="badge_earned">Badge na %1$s, nakuha na</string>
+    <string name="badge_locked">Badge na %1$s, hindi pa nakukuha, %2$d sa %3$d</string>
+    <plurals name="streak_title">
+        <item quantity="one">%1$d araw na streak!</item>
+        <item quantity="other">%1$d araw na streak!</item>
+    </plurals>
+    <string name="streak_none">Simulan ang streak</string>
+    <string name="streak_hint_start">Manalo ng isang laro kada araw para sa coins.</string>
+    <string name="streak_hint_keep">Manalo ngayong araw para tuloy ang streak.</string>
+    <string name="streak_hint_tomorrow">Bumalik bukas para sa dagdag pa.</string>
+    <string name="day_number">Araw %1$d</string>
+    <string name="day_claimed">✓ Araw %1$d</string>
+    <plurals name="claim">
+        <item quantity="one">KUNIN ANG %1$d COIN</item>
+        <item quantity="other">KUNIN ANG %1$d COINS</item>
+    </plurals>
+    <string name="close_caps">ISARA</string>
+    <plurals name="hard_locked_hint">
+        <item quantity="one">Bumuo pa ng %1$d larawan para ma-unlock ang Mahirap.</item>
+        <item quantity="other">Bumuo pa ng %1$d larawan para ma-unlock ang Mahirap.</item>
+    </plurals>
+    <plurals name="hint_missing_coins">
+        <item quantity="one">Kulang ka ng %1$d coin para sa hint. Manalo pa para kumita ng coins.</item>
+        <item quantity="other">Kulang ka ng %1$d coins para sa hint. Manalo pa para kumita ng coins.</item>
+    </plurals>
+    <string name="tutorial_text">Nagdidikit ang mga pirasong magkatugma ang gilid</string>
+    <string name="chest">Baul ng premyo</string>
+    <string name="chest_locked">%1$d/%2$d larawan · kumpletuhin ang set para sa baul (+%3$d coins)</string>
+    <plurals name="chest_ready">
+        <item quantity="one">Kumpleto na! I-tap ang baul para sa %1$d coin</item>
+        <item quantity="other">Kumpleto na! I-tap ang baul para sa %1$d coins</item>
+    </plurals>
+    <string name="chest_opened">%1$d/%2$d larawan · bukas na ang baul</string>
+    <plurals name="chest_missing">
+        <item quantity="one">Bumuo pa ng %1$d larawan para mabuksan ang baul (+%2$d coins).</item>
+        <item quantity="other">Bumuo pa ng %1$d larawan para mabuksan ang baul (+%2$d coins).</item>
+    </plurals>
+    <plurals name="chest_reward">
+        <item quantity="one">Nakakuha ka ng %1$d coin!</item>
+        <item quantity="other">Nakakuha ka ng %1$d coins!</item>
+    </plurals>
+    <string name="chest_done">Nakuha mo na ang premyo ng set na ito.</string>
+    <string name="import_title">Bagong koleksyon</string>
+    <string name="import_name">Pangalan ng koleksyon</string>
+    <string name="import_name_hint">Halimbawa: Mga pusa ko</string>
+    <string name="import_url">Website</string>
+    <string name="import_url_hint">Iwanang blangko para maghanap ayon sa pangalan</string>
+    <string name="import_name_missing">Maglagay ng pangalan ng koleksyon</string>
+    <string name="import_rights">Mga larawang may karapatan kang gamitin lang ang idagdag.</string>
+    <string name="import_open">BUKSAN ANG PAGE</string>
+    <string name="import_collect">KUNIN ANG MGA LARAWAN</string>
+    <string name="import_no_pictures">Wala pang nakitang larawan. Hintaying mag-load ang page, mag-scroll pababa at subukan ulit.</string>
+    <string name="import_pick_title">Pumili ng larawan</string>
+    <string name="import_selected">%1$d sa %2$d ang napili</string>
+    <string name="import_all_added">Nasa koleksyon na ang mga larawan sa page na ito.</string>
+    <plurals name="import_full">
+        <item quantity="one">Hanggang %1$d larawan ang isang koleksyon. Mag-alis muna ng isa.</item>
+        <item quantity="other">Hanggang %1$d larawan ang isang koleksyon. Mag-alis muna ng isa.</item>
+    </plurals>
+    <plurals name="import_add">
+        <item quantity="one">IDAGDAG ANG %1$d LARAWAN</item>
+        <item quantity="other">IDAGDAG ANG %1$d LARAWAN</item>
+    </plurals>
+    <string name="import_progress">Dina-download %1$d/%2$d</string>
+    <plurals name="import_done">
+        <item quantity="one">%1$d larawan ang naidagdag.</item>
+        <item quantity="other">%1$d larawan ang naidagdag.</item>
+    </plurals>
+    <string name="import_done_skipped">Naidagdag: %1$d. Nilaktawan (masyadong maliit o nabigo): %2$d.</string>
+    <string name="import_nothing">Walang magamit na larawan: masyadong maliit o hindi na-download.</string>
+    <string name="import_failed">Hindi na-save ang mga larawan. Tingnan ang bakanteng espasyo at subukan ulit.</string>
+    <string name="own_progress">%1$d/%2$d larawan</string>
+    <string name="delete_collection">Burahin ang koleksyon</string>
+    <string name="delete_question">Burahin ang koleksyong ito pati mga larawan, bituin at di pa tapos na laro?</string>
+    <string name="delete">Burahin</string>
+    <string name="difficulty_easy_free">MADALI  3×4</string>
+    <string name="difficulty_medium_free">KATAMTAMAN  4×5</string>
+    <string name="difficulty_hard_free">MAHIRAP  5×7</string>
+    <string name="import_page_crashed">Masyadong mabigat ang page na ito kaya isinara. Sumubok ng iba.</string>
+    <string name="set_wallpaper">GAWING WALLPAPER</string>
+    <string name="set_wallpaper_title">Itakda ang wallpaper sa</string>
+    <string name="wallpaper_home">Home screen</string>
+    <string name="wallpaper_lock">Lock screen</string>
+    <string name="wallpaper_both">Pareho</string>
+    <string name="wallpaper_done">Naitakda ang wallpaper</string>
+    <string name="wallpaper_failed">Hindi naitakda ang wallpaper. Nanatili ang dati.</string>
+    <string name="wallpaper_forbidden">Hindi pinapayagan ng device na ito ang pagpalit ng wallpaper.</string>
+    <string name="wallpaper_drag">I-drag ang larawan para piliin ang itatabi</string>
+    <string name="wallpaper_preview">Preview ng wallpaper</string>
+    <string name="crop_back">Iusog paatras ang frame</string>
+    <string name="crop_forward">Iusog pasulong ang frame</string>
+    <string name="replay">MAGLARO ULIT</string>
+    <string name="lock_covered_title">May nakatakip sa lock screen</string>
+    <string name="lock_covered_text">Naitakda na ang larawan, pero sariling mga larawan ang ipinapakita ng wallpaper carousel ng phone sa lock screen. I-off ito sa Settings, saka itakda ulit ang wallpaper.</string>
+    <string name="open_settings">Buksan ang Settings</string>
+    <string name="filter_fit">Puwede</string>
+    <string name="filter_all">Lahat</string>
+    <string name="filter_empty">Walang larawang ganito ang laki</string>
+    <string name="import_measuring">Sinusukat %1$d/%2$d</string>
+    <string name="import_picture_size">Larawan %1$d, %2$s</string>
+    <string name="import_too_small">Masyadong maliit ang larawang ito para sa puzzle (wala pang 500 px).</string>
+    <string name="filter_unmeasured">Hindi nasukat ang mga larawan. Tingnan sa Lahat.</string>
+    <string name="browser_hint">Address o hahanapin</string>
+    <string name="browser_back">Nakaraang page</string>
+    <string name="browser_forward">Susunod na page</string>
+    <string name="browser_reload">I-reload</string>
+    <string name="browser_stop">Ihinto ang pag-load</string>
+    <string name="browser_https_only">Mga https page lang ang mabubuksan.</string>
+    <string name="import_open_result">Magbukas ng page mula sa resulta, saka kunin ang mga larawan.</string>
+    <string name="ad_label">Ad</string>
+    <string name="ad_reward_text">Manood ng maikling ad para sa coins na pang-hint.</string>
+    <string name="ad_watch">Manood ng ad</string>
+    <string name="ad_skip">Laktawan</string>
+    <plurals name="ad_rewarded">
+        <item quantity="one">Nakakuha ka ng %1$d coin</item>
+        <item quantity="other">Nakakuha ka ng %1$d coins</item>
+    </plurals>
+    <string name="double_coins">DOBLEHIN ANG COINS</string>
+    <plurals name="double_coins_text">
+        <item quantity="one">Manood ng maikling ad para sa %1$d pang coin.</item>
+        <item quantity="other">Manood ng maikling ad para sa %1$d pang coins.</item>
+    </plurals>
+    <string name="privacy">Privacy</string>
+    <plurals name="ad_watch_for_coins">
+        <item quantity="one">Manood ng ad: +%1$d coin</item>
+        <item quantity="other">Manood ng ad: +%1$d coins</item>
+    </plurals>
+    <string name="ad_loading">Naglo-load ang ad…</string>
+    <string name="ad_unavailable">Hindi pa handa ang ad. Subukan mamaya.</string>
+    <plurals name="hint_missing_title">
+        <item quantity="one">Kulang ka ng %1$d coin</item>
+        <item quantity="other">Kulang ka ng %1$d coins</item>
+    </plurals>
+    <plurals name="moves_count">
+        <item quantity="one">%1$d galaw</item>
+        <item quantity="other">%1$d galaw</item>
+    </plurals>
+</resources>

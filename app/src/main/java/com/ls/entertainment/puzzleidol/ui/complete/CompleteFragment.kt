@@ -38,10 +38,11 @@ class CompleteFragment : Fragment(R.layout.fragment_complete) {
         binding.root.applySystemBarsPadding()
         waitForContent()
         binding.time.text = clock(args.seconds)
-        binding.moves.text = getString(R.string.moves_count, args.moves)
+        binding.moves.text = resources.getQuantityString(R.plurals.moves_count, args.moves, args.moves)
         binding.earned.isVisible = args.earned > 0
         fun showEarned() {
-            binding.earned.text = getString(R.string.earned_coins, args.earned * if (viewModel.doubled) 2 else 1)
+            val earned = args.earned * if (viewModel.doubled) 2 else 1
+            binding.earned.text = resources.getQuantityString(R.plurals.earned_coins, earned, earned)
             binding.doubleButton.isVisible =
                 args.earned > 0 && !viewModel.doubled && ads.hasRewardedInterstitial()
         }
@@ -50,7 +51,7 @@ class CompleteFragment : Fragment(R.layout.fragment_complete) {
         binding.doubleButton.setOnClickListener {
             MaterialAlertDialogBuilder(requireContext())
                 .setTitle(R.string.double_coins)
-                .setMessage(getString(R.string.double_coins_text, args.earned))
+                .setMessage(resources.getQuantityString(R.plurals.double_coins_text, args.earned, args.earned))
                 .setPositiveButton(R.string.ad_watch) { _, _ ->
                     ads.rewardedInterstitial(requireActivity()) {
                         viewModel.doubleCoins(args.earned)

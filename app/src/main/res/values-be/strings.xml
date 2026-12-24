@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Назад</string>
+    <string name="coins">Манеты</string>
+    <plurals name="streak_days">
+        <item quantity="one">%1$d дзень</item>
+        <item quantity="few">%1$d дні</item>
+        <item quantity="many">%1$d дзён</item>
+        <item quantity="other">%1$d дня</item>
+    </plurals>
+    <string name="locked">Зачынена</string>
+    <string name="stars_format">%1$d/3 зорак</string>
+    <string name="tutorial_title">Перацягніце, каб памяняць!</string>
+    <string name="try_now">ПАСПРАБАВАЦЬ</string>
+    <string name="home_title">Галоўная</string>
+    <string name="play">ГУЛЯЦЬ</string>
+    <string name="load_error">Не ўдалося загрузіць даныя</string>
+    <string name="collections">Калекцыі</string>
+    <string name="daily_picture">Карцінка дня</string>
+    <string name="album">Альбом</string>
+    <string name="streak">Серыя дзён</string>
+    <string name="choose_difficulty">Выберыце складанасць</string>
+    <string name="difficulty_easy">ЛЁГКА  3×4   +10 манет</string>
+    <string name="difficulty_medium">СЯРЭДНЕ  4×5   +20 манет</string>
+    <string name="difficulty_hard">СКЛАДАНА  5×7   +35 манет</string>
+    <string name="difficulty_hard_locked">СКЛАДАНА  5×7  (збярыце 5)</string>
+    <string name="star_rule">За кожны пройдзены ўзровень — 1 зорка</string>
+    <string name="puzzle_board">Поле пазла</string>
+    <string name="image_error">Не ўдалося загрузіць карцінку. Праверце сетку і паўтарыце.</string>
+    <string name="retry">Паўтарыць</string>
+    <string name="great">ЦУДОЎНА!</string>
+    <string name="next_picture">НАСТУПНАЯ КАРЦІНКА</string>
+    <string name="your_album">Ваш альбом</string>
+    <string name="close">Закрыць</string>
+    <string name="play_bonus">ГУЛЯЦЬ  +30 манет</string>
+    <string name="tap_to_unlock">Націсніце, каб адкрыць</string>
+    <string name="unlock">Адкрыць</string>
+    <string name="cancel">Скасаваць</string>
+    <plurals name="unlock_question">
+        <item quantity="one">Адкрыць гэту калекцыю за %1$d манету?</item>
+        <item quantity="few">Адкрыць гэту калекцыю за %1$d манеты?</item>
+        <item quantity="many">Адкрыць гэту калекцыю за %1$d манет?</item>
+        <item quantity="other">Адкрыць гэту калекцыю за %1$d манеты?</item>
+    </plurals>
+    <plurals name="unlock_missing">
+        <item quantity="one">Не хапае %1$d манеты.</item>
+        <item quantity="few">Не хапае %1$d манет.</item>
+        <item quantity="many">Не хапае %1$d манет.</item>
+        <item quantity="other">Не хапае %1$d манеты.</item>
+    </plurals>
+    <string name="moves_format">Хады: %1$d</string>
+    <string name="show_preview">УЗОР</string>
+    <string name="close_preview">Узор, націсніце, каб закрыць</string>
+    <string name="hint">ПАДКАЗКА  30 манет</string>
+    <plurals name="earned_coins">
+        <item quantity="one">+%1$d манета</item>
+        <item quantity="few">+%1$d манеты</item>
+        <item quantity="many">+%1$d манет</item>
+        <item quantity="other">+%1$d манеты</item>
+    </plurals>
+    <string name="back_to_collection">ДА КАЛЕКЦЫІ</string>
+    <string name="back_home">НА ГАЛОЎНУЮ</string>
+    <string name="difficulty_easy_done">ЛЁГКА  3×4   ✓</string>
+    <string name="difficulty_medium_done">СЯРЭДНЕ  4×5   ✓</string>
+    <string name="difficulty_hard_done">СКЛАДАНА  5×7   ✓</string>
+    <string name="view_album">ГЛЯДЗЕЦЬ АЛЬБОМ</string>
+    <plurals name="album_no_badge">
+        <item quantity="one">Сабрана %1$d карцінка · значкоў пакуль няма</item>
+        <item quantity="few">Сабраны %1$d карцінкі · значкоў пакуль няма</item>
+        <item quantity="many">Сабрана %1$d карцінак · значкоў пакуль няма</item>
+        <item quantity="other">Сабрана %1$d карцінкі · значкоў пакуль няма</item>
+    </plurals>
+    <string name="album_summary">Сабрана: %1$d · Значкі: %2$d</string>
+    <string name="album_empty">Пакуль няма карцінак. Збярыце адну, і яна з’явіцца тут.</string>
+    <string name="badge_earned">Значок «%1$s», атрыманы</string>
+    <string name="badge_locked">Значок «%1$s», яшчэ не атрыманы, %2$d з %3$d</string>
+    <plurals name="streak_title">
+        <item quantity="one">Серыя: %1$d дзень!</item>
+        <item quantity="few">Серыя: %1$d дні!</item>
+        <item quantity="many">Серыя: %1$d дзён!</item>
+        <item quantity="other">Серыя: %1$d дня!</item>
+    </plurals>
+    <string name="streak_none">Пачніце серыю</string>
+    <string name="streak_hint_start">Выйграйце гульню штодня і атрымлівайце манеты.</string>
+    <string name="streak_hint_keep">Выйграйце сёння, каб захаваць серыю.</string>
+    <string name="streak_hint_tomorrow">Вяртайцеся заўтра па новую ўзнагароду.</string>
+    <string name="day_number">Дзень %1$d</string>
+    <string name="day_claimed">✓ Дзень %1$d</string>
+    <plurals name="claim">
+        <item quantity="one">ЗАБРАЦЬ %1$d МАНЕТУ</item>
+        <item quantity="few">ЗАБРАЦЬ %1$d МАНЕТЫ</item>
+        <item quantity="many">ЗАБРАЦЬ %1$d МАНЕТ</item>
+        <item quantity="other">ЗАБРАЦЬ %1$d МАНЕТЫ</item>
+    </plurals>
+    <string name="close_caps">ЗАКРЫЦЬ</string>
+    <plurals name="hard_locked_hint">
+        <item quantity="one">Збярыце яшчэ %1$d карцінку, каб адкрыць «Складана».</item>
+        <item quantity="few">Збярыце яшчэ %1$d карцінкі, каб адкрыць «Складана».</item>
+        <item quantity="many">Збярыце яшчэ %1$d карцінак, каб адкрыць «Складана».</item>
+        <item quantity="other">Збярыце яшчэ %1$d карцінкі, каб адкрыць «Складана».</item>
+    </plurals>
+    <plurals name="hint_missing_coins">
+        <item quantity="one">Для падказкі не хапае %1$d манеты. Выйграйце, каб зарабіць манеты.</item>
+        <item quantity="few">Для падказкі не хапае %1$d манет. Выйграйце, каб зарабіць манеты.</item>
+        <item quantity="many">Для падказкі не хапае %1$d манет. Выйграйце, каб зарабіць манеты.</item>
+        <item quantity="other">Для падказкі не хапае %1$d манеты. Выйграйце, каб зарабіць манеты.</item>
+    </plurals>
+    <string name="tutorial_text">Адпаведныя краі злучаюць кавалачкі</string>
+    <string name="chest">Куфар з узнагародай</string>
+    <string name="chest_locked">%1$d/%2$d карцінак · збярыце ўсю калекцыю: куфар (+%3$d манет)</string>
+    <plurals name="chest_ready">
+        <item quantity="one">Калекцыя сабрана! Націсніце на куфар і атрымайце %1$d манету</item>
+        <item quantity="few">Калекцыя сабрана! Націсніце на куфар і атрымайце %1$d манеты</item>
+        <item quantity="many">Калекцыя сабрана! Націсніце на куфар і атрымайце %1$d манет</item>
+        <item quantity="other">Калекцыя сабрана! Націсніце на куфар і атрымайце %1$d манеты</item>
+    </plurals>
+    <string name="chest_opened">%1$d/%2$d карцінак · куфар адкрыты</string>
+    <plurals name="chest_missing">
+        <item quantity="one">Збярыце яшчэ %1$d карцінку, каб адкрыць куфар (+%2$d манет).</item>
+        <item quantity="few">Збярыце яшчэ %1$d карцінкі, каб адкрыць куфар (+%2$d манет).</item>
+        <item quantity="many">Збярыце яшчэ %1$d карцінак, каб адкрыць куфар (+%2$d манет).</item>
+        <item quantity="other">Збярыце яшчэ %1$d карцінкі, каб адкрыць куфар (+%2$d манет).</item>
+    </plurals>
+    <plurals name="chest_reward">
+        <item quantity="one">Вы атрымалі %1$d манету!</item>
+        <item quantity="few">Вы атрымалі %1$d манеты!</item>
+        <item quantity="many">Вы атрымалі %1$d манет!</item>
+        <item quantity="other">Вы атрымалі %1$d манеты!</item>
+    </plurals>
+    <string name="chest_done">Узнагарода за гэту калекцыю ўжо атрымана.</string>
+    <string name="import_title">Новая калекцыя</string>
+    <string name="import_name">Назва калекцыі</string>
+    <string name="import_name_hint">Напрыклад: Мае каты</string>
+    <string name="import_url">Сайт</string>
+    <string name="import_url_hint">Пакіньце пустым для пошуку па назве</string>
+    <string name="import_name_missing">Увядзіце назву калекцыі</string>
+    <string name="import_rights">Дадавайце толькі карцінкі, якія маеце права выкарыстоўваць.</string>
+    <string name="import_open">АДКРЫЦЬ СТАРОНКУ</string>
+    <string name="import_collect">УЗЯЦЬ КАРЦІНКІ</string>
+    <string name="import_no_pictures">Карцінкі пакуль не знойдзены. Дачакайцеся загрузкі, пракруціце ўніз і паўтарыце.</string>
+    <string name="import_pick_title">Выбар карцінак</string>
+    <string name="import_selected">Выбрана %1$d з %2$d</string>
+    <string name="import_all_added">Карцінкі з гэтай старонкі ўжо ёсць у калекцыі.</string>
+    <plurals name="import_full">
+        <item quantity="one">У калекцыі не больш за %1$d карцінку. Спачатку зніміце выбар з адной.</item>
+        <item quantity="few">У калекцыі не больш за %1$d карцінкі. Спачатку зніміце выбар з адной.</item>
+        <item quantity="many">У калекцыі не больш за %1$d карцінак. Спачатку зніміце выбар з адной.</item>
+        <item quantity="other">У калекцыі не больш за %1$d карцінкі. Спачатку зніміце выбар з адной.</item>
+    </plurals>
+    <plurals name="import_add">
+        <item quantity="one">ДАДАЦЬ %1$d КАРЦІНКУ</item>
+        <item quantity="few">ДАДАЦЬ %1$d КАРЦІНКІ</item>
+        <item quantity="many">ДАДАЦЬ %1$d КАРЦІНАК</item>
+        <item quantity="other">ДАДАЦЬ %1$d КАРЦІНКІ</item>
+    </plurals>
+    <string name="import_progress">Загрузка %1$d/%2$d</string>
+    <plurals name="import_done">
+        <item quantity="one">Дададзена %1$d карцінка.</item>
+        <item quantity="few">Дададзены %1$d карцінкі.</item>
+        <item quantity="many">Дададзена %1$d карцінак.</item>
+        <item quantity="other">Дададзена %1$d карцінкі.</item>
+    </plurals>
+    <string name="import_done_skipped">Дададзена: %1$d. Прапушчана (занадта малыя або памылка): %2$d.</string>
+    <string name="import_nothing">Ніводная карцінка не падышла: занадта малыя або не загрузіліся.</string>
+    <string name="import_failed">Не ўдалося захаваць карцінкі. Праверце вольнае месца і паўтарыце.</string>
+    <string name="own_progress">%1$d/%2$d карцінак</string>
+    <string name="delete_collection">Выдаліць калекцыю</string>
+    <string name="delete_question">Выдаліць гэту калекцыю разам з карцінкамі, зоркамі і незавершанымі гульнямі?</string>
+    <string name="delete">Выдаліць</string>
+    <string name="difficulty_easy_free">ЛЁГКА  3×4</string>
+    <string name="difficulty_medium_free">СЯРЭДНЕ  4×5</string>
+    <string name="difficulty_hard_free">СКЛАДАНА  5×7</string>
+    <string name="import_page_crashed">Старонка аказалася занадта цяжкай і была закрыта. Паспрабуйце іншую.</string>
+    <string name="set_wallpaper">НА ШПАЛЕРЫ</string>
+    <string name="set_wallpaper_title">Паставіць шпалеры на</string>
+    <string name="wallpaper_home">Галоўны экран</string>
+    <string name="wallpaper_lock">Экран блакіроўкі</string>
+    <string name="wallpaper_both">Абодва</string>
+    <string name="wallpaper_done">Шпалеры ўстаноўлены</string>
+    <string name="wallpaper_failed">Не ўдалося паставіць шпалеры. Старыя засталіся без зменаў.</string>
+    <string name="wallpaper_forbidden">Гэта прылада не дазваляе мяняць шпалеры.</string>
+    <string name="wallpaper_drag">Перацягніце карцінку, каб выбраць патрэбную частку</string>
+    <string name="wallpaper_preview">Папярэдні прагляд шпалер</string>
+    <string name="crop_back">Зрушыць рамку назад</string>
+    <string name="crop_forward">Зрушыць рамку наперад</string>
+    <string name="replay">ГУЛЯЦЬ ЗНОЎ</string>
+    <string name="lock_covered_title">Экран блакіроўкі перакрыты</string>
+    <string name="lock_covered_text">Карцінка ўстаноўлена, але «карусель шпалер» тэлефона паказвае на экране блакіроўкі свае выявы. Адключыце яе ў наладах і паставіце шпалеры зноў.</string>
+    <string name="open_settings">Адкрыць налады</string>
+    <string name="filter_fit">Прыдатныя</string>
+    <string name="filter_all">Усе</string>
+    <string name="filter_empty">Няма карцінак такога памеру</string>
+    <string name="import_measuring">Вымярэнне %1$d/%2$d</string>
+    <string name="import_picture_size">Карцінка %1$d, %2$s</string>
+    <string name="import_too_small">Гэта карцінка занадта малая для пазла (менш за 500 px).</string>
+    <string name="filter_unmeasured">Не ўдалося вымераць карцінкі. Глядзіце ўкладку «Усе».</string>
+    <string name="browser_hint">Адрас або пошукавы запыт</string>
+    <string name="browser_back">Папярэдняя старонка</string>
+    <string name="browser_forward">Наступная старонка</string>
+    <string name="browser_reload">Абнавіць</string>
+    <string name="browser_stop">Спыніць загрузку</string>
+    <string name="browser_https_only">Адкрываюцца толькі старонкі https.</string>
+    <string name="import_open_result">Адкрыйце старонку з вынікаў, потым вазьміце карцінкі.</string>
+    <string name="ad_label">Рэклама</string>
+    <string name="ad_reward_text">Паглядзіце кароткую рэкламу і атрымайце манеты на падказкі.</string>
+    <string name="ad_watch">Глядзець рэкламу</string>
+    <string name="ad_skip">Прапусціць</string>
+    <plurals name="ad_rewarded">
+        <item quantity="one">Атрымана %1$d манета</item>
+        <item quantity="few">Атрыманы %1$d манеты</item>
+        <item quantity="many">Атрымана %1$d манет</item>
+        <item quantity="other">Атрымана %1$d манеты</item>
+    </plurals>
+    <string name="double_coins">ПАДВОІЦЬ МАНЕТЫ</string>
+    <plurals name="double_coins_text">
+        <item quantity="one">Паглядзіце кароткую рэкламу і атрымайце яшчэ %1$d манету.</item>
+        <item quantity="few">Паглядзіце кароткую рэкламу і атрымайце яшчэ %1$d манеты.</item>
+        <item quantity="many">Паглядзіце кароткую рэкламу і атрымайце яшчэ %1$d манет.</item>
+        <item quantity="other">Паглядзіце кароткую рэкламу і атрымайце яшчэ %1$d манеты.</item>
+    </plurals>
+    <string name="privacy">Прыватнасць</string>
+    <plurals name="ad_watch_for_coins">
+        <item quantity="one">Рэклама: +%1$d манета</item>
+        <item quantity="few">Рэклама: +%1$d манеты</item>
+        <item quantity="many">Рэклама: +%1$d манет</item>
+        <item quantity="other">Рэклама: +%1$d манеты</item>
+    </plurals>
+    <string name="ad_loading">Загрузка рэкламы…</string>
+    <string name="ad_unavailable">Рэклама пакуль не гатовая. Паспрабуйце пазней.</string>
+    <plurals name="hint_missing_title">
+        <item quantity="one">Не хапае %1$d манеты</item>
+        <item quantity="few">Не хапае %1$d манет</item>
+        <item quantity="many">Не хапае %1$d манет</item>
+        <item quantity="other">Не хапае %1$d манеты</item>
+    </plurals>
+    <plurals name="moves_count">
+        <item quantity="one">%1$d ход</item>
+        <item quantity="few">%1$d хады</item>
+        <item quantity="many">%1$d хадоў</item>
+        <item quantity="other">%1$d хода</item>
+    </plurals>
+</resources>

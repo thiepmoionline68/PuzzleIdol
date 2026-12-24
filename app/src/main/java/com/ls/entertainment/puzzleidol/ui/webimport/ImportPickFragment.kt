@@ -38,7 +38,7 @@ class ImportPickFragment : Fragment(R.layout.fragment_import_pick) {
             if (!item.selectable) {
                 message(getString(R.string.import_too_small))
             } else if (!viewModel.toggle(item.url)) {
-                message(getString(R.string.import_full, MAX_PICTURES))
+                message(resources.getQuantityString(R.plurals.import_full, MAX_PICTURES, MAX_PICTURES))
             }
         }
         binding.pickList.adapter = adapter
@@ -81,7 +81,7 @@ class ImportPickFragment : Fragment(R.layout.fragment_import_pick) {
                 else -> getString(R.string.import_selected, count, items.size)
             }
             binding.importButton.isEnabled = count > 0 && !state.measuring && state.progress == null
-            binding.importButton.text = getString(R.string.import_add, count)
+            binding.importButton.text = resources.getQuantityString(R.plurals.import_add, count, count)
             val progress = state.progress
             binding.progressPanel.isVisible = progress != null
             if (progress != null) {
@@ -92,7 +92,7 @@ class ImportPickFragment : Fragment(R.layout.fragment_import_pick) {
             when (val outcome = state.outcome ?: return@collectWhenStarted) {
                 is ImportOutcome.Done -> {
                     val text = if (outcome.skipped == 0) {
-                        getString(R.string.import_done, outcome.added)
+                        resources.getQuantityString(R.plurals.import_done, outcome.added, outcome.added)
                     } else {
                         getString(R.string.import_done_skipped, outcome.added, outcome.skipped)
                     }

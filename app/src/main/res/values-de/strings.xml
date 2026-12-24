@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Zurück</string>
+    <string name="coins">Münzen</string>
+    <plurals name="streak_days">
+        <item quantity="one">%1$d Tag</item>
+        <item quantity="other">%1$d Tage</item>
+    </plurals>
+    <string name="locked">Gesperrt</string>
+    <string name="stars_format">%1$d/3 Sterne</string>
+    <string name="tutorial_title">Zum Tauschen ziehen!</string>
+    <string name="try_now">AUSPROBIEREN</string>
+    <string name="home_title">Start</string>
+    <string name="play">SPIELEN</string>
+    <string name="load_error">Daten konnten nicht geladen werden</string>
+    <string name="collections">Sammlungen</string>
+    <string name="daily_picture">Bild des Tages</string>
+    <string name="album">Album</string>
+    <string name="streak">Tagesserie</string>
+    <string name="choose_difficulty">Schwierigkeit wählen</string>
+    <string name="difficulty_easy">LEICHT  3×4   +10 Münzen</string>
+    <string name="difficulty_medium">MITTEL  4×5   +20 Münzen</string>
+    <string name="difficulty_hard">SCHWER  5×7   +35 Münzen</string>
+    <string name="difficulty_hard_locked">SCHWER  5×7  (erst 5 lösen)</string>
+    <string name="star_rule">Jede geschaffte Stufe bringt 1 Stern</string>
+    <string name="puzzle_board">Puzzlefeld</string>
+    <string name="image_error">Bild konnte nicht geladen werden. Prüfe die Verbindung und versuche es erneut.</string>
+    <string name="retry">Erneut versuchen</string>
+    <string name="great">SUPER!</string>
+    <string name="next_picture">NÄCHSTES BILD</string>
+    <string name="your_album">Dein Album</string>
+    <string name="close">Schließen</string>
+    <string name="play_bonus">SPIELEN  +30 Münzen</string>
+    <string name="tap_to_unlock">Zum Freischalten tippen</string>
+    <string name="unlock">Freischalten</string>
+    <string name="cancel">Abbrechen</string>
+    <plurals name="unlock_question">
+        <item quantity="one">Diese Sammlung für %1$d Münze freischalten?</item>
+        <item quantity="other">Diese Sammlung für %1$d Münzen freischalten?</item>
+    </plurals>
+    <plurals name="unlock_missing">
+        <item quantity="one">Dir fehlt noch %1$d Münze.</item>
+        <item quantity="other">Dir fehlen noch %1$d Münzen.</item>
+    </plurals>
+    <string name="moves_format">Züge: %1$d</string>
+    <string name="show_preview">VORLAGE</string>
+    <string name="close_preview">Vorlage, zum Schließen tippen</string>
+    <string name="hint">TIPP  30 Münzen</string>
+    <plurals name="earned_coins">
+        <item quantity="one">+%1$d Münze</item>
+        <item quantity="other">+%1$d Münzen</item>
+    </plurals>
+    <string name="back_to_collection">ZUR SAMMLUNG</string>
+    <string name="back_home">ZUM START</string>
+    <string name="difficulty_easy_done">LEICHT  3×4   ✓</string>
+    <string name="difficulty_medium_done">MITTEL  4×5   ✓</string>
+    <string name="difficulty_hard_done">SCHWER  5×7   ✓</string>
+    <string name="view_album">ALBUM ANSEHEN</string>
+    <plurals name="album_no_badge">
+        <item quantity="one">%1$d Bild gelöst · noch kein Abzeichen</item>
+        <item quantity="other">%1$d Bilder gelöst · noch kein Abzeichen</item>
+    </plurals>
+    <string name="album_summary">Gelöst: %1$d · Abzeichen: %2$d</string>
+    <string name="album_empty">Noch keine Bilder. Löse eins, damit es hier erscheint.</string>
+    <string name="badge_earned">Abzeichen %1$s, erhalten</string>
+    <string name="badge_locked">Abzeichen %1$s, noch nicht erhalten, %2$d von %3$d</string>
+    <plurals name="streak_title">
+        <item quantity="one">%1$d Tag in Folge!</item>
+        <item quantity="other">%1$d Tage in Folge!</item>
+    </plurals>
+    <string name="streak_none">Starte deine Serie</string>
+    <string name="streak_hint_start">Gewinne jeden Tag ein Spiel und erhalte Münzen.</string>
+    <string name="streak_hint_keep">Gewinne heute ein Spiel, um die Serie zu halten.</string>
+    <string name="streak_hint_tomorrow">Komm morgen wieder und hol dir mehr.</string>
+    <string name="day_number">Tag %1$d</string>
+    <string name="day_claimed">✓ Tag %1$d</string>
+    <plurals name="claim">
+        <item quantity="one">%1$d MÜNZE ABHOLEN</item>
+        <item quantity="other">%1$d MÜNZEN ABHOLEN</item>
+    </plurals>
+    <string name="close_caps">SCHLIESSEN</string>
+    <plurals name="hard_locked_hint">
+        <item quantity="one">Löse noch %1$d Bild, um „Schwer“ freizuschalten.</item>
+        <item quantity="other">Löse noch %1$d Bilder, um „Schwer“ freizuschalten.</item>
+    </plurals>
+    <plurals name="hint_missing_coins">
+        <item quantity="one">Für einen Tipp fehlt dir %1$d Münze. Gewinne weitere Spiele, um Münzen zu verdienen.</item>
+        <item quantity="other">Für einen Tipp fehlen dir %1$d Münzen. Gewinne weitere Spiele, um Münzen zu verdienen.</item>
+    </plurals>
+    <string name="tutorial_text">Passende Kanten halten die Teile zusammen</string>
+    <string name="chest">Belohnungstruhe</string>
+    <string name="chest_locked">%1$d/%2$d Bilder · Sammlung komplett = Truhe (+%3$d Münzen)</string>
+    <plurals name="chest_ready">
+        <item quantity="one">Komplett! Tippe auf die Truhe und hol dir %1$d Münze</item>
+        <item quantity="other">Komplett! Tippe auf die Truhe und hol dir %1$d Münzen</item>
+    </plurals>
+    <string name="chest_opened">%1$d/%2$d Bilder · Truhe geöffnet</string>
+    <plurals name="chest_missing">
+        <item quantity="one">Löse noch %1$d Bild, um die Truhe zu öffnen (+%2$d Münzen).</item>
+        <item quantity="other">Löse noch %1$d Bilder, um die Truhe zu öffnen (+%2$d Münzen).</item>
+    </plurals>
+    <plurals name="chest_reward">
+        <item quantity="one">Du hast %1$d Münze erhalten!</item>
+        <item quantity="other">Du hast %1$d Münzen erhalten!</item>
+    </plurals>
+    <string name="chest_done">Die Belohnung dieser Sammlung hast du schon abgeholt.</string>
+    <string name="import_title">Neue Sammlung</string>
+    <string name="import_name">Name der Sammlung</string>
+    <string name="import_name_hint">Zum Beispiel: Meine Katzen</string>
+    <string name="import_url">Webseite</string>
+    <string name="import_url_hint">Leer lassen, um nach dem Namen zu suchen</string>
+    <string name="import_name_missing">Gib einen Namen für die Sammlung ein</string>
+    <string name="import_rights">Importiere nur Bilder, die du verwenden darfst.</string>
+    <string name="import_open">SEITE ÖFFNEN</string>
+    <string name="import_collect">BILDER HOLEN</string>
+    <string name="import_no_pictures">Noch keine Bilder gefunden. Seite laden lassen, nach unten scrollen und erneut versuchen.</string>
+    <string name="import_pick_title">Bilder auswählen</string>
+    <string name="import_selected">%1$d von %2$d ausgewählt</string>
+    <string name="import_all_added">Die Bilder dieser Seite sind schon in der Sammlung.</string>
+    <plurals name="import_full">
+        <item quantity="one">Eine Sammlung fasst höchstens %1$d Bild. Wähle zuerst eins ab.</item>
+        <item quantity="other">Eine Sammlung fasst höchstens %1$d Bilder. Wähle zuerst eins ab.</item>
+    </plurals>
+    <plurals name="import_add">
+        <item quantity="one">%1$d BILD HINZUFÜGEN</item>
+        <item quantity="other">%1$d BILDER HINZUFÜGEN</item>
+    </plurals>
+    <string name="import_progress">Lade %1$d/%2$d</string>
+    <plurals name="import_done">
+        <item quantity="one">%1$d Bild hinzugefügt.</item>
+        <item quantity="other">%1$d Bilder hinzugefügt.</item>
+    </plurals>
+    <string name="import_done_skipped">Hinzugefügt: %1$d. Übersprungen (zu klein oder fehlgeschlagen): %2$d.</string>
+    <string name="import_nothing">Kein Bild war nutzbar: zu klein oder Download fehlgeschlagen.</string>
+    <string name="import_failed">Bilder konnten nicht gespeichert werden. Prüfe den freien Speicher und versuche es erneut.</string>
+    <string name="own_progress">%1$d/%2$d Bilder</string>
+    <string name="delete_collection">Sammlung löschen</string>
+    <string name="delete_question">Diese Sammlung mit Bildern, Sternen und offenen Spielen löschen?</string>
+    <string name="delete">Löschen</string>
+    <string name="difficulty_easy_free">LEICHT  3×4</string>
+    <string name="difficulty_medium_free">MITTEL  4×5</string>
+    <string name="difficulty_hard_free">SCHWER  5×7</string>
+    <string name="import_page_crashed">Diese Seite war zu groß und wurde geschlossen. Versuche eine andere.</string>
+    <string name="set_wallpaper">ALS HINTERGRUND</string>
+    <string name="set_wallpaper_title">Hintergrund setzen für</string>
+    <string name="wallpaper_home">Startbildschirm</string>
+    <string name="wallpaper_lock">Sperrbildschirm</string>
+    <string name="wallpaper_both">Beide</string>
+    <string name="wallpaper_done">Hintergrund gesetzt</string>
+    <string name="wallpaper_failed">Hintergrund konnte nicht gesetzt werden. Der alte bleibt erhalten.</string>
+    <string name="wallpaper_forbidden">Auf diesem Gerät kann der Hintergrund nicht geändert werden.</string>
+    <string name="wallpaper_drag">Ziehe das Bild, um den Ausschnitt zu wählen</string>
+    <string name="wallpaper_preview">Vorschau des Hintergrunds</string>
+    <string name="crop_back">Rahmen zurück verschieben</string>
+    <string name="crop_forward">Rahmen vor verschieben</string>
+    <string name="replay">NOCHMAL SPIELEN</string>
+    <string name="lock_covered_title">Dein Sperrbildschirm ist überdeckt</string>
+    <string name="lock_covered_text">Das Bild wurde gesetzt, aber das Hintergrundkarussell deines Handys zeigt eigene Bilder auf dem Sperrbildschirm. Schalte es in den Einstellungen aus und setze den Hintergrund erneut.</string>
+    <string name="open_settings">Einstellungen öffnen</string>
+    <string name="filter_fit">Nutzbar</string>
+    <string name="filter_all">Alle</string>
+    <string name="filter_empty">Keine Bilder in dieser Größe</string>
+    <string name="import_measuring">Messe %1$d/%2$d</string>
+    <string name="import_picture_size">Bild %1$d, %2$s</string>
+    <string name="import_too_small">Dieses Bild ist zu klein für ein Puzzle (unter 500 px).</string>
+    <string name="filter_unmeasured">Bildgrößen konnten nicht gemessen werden. Sieh unter „Alle“ nach.</string>
+    <string name="browser_hint">Adresse oder Suchbegriff</string>
+    <string name="browser_back">Vorherige Seite</string>
+    <string name="browser_forward">Nächste Seite</string>
+    <string name="browser_reload">Neu laden</string>
+    <string name="browser_stop">Laden abbrechen</string>
+    <string name="browser_https_only">Nur https-Seiten können geöffnet werden.</string>
+    <string name="import_open_result">Öffne eine Webseite aus den Ergebnissen und hole dann ihre Bilder.</string>
+    <string name="ad_label">Anzeige</string>
+    <string name="ad_reward_text">Sieh dir eine kurze Werbung an und erhalte Münzen für Tipps.</string>
+    <string name="ad_watch">Werbung ansehen</string>
+    <string name="ad_skip">Überspringen</string>
+    <plurals name="ad_rewarded">
+        <item quantity="one">Du hast %1$d Münze erhalten</item>
+        <item quantity="other">Du hast %1$d Münzen erhalten</item>
+    </plurals>
+    <string name="double_coins">MÜNZEN VERDOPPELN</string>
+    <plurals name="double_coins_text">
+        <item quantity="one">Sieh dir eine kurze Werbung an und erhalte %1$d Münze extra.</item>
+        <item quantity="other">Sieh dir eine kurze Werbung an und erhalte %1$d Münzen extra.</item>
+    </plurals>
+    <string name="privacy">Datenschutz</string>
+    <plurals name="ad_watch_for_coins">
+        <item quantity="one">Werbung ansehen: +%1$d Münze</item>
+        <item quantity="other">Werbung ansehen: +%1$d Münzen</item>
+    </plurals>
+    <string name="ad_loading">Werbung wird geladen…</string>
+    <string name="ad_unavailable">Die Werbung ist noch nicht bereit. Versuche es später.</string>
+    <plurals name="hint_missing_title">
+        <item quantity="one">Dir fehlt noch %1$d Münze</item>
+        <item quantity="other">Dir fehlen noch %1$d Münzen</item>
+    </plurals>
+    <plurals name="moves_count">
+        <item quantity="one">%1$d Zug</item>
+        <item quantity="other">%1$d Züge</item>
+    </plurals>
+</resources>

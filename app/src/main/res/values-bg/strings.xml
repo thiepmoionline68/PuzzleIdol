@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Назад</string>
+    <string name="coins">Монети</string>
+    <plurals name="streak_days">
+        <item quantity="one">%1$d ден</item>
+        <item quantity="other">%1$d дни</item>
+    </plurals>
+    <string name="locked">Заключено</string>
+    <string name="stars_format">%1$d/3 звезди</string>
+    <string name="tutorial_title">Плъзнете, за да размените!</string>
+    <string name="try_now">ОПИТАЙ</string>
+    <string name="home_title">Начало</string>
+    <string name="play">ИГРАЙ</string>
+    <string name="load_error">Данните не се заредиха</string>
+    <string name="collections">Колекции</string>
+    <string name="daily_picture">Картина на деня</string>
+    <string name="album">Албум</string>
+    <string name="streak">Дневна серия</string>
+    <string name="choose_difficulty">Изберете трудност</string>
+    <string name="difficulty_easy">ЛЕСНО  3×4   +10 монети</string>
+    <string name="difficulty_medium">СРЕДНО  4×5   +20 монети</string>
+    <string name="difficulty_hard">ТРУДНО  5×7   +35 монети</string>
+    <string name="difficulty_hard_locked">ТРУДНО  5×7  (наредете 5)</string>
+    <string name="star_rule">Всяко завършено ниво носи 1 звезда</string>
+    <string name="puzzle_board">Поле на пъзела</string>
+    <string name="image_error">Картината не се зареди. Проверете връзката и опитайте пак.</string>
+    <string name="retry">Опитай пак</string>
+    <string name="great">СТРАХОТНО!</string>
+    <string name="next_picture">СЛЕДВАЩА КАРТИНА</string>
+    <string name="your_album">Вашият албум</string>
+    <string name="close">Затвори</string>
+    <string name="play_bonus">ИГРАЙ  +30 монети</string>
+    <string name="tap_to_unlock">Докоснете за отключване</string>
+    <string name="unlock">Отключи</string>
+    <string name="cancel">Отказ</string>
+    <plurals name="unlock_question">
+        <item quantity="one">Да отключа колекцията за %1$d монета?</item>
+        <item quantity="other">Да отключа колекцията за %1$d монети?</item>
+    </plurals>
+    <plurals name="unlock_missing">
+        <item quantity="one">Не ви достига %1$d монета.</item>
+        <item quantity="other">Не ви достигат %1$d монети.</item>
+    </plurals>
+    <string name="moves_format">Ходове: %1$d</string>
+    <string name="show_preview">ОБРАЗЕЦ</string>
+    <string name="close_preview">Образец, докоснете за затваряне</string>
+    <string name="hint">ПОДСКАЗКА  30 монети</string>
+    <plurals name="earned_coins">
+        <item quantity="one">+%1$d монета</item>
+        <item quantity="other">+%1$d монети</item>
+    </plurals>
+    <string name="back_to_collection">КЪМ КОЛЕКЦИЯТА</string>
+    <string name="back_home">КЪМ НАЧАЛОТО</string>
+    <string name="difficulty_easy_done">ЛЕСНО  3×4   ✓</string>
+    <string name="difficulty_medium_done">СРЕДНО  4×5   ✓</string>
+    <string name="difficulty_hard_done">ТРУДНО  5×7   ✓</string>
+    <string name="view_album">ВИЖ АЛБУМА</string>
+    <plurals name="album_no_badge">
+        <item quantity="one">%1$d наредена картина · още няма значки</item>
+        <item quantity="other">%1$d наредени картини · още няма значки</item>
+    </plurals>
+    <string name="album_summary">Наредени: %1$d · Значки: %2$d</string>
+    <string name="album_empty">Още няма картини. Наредете една и тя ще се появи тук.</string>
+    <string name="badge_earned">Значка „%1$s“, получена</string>
+    <string name="badge_locked">Значка „%1$s“, още не е получена, %2$d от %3$d</string>
+    <plurals name="streak_title">
+        <item quantity="one">Серия от %1$d ден!</item>
+        <item quantity="other">Серия от %1$d дни!</item>
+    </plurals>
+    <string name="streak_none">Започнете серия</string>
+    <string name="streak_hint_start">Печелете по една игра на ден за монети.</string>
+    <string name="streak_hint_keep">Спечелете днес, за да запазите серията.</string>
+    <string name="streak_hint_tomorrow">Върнете се утре за още.</string>
+    <string name="day_number">Ден %1$d</string>
+    <string name="day_claimed">✓ Ден %1$d</string>
+    <plurals name="claim">
+        <item quantity="one">ВЗЕМИ %1$d МОНЕТА</item>
+        <item quantity="other">ВЗЕМИ %1$d МОНЕТИ</item>
+    </plurals>
+    <string name="close_caps">ЗАТВОРИ</string>
+    <plurals name="hard_locked_hint">
+        <item quantity="one">Наредете още %1$d картина, за да отключите „Трудно“.</item>
+        <item quantity="other">Наредете още %1$d картини, за да отключите „Трудно“.</item>
+    </plurals>
+    <plurals name="hint_missing_coins">
+        <item quantity="one">Не ви достига %1$d монета за подсказка. Печелете игри за още монети.</item>
+        <item quantity="other">Не ви достигат %1$d монети за подсказка. Печелете игри за още монети.</item>
+    </plurals>
+    <string name="tutorial_text">Съвпадащите краища свързват парчетата</string>
+    <string name="chest">Сандък с награда</string>
+    <string name="chest_locked">%1$d/%2$d картини · съберете всички за сандък (+%3$d монети)</string>
+    <plurals name="chest_ready">
+        <item quantity="one">Колекцията е пълна! Докоснете сандъка за %1$d монета</item>
+        <item quantity="other">Колекцията е пълна! Докоснете сандъка за %1$d монети</item>
+    </plurals>
+    <string name="chest_opened">%1$d/%2$d картини · сандъкът е отворен</string>
+    <plurals name="chest_missing">
+        <item quantity="one">Наредете още %1$d картина, за да отворите сандъка (+%2$d монети).</item>
+        <item quantity="other">Наредете още %1$d картини, за да отворите сандъка (+%2$d монети).</item>
+    </plurals>
+    <plurals name="chest_reward">
+        <item quantity="one">Получихте %1$d монета!</item>
+        <item quantity="other">Получихте %1$d монети!</item>
+    </plurals>
+    <string name="chest_done">Вече взехте наградата за тази колекция.</string>
+    <string name="import_title">Нова колекция</string>
+    <string name="import_name">Име на колекцията</string>
+    <string name="import_name_hint">Например: Моите котки</string>
+    <string name="import_url">Уебсайт</string>
+    <string name="import_url_hint">Оставете празно за търсене по име</string>
+    <string name="import_name_missing">Въведете име на колекцията</string>
+    <string name="import_rights">Добавяйте само картини, които имате право да ползвате.</string>
+    <string name="import_open">ОТВОРИ СТРАНИЦАТА</string>
+    <string name="import_collect">ВЗЕМИ КАРТИНИТЕ</string>
+    <string name="import_no_pictures">Още няма картини. Изчакайте страницата, превъртете надолу и опитайте пак.</string>
+    <string name="import_pick_title">Изберете картини</string>
+    <string name="import_selected">Избрани %1$d от %2$d</string>
+    <string name="import_all_added">Картините от тази страница вече са в колекцията.</string>
+    <plurals name="import_full">
+        <item quantity="one">Колекцията побира до %1$d картина. Първо махнете една.</item>
+        <item quantity="other">Колекцията побира до %1$d картини. Първо махнете една.</item>
+    </plurals>
+    <plurals name="import_add">
+        <item quantity="one">ДОБАВИ %1$d КАРТИНА</item>
+        <item quantity="other">ДОБАВИ %1$d КАРТИНИ</item>
+    </plurals>
+    <string name="import_progress">Изтегляне %1$d/%2$d</string>
+    <plurals name="import_done">
+        <item quantity="one">Добавена е %1$d картина.</item>
+        <item quantity="other">Добавени са %1$d картини.</item>
+    </plurals>
+    <string name="import_done_skipped">Добавени: %1$d. Пропуснати (твърде малки или с грешка): %2$d.</string>
+    <string name="import_nothing">Никоя картина не става: твърде малки са или не се изтеглиха.</string>
+    <string name="import_failed">Картините не се записаха. Проверете свободното място и опитайте пак.</string>
+    <string name="own_progress">%1$d/%2$d картини</string>
+    <string name="delete_collection">Изтрий колекцията</string>
+    <string name="delete_question">Да изтрия колекцията с картините, звездите и незавършените игри?</string>
+    <string name="delete">Изтрий</string>
+    <string name="difficulty_easy_free">ЛЕСНО  3×4</string>
+    <string name="difficulty_medium_free">СРЕДНО  4×5</string>
+    <string name="difficulty_hard_free">ТРУДНО  5×7</string>
+    <string name="import_page_crashed">Страницата беше твърде тежка и се затвори. Опитайте друга.</string>
+    <string name="set_wallpaper">ЗАДАЙ КАТО ТАПЕТ</string>
+    <string name="set_wallpaper_title">Задай тапет на</string>
+    <string name="wallpaper_home">Начален екран</string>
+    <string name="wallpaper_lock">Заключен екран</string>
+    <string name="wallpaper_both">И двата</string>
+    <string name="wallpaper_done">Тапетът е зададен</string>
+    <string name="wallpaper_failed">Тапетът не можа да се зададе. Старият е запазен.</string>
+    <string name="wallpaper_forbidden">Това устройство не позволява смяна на тапета.</string>
+    <string name="wallpaper_drag">Плъзнете картината, за да изберете частта</string>
+    <string name="wallpaper_preview">Преглед на тапета</string>
+    <string name="crop_back">Премести рамката назад</string>
+    <string name="crop_forward">Премести рамката напред</string>
+    <string name="replay">ИГРАЙ ПАК</string>
+    <string name="lock_covered_title">Заключеният екран е покрит</string>
+    <string name="lock_covered_text">Картината е зададена, но въртележката с тапети на телефона показва свои изображения на заключения екран. Изключете я от настройките и задайте тапета отново.</string>
+    <string name="open_settings">Отвори настройките</string>
+    <string name="filter_fit">Годни</string>
+    <string name="filter_all">Всички</string>
+    <string name="filter_empty">Няма картини с този размер</string>
+    <string name="import_measuring">Измерване %1$d/%2$d</string>
+    <string name="import_picture_size">Картина %1$d, %2$s</string>
+    <string name="import_too_small">Картината е твърде малка за пъзел (под 500 px).</string>
+    <string name="filter_unmeasured">Картините не можаха да се измерят. Вижте ги във „Всички“.</string>
+    <string name="browser_hint">Адрес или думи за търсене</string>
+    <string name="browser_back">Предишна страница</string>
+    <string name="browser_forward">Следваща страница</string>
+    <string name="browser_reload">Презареди</string>
+    <string name="browser_stop">Спри зареждането</string>
+    <string name="browser_https_only">Отварят се само https страници.</string>
+    <string name="import_open_result">Отворете страница от резултатите и после вземете картините.</string>
+    <string name="ad_label">Реклама</string>
+    <string name="ad_reward_text">Гледайте кратка реклама за монети за подсказки.</string>
+    <string name="ad_watch">Гледай реклама</string>
+    <string name="ad_skip">Пропусни</string>
+    <plurals name="ad_rewarded">
+        <item quantity="one">Получихте %1$d монета</item>
+        <item quantity="other">Получихте %1$d монети</item>
+    </plurals>
+    <string name="double_coins">УДВОИ МОНЕТИТЕ</string>
+    <plurals name="double_coins_text">
+        <item quantity="one">Гледайте кратка реклама за още %1$d монета.</item>
+        <item quantity="other">Гледайте кратка реклама за още %1$d монети.</item>
+    </plurals>
+    <string name="privacy">Поверителност</string>
+    <plurals name="ad_watch_for_coins">
+        <item quantity="one">Реклама: +%1$d монета</item>
+        <item quantity="other">Реклама: +%1$d монети</item>
+    </plurals>
+    <string name="ad_loading">Зареждане на реклама…</string>
+    <string name="ad_unavailable">Рекламата още не е готова. Опитайте по-късно.</string>
+    <plurals name="hint_missing_title">
+        <item quantity="one">Не ви достига %1$d монета</item>
+        <item quantity="other">Не ви достигат %1$d монети</item>
+    </plurals>
+    <plurals name="moves_count">
+        <item quantity="one">%1$d ход</item>
+        <item quantity="other">%1$d хода</item>
+    </plurals>
+</resources>

@@ -3,6 +3,8 @@ package com.ls.entertainment.puzzleidol.data.catalog
 import kotlinx.coroutines.flow.combine
 import com.ls.entertainment.puzzleidol.data.custom.CustomCollectionRepository
 import com.ls.entertainment.puzzleidol.data.model.Catalog
+import com.ls.entertainment.puzzleidol.data.model.localized
+import java.util.Locale
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.CancellationException
@@ -31,7 +33,9 @@ class DefaultCatalogRepository @Inject constructor(
         .filterNotNull()
 
     override val catalog: Flow<Catalog> = combine(published, custom.collections) { base, own ->
-        base.copy(collections = base.collections + own)
+        // Looked up on every emission: the language can change while the process lives.
+        val shown = base.localized(Locale.getDefault().language)
+        shown.copy(collections = shown.collections + own)
     }
 
     override suspend fun refresh() {

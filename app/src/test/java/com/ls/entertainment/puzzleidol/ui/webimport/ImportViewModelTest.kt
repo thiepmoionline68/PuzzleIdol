@@ -58,20 +58,20 @@ class ImportViewModelTest {
 
     @Test
     fun selectsUpToTheRoomLeft_skippingWhatIsAlreadyThere() = runTest {
-        own.sources = (0..27).map { "https://x/$it" }.toSet()
-        val state = viewModel(40).uiState.first { it.urls.isNotEmpty() }
+        own.sources = (0..27).map { "https://x/$it" }.toSet() // already in the collection
+        val state = viewModel(MAX_PICTURES + 10).uiState.first { it.urls.isNotEmpty() }
         assertEquals("https://x/28", state.urls.first())
         assertEquals(MAX_PICTURES - 28, state.selected.size)
     }
 
     @Test
     fun cannotSelectMoreThanTheRoom_butCanSwap() = runTest {
-        val viewModel = viewModel(32)
-        assertFalse(viewModel.toggle("https://x/31"))
+        val viewModel = viewModel(MAX_PICTURES + 2)
+        assertFalse(viewModel.toggle("https://x/${MAX_PICTURES + 1}"))
         viewModel.toggle("https://x/0")
-        viewModel.toggle("https://x/31")
+        viewModel.toggle("https://x/${MAX_PICTURES + 1}")
         assertEquals(MAX_PICTURES, viewModel.uiState.value.selected.size)
-        assertEquals(true, "https://x/31" in viewModel.uiState.value.selected)
+        assertEquals(true, "https://x/${MAX_PICTURES + 1}" in viewModel.uiState.value.selected)
     }
 
     @Test
@@ -115,10 +115,10 @@ class ImportViewModelTest {
 
     @Test
     fun hiddenPictures_giveTheirPlaceToTheNextOnes() = runTest {
-        val names = Array(32) { if (it == 0) "100x100" else "p$it" }
+        val names = Array(MAX_PICTURES + 2) { if (it == 0) "100x100" else "p$it" }
         val state = viewModel(*names).uiState.value
-        assertEquals(30, state.selected.size)
-        assertEquals(true, "https://x/p30" in state.selected)
+        assertEquals(MAX_PICTURES, state.selected.size)
+        assertEquals(true, "https://x/p$MAX_PICTURES" in state.selected)
     }
 
     @Test

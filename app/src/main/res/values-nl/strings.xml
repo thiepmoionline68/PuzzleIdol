@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Terug</string>
+    <string name="coins">Munten</string>
+    <plurals name="streak_days">
+        <item quantity="one">%1$d dag</item>
+        <item quantity="other">%1$d dagen</item>
+    </plurals>
+    <string name="locked">Vergrendeld</string>
+    <string name="stars_format">%1$d/3 sterren</string>
+    <string name="tutorial_title">Sleep om te wisselen!</string>
+    <string name="try_now">PROBEER NU</string>
+    <string name="home_title">Home</string>
+    <string name="play">SPELEN</string>
+    <string name="load_error">Gegevens laden mislukt</string>
+    <string name="collections">Verzamelingen</string>
+    <string name="daily_picture">Plaatje van de dag</string>
+    <string name="album">Album</string>
+    <string name="streak">Dagreeks</string>
+    <string name="choose_difficulty">Kies een niveau</string>
+    <string name="difficulty_easy">MAKKELIJK  3×4   +10 munten</string>
+    <string name="difficulty_medium">GEMIDDELD  4×5   +20 munten</string>
+    <string name="difficulty_hard">MOEILIJK  5×7   +35 munten</string>
+    <string name="difficulty_hard_locked">MOEILIJK  5×7  (eerst 5 af)</string>
+    <string name="star_rule">Elk voltooid niveau levert 1 ster op</string>
+    <string name="puzzle_board">Puzzelbord</string>
+    <string name="image_error">Plaatje laden mislukt. Controleer je verbinding en probeer opnieuw.</string>
+    <string name="retry">Opnieuw proberen</string>
+    <string name="great">GEWELDIG!</string>
+    <string name="next_picture">VOLGEND PLAATJE</string>
+    <string name="your_album">Jouw album</string>
+    <string name="close">Sluiten</string>
+    <string name="play_bonus">SPELEN  +30 munten</string>
+    <string name="tap_to_unlock">Tik om te ontgrendelen</string>
+    <string name="unlock">Ontgrendelen</string>
+    <string name="cancel">Annuleren</string>
+    <plurals name="unlock_question">
+        <item quantity="one">Deze verzameling ontgrendelen voor %1$d munt?</item>
+        <item quantity="other">Deze verzameling ontgrendelen voor %1$d munten?</item>
+    </plurals>
+    <plurals name="unlock_missing">
+        <item quantity="one">Je komt %1$d munt tekort.</item>
+        <item quantity="other">Je komt %1$d munten tekort.</item>
+    </plurals>
+    <string name="moves_format">Zetten: %1$d</string>
+    <string name="show_preview">VOORBEELD</string>
+    <string name="close_preview">Voorbeeld, tik om te sluiten</string>
+    <string name="hint">TIP  30 munten</string>
+    <plurals name="earned_coins">
+        <item quantity="one">+%1$d munt</item>
+        <item quantity="other">+%1$d munten</item>
+    </plurals>
+    <string name="back_to_collection">NAAR VERZAMELING</string>
+    <string name="back_home">NAAR HOME</string>
+    <string name="difficulty_easy_done">MAKKELIJK  3×4   ✓</string>
+    <string name="difficulty_medium_done">GEMIDDELD  4×5   ✓</string>
+    <string name="difficulty_hard_done">MOEILIJK  5×7   ✓</string>
+    <string name="view_album">ALBUM BEKIJKEN</string>
+    <plurals name="album_no_badge">
+        <item quantity="one">%1$d plaatje gelegd · nog geen badges</item>
+        <item quantity="other">%1$d plaatjes gelegd · nog geen badges</item>
+    </plurals>
+    <string name="album_summary">Gelegd: %1$d · Badges: %2$d</string>
+    <string name="album_empty">Nog geen plaatjes. Leg er een om hem hier te zien.</string>
+    <string name="badge_earned">Badge %1$s, behaald</string>
+    <string name="badge_locked">Badge %1$s, nog niet behaald, %2$d van %3$d</string>
+    <plurals name="streak_title">
+        <item quantity="one">%1$d dag op rij!</item>
+        <item quantity="other">%1$d dagen op rij!</item>
+    </plurals>
+    <string name="streak_none">Begin je reeks</string>
+    <string name="streak_hint_start">Win elke dag een potje en verdien munten.</string>
+    <string name="streak_hint_keep">Win vandaag een potje om je reeks te behouden.</string>
+    <string name="streak_hint_tomorrow">Kom morgen terug voor meer.</string>
+    <string name="day_number">Dag %1$d</string>
+    <string name="day_claimed">✓ Dag %1$d</string>
+    <plurals name="claim">
+        <item quantity="one">CLAIM %1$d MUNT</item>
+        <item quantity="other">CLAIM %1$d MUNTEN</item>
+    </plurals>
+    <string name="close_caps">SLUITEN</string>
+    <plurals name="hard_locked_hint">
+        <item quantity="one">Leg nog %1$d plaatje om Moeilijk te ontgrendelen.</item>
+        <item quantity="other">Leg nog %1$d plaatjes om Moeilijk te ontgrendelen.</item>
+    </plurals>
+    <plurals name="hint_missing_coins">
+        <item quantity="one">Je komt %1$d munt tekort voor een tip. Win meer potjes om munten te verdienen.</item>
+        <item quantity="other">Je komt %1$d munten tekort voor een tip. Win meer potjes om munten te verdienen.</item>
+    </plurals>
+    <string name="tutorial_text">Passende randen klikken aan elkaar</string>
+    <string name="chest">Beloningskist</string>
+    <string name="chest_locked">%1$d/%2$d plaatjes · maak de set af voor een kist (+%3$d munten)</string>
+    <plurals name="chest_ready">
+        <item quantity="one">Set compleet! Tik op de kist voor %1$d munt</item>
+        <item quantity="other">Set compleet! Tik op de kist voor %1$d munten</item>
+    </plurals>
+    <string name="chest_opened">%1$d/%2$d plaatjes · kist geopend</string>
+    <plurals name="chest_missing">
+        <item quantity="one">Leg nog %1$d plaatje om de kist te openen (+%2$d munten).</item>
+        <item quantity="other">Leg nog %1$d plaatjes om de kist te openen (+%2$d munten).</item>
+    </plurals>
+    <plurals name="chest_reward">
+        <item quantity="one">Je krijgt %1$d munt!</item>
+        <item quantity="other">Je krijgt %1$d munten!</item>
+    </plurals>
+    <string name="chest_done">Je hebt de beloning van deze set al gehaald.</string>
+    <string name="import_title">Nieuwe verzameling</string>
+    <string name="import_name">Naam van de verzameling</string>
+    <string name="import_name_hint">Bijvoorbeeld: Mijn katten</string>
+    <string name="import_url">Website</string>
+    <string name="import_url_hint">Laat leeg om op naam te zoeken</string>
+    <string name="import_name_missing">Geef de verzameling een naam</string>
+    <string name="import_rights">Importeer alleen plaatjes die je mag gebruiken.</string>
+    <string name="import_open">PAGINA OPENEN</string>
+    <string name="import_collect">PLAATJES OPHALEN</string>
+    <string name="import_no_pictures">Nog geen plaatjes gevonden. Laat de pagina laden, scrol omlaag en probeer opnieuw.</string>
+    <string name="import_pick_title">Plaatjes kiezen</string>
+    <string name="import_selected">%1$d van %2$d gekozen</string>
+    <string name="import_all_added">De plaatjes op deze pagina zitten al in de verzameling.</string>
+    <plurals name="import_full">
+        <item quantity="one">Een verzameling bevat maximaal %1$d plaatje. Deselecteer er eerst een.</item>
+        <item quantity="other">Een verzameling bevat maximaal %1$d plaatjes. Deselecteer er eerst een.</item>
+    </plurals>
+    <plurals name="import_add">
+        <item quantity="one">%1$d PLAATJE TOEVOEGEN</item>
+        <item quantity="other">%1$d PLAATJES TOEVOEGEN</item>
+    </plurals>
+    <string name="import_progress">Downloaden %1$d/%2$d</string>
+    <plurals name="import_done">
+        <item quantity="one">%1$d plaatje toegevoegd.</item>
+        <item quantity="other">%1$d plaatjes toegevoegd.</item>
+    </plurals>
+    <string name="import_done_skipped">Toegevoegd: %1$d. Overgeslagen (te klein of mislukt): %2$d.</string>
+    <string name="import_nothing">Geen enkel plaatje was bruikbaar: te klein of download mislukt.</string>
+    <string name="import_failed">Plaatjes opslaan mislukt. Controleer je vrije ruimte en probeer opnieuw.</string>
+    <string name="own_progress">%1$d/%2$d plaatjes</string>
+    <string name="delete_collection">Verzameling verwijderen</string>
+    <string name="delete_question">Deze verzameling met plaatjes, sterren en lopende potjes verwijderen?</string>
+    <string name="delete">Verwijderen</string>
+    <string name="difficulty_easy_free">MAKKELIJK  3×4</string>
+    <string name="difficulty_medium_free">GEMIDDELD  4×5</string>
+    <string name="difficulty_hard_free">MOEILIJK  5×7</string>
+    <string name="import_page_crashed">Deze pagina was te zwaar en is gesloten. Probeer een andere.</string>
+    <string name="set_wallpaper">ALS ACHTERGROND</string>
+    <string name="set_wallpaper_title">Achtergrond instellen voor</string>
+    <string name="wallpaper_home">Startscherm</string>
+    <string name="wallpaper_lock">Vergrendelscherm</string>
+    <string name="wallpaper_both">Beide</string>
+    <string name="wallpaper_done">Achtergrond ingesteld</string>
+    <string name="wallpaper_failed">Achtergrond instellen mislukt. De oude is behouden.</string>
+    <string name="wallpaper_forbidden">Op dit apparaat kan de achtergrond niet worden gewijzigd.</string>
+    <string name="wallpaper_drag">Sleep het plaatje om te kiezen wat je wilt houden</string>
+    <string name="wallpaper_preview">Voorbeeld van de achtergrond</string>
+    <string name="crop_back">Kader terug verplaatsen</string>
+    <string name="crop_forward">Kader vooruit verplaatsen</string>
+    <string name="replay">NOG EENS SPELEN</string>
+    <string name="lock_covered_title">Je vergrendelscherm is afgedekt</string>
+    <string name="lock_covered_text">Het plaatje is ingesteld, maar de achtergrondcarrousel van je telefoon toont eigen beelden op het vergrendelscherm. Zet die uit in Instellingen en stel de achtergrond opnieuw in.</string>
+    <string name="open_settings">Instellingen openen</string>
+    <string name="filter_fit">Bruikbaar</string>
+    <string name="filter_all">Alle</string>
+    <string name="filter_empty">Geen plaatjes van dit formaat</string>
+    <string name="import_measuring">Meten %1$d/%2$d</string>
+    <string name="import_picture_size">Plaatje %1$d, %2$s</string>
+    <string name="import_too_small">Dit plaatje is te klein voor een puzzel (onder 500 px).</string>
+    <string name="filter_unmeasured">Plaatjes konden niet worden gemeten. Kijk bij Alle.</string>
+    <string name="browser_hint">Adres of zoekwoorden</string>
+    <string name="browser_back">Vorige pagina</string>
+    <string name="browser_forward">Volgende pagina</string>
+    <string name="browser_reload">Vernieuwen</string>
+    <string name="browser_stop">Laden stoppen</string>
+    <string name="browser_https_only">Alleen https-pagina’s kunnen worden geopend.</string>
+    <string name="import_open_result">Open een pagina uit de resultaten en haal dan de plaatjes op.</string>
+    <string name="ad_label">Advertentie</string>
+    <string name="ad_reward_text">Bekijk een korte advertentie en verdien munten voor tips.</string>
+    <string name="ad_watch">Advertentie kijken</string>
+    <string name="ad_skip">Overslaan</string>
+    <plurals name="ad_rewarded">
+        <item quantity="one">Je kreeg %1$d munt</item>
+        <item quantity="other">Je kreeg %1$d munten</item>
+    </plurals>
+    <string name="double_coins">VERDUBBEL MUNTEN</string>
+    <plurals name="double_coins_text">
+        <item quantity="one">Bekijk een korte advertentie voor %1$d extra munt.</item>
+        <item quantity="other">Bekijk een korte advertentie voor %1$d extra munten.</item>
+    </plurals>
+    <string name="privacy">Privacy</string>
+    <plurals name="ad_watch_for_coins">
+        <item quantity="one">Advertentie: +%1$d munt</item>
+        <item quantity="other">Advertentie: +%1$d munten</item>
+    </plurals>
+    <string name="ad_loading">Advertentie laden…</string>
+    <string name="ad_unavailable">De advertentie is nog niet klaar. Probeer het later.</string>
+    <plurals name="hint_missing_title">
+        <item quantity="one">Je komt %1$d munt tekort</item>
+        <item quantity="other">Je komt %1$d munten tekort</item>
+    </plurals>
+    <plurals name="moves_count">
+        <item quantity="one">%1$d zet</item>
+        <item quantity="other">%1$d zetten</item>
+    </plurals>
+</resources>

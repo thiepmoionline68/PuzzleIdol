@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Назад</string>
+    <string name="coins">Монеты</string>
+    <plurals name="streak_days">
+        <item quantity="one">%1$d день</item>
+        <item quantity="few">%1$d дня</item>
+        <item quantity="many">%1$d дней</item>
+        <item quantity="other">%1$d дня</item>
+    </plurals>
+    <string name="locked">Закрыто</string>
+    <string name="stars_format">%1$d/3 звёзд</string>
+    <string name="tutorial_title">Перетащите, чтобы поменять!</string>
+    <string name="try_now">ПОПРОБОВАТЬ</string>
+    <string name="home_title">Главная</string>
+    <string name="play">ИГРАТЬ</string>
+    <string name="load_error">Не удалось загрузить данные</string>
+    <string name="collections">Коллекции</string>
+    <string name="daily_picture">Картинка дня</string>
+    <string name="album">Альбом</string>
+    <string name="streak">Серия дней</string>
+    <string name="choose_difficulty">Выберите сложность</string>
+    <string name="difficulty_easy">ЛЕГКО  3×4   +10 монет</string>
+    <string name="difficulty_medium">СРЕДНЕ  4×5   +20 монет</string>
+    <string name="difficulty_hard">СЛОЖНО  5×7   +35 монет</string>
+    <string name="difficulty_hard_locked">СЛОЖНО  5×7  (соберите 5)</string>
+    <string name="star_rule">За каждый пройденный уровень — 1 звезда</string>
+    <string name="puzzle_board">Поле пазла</string>
+    <string name="image_error">Не удалось загрузить картинку. Проверьте сеть и повторите.</string>
+    <string name="retry">Повторить</string>
+    <string name="great">ОТЛИЧНО!</string>
+    <string name="next_picture">СЛЕДУЮЩАЯ КАРТИНКА</string>
+    <string name="your_album">Ваш альбом</string>
+    <string name="close">Закрыть</string>
+    <string name="play_bonus">ИГРАТЬ  +30 монет</string>
+    <string name="tap_to_unlock">Нажмите, чтобы открыть</string>
+    <string name="unlock">Открыть</string>
+    <string name="cancel">Отмена</string>
+    <plurals name="unlock_question">
+        <item quantity="one">Открыть эту коллекцию за %1$d монету?</item>
+        <item quantity="few">Открыть эту коллекцию за %1$d монеты?</item>
+        <item quantity="many">Открыть эту коллекцию за %1$d монет?</item>
+        <item quantity="other">Открыть эту коллекцию за %1$d монеты?</item>
+    </plurals>
+    <plurals name="unlock_missing">
+        <item quantity="one">Не хватает %1$d монеты.</item>
+        <item quantity="few">Не хватает %1$d монет.</item>
+        <item quantity="many">Не хватает %1$d монет.</item>
+        <item quantity="other">Не хватает %1$d монеты.</item>
+    </plurals>
+    <string name="moves_format">Ходы: %1$d</string>
+    <string name="show_preview">ОБРАЗЕЦ</string>
+    <string name="close_preview">Образец, нажмите, чтобы закрыть</string>
+    <string name="hint">ПОДСКАЗКА  30 монет</string>
+    <plurals name="earned_coins">
+        <item quantity="one">+%1$d монета</item>
+        <item quantity="few">+%1$d монеты</item>
+        <item quantity="many">+%1$d монет</item>
+        <item quantity="other">+%1$d монеты</item>
+    </plurals>
+    <string name="back_to_collection">К КОЛЛЕКЦИИ</string>
+    <string name="back_home">НА ГЛАВНУЮ</string>
+    <string name="difficulty_easy_done">ЛЕГКО  3×4   ✓</string>
+    <string name="difficulty_medium_done">СРЕДНЕ  4×5   ✓</string>
+    <string name="difficulty_hard_done">СЛОЖНО  5×7   ✓</string>
+    <string name="view_album">СМОТРЕТЬ АЛЬБОМ</string>
+    <plurals name="album_no_badge">
+        <item quantity="one">Собрана %1$d картинка · значков пока нет</item>
+        <item quantity="few">Собрано %1$d картинки · значков пока нет</item>
+        <item quantity="many">Собрано %1$d картинок · значков пока нет</item>
+        <item quantity="other">Собрано %1$d картинки · значков пока нет</item>
+    </plurals>
+    <string name="album_summary">Собрано: %1$d · Значки: %2$d</string>
+    <string name="album_empty">Пока нет картинок. Соберите одну, и она появится здесь.</string>
+    <string name="badge_earned">Значок «%1$s», получен</string>
+    <string name="badge_locked">Значок «%1$s», ещё не получен, %2$d из %3$d</string>
+    <plurals name="streak_title">
+        <item quantity="one">Серия: %1$d день!</item>
+        <item quantity="few">Серия: %1$d дня!</item>
+        <item quantity="many">Серия: %1$d дней!</item>
+        <item quantity="other">Серия: %1$d дня!</item>
+    </plurals>
+    <string name="streak_none">Начните серию</string>
+    <string name="streak_hint_start">Выигрывайте по игре в день и получайте монеты.</string>
+    <string name="streak_hint_keep">Выиграйте сегодня, чтобы сохранить серию.</string>
+    <string name="streak_hint_tomorrow">Возвращайтесь завтра за новой наградой.</string>
+    <string name="day_number">День %1$d</string>
+    <string name="day_claimed">✓ День %1$d</string>
+    <plurals name="claim">
+        <item quantity="one">ЗАБРАТЬ %1$d МОНЕТУ</item>
+        <item quantity="few">ЗАБРАТЬ %1$d МОНЕТЫ</item>
+        <item quantity="many">ЗАБРАТЬ %1$d МОНЕТ</item>
+        <item quantity="other">ЗАБРАТЬ %1$d МОНЕТЫ</item>
+    </plurals>
+    <string name="close_caps">ЗАКРЫТЬ</string>
+    <plurals name="hard_locked_hint">
+        <item quantity="one">Соберите ещё %1$d картинку, чтобы открыть «Сложно».</item>
+        <item quantity="few">Соберите ещё %1$d картинки, чтобы открыть «Сложно».</item>
+        <item quantity="many">Соберите ещё %1$d картинок, чтобы открыть «Сложно».</item>
+        <item quantity="other">Соберите ещё %1$d картинки, чтобы открыть «Сложно».</item>
+    </plurals>
+    <plurals name="hint_missing_coins">
+        <item quantity="one">Для подсказки не хватает %1$d монеты. Выигрывайте, чтобы заработать монеты.</item>
+        <item quantity="few">Для подсказки не хватает %1$d монет. Выигрывайте, чтобы заработать монеты.</item>
+        <item quantity="many">Для подсказки не хватает %1$d монет. Выигрывайте, чтобы заработать монеты.</item>
+        <item quantity="other">Для подсказки не хватает %1$d монеты. Выигрывайте, чтобы заработать монеты.</item>
+    </plurals>
+    <string name="tutorial_text">Подходящие края соединяют кусочки</string>
+    <string name="chest">Сундук с наградой</string>
+    <string name="chest_locked">%1$d/%2$d картинок · соберите всю коллекцию: сундук (+%3$d монет)</string>
+    <plurals name="chest_ready">
+        <item quantity="one">Коллекция собрана! Нажмите на сундук и получите %1$d монету</item>
+        <item quantity="few">Коллекция собрана! Нажмите на сундук и получите %1$d монеты</item>
+        <item quantity="many">Коллекция собрана! Нажмите на сундук и получите %1$d монет</item>
+        <item quantity="other">Коллекция собрана! Нажмите на сундук и получите %1$d монеты</item>
+    </plurals>
+    <string name="chest_opened">%1$d/%2$d картинок · сундук открыт</string>
+    <plurals name="chest_missing">
+        <item quantity="one">Соберите ещё %1$d картинку, чтобы открыть сундук (+%2$d монет).</item>
+        <item quantity="few">Соберите ещё %1$d картинки, чтобы открыть сундук (+%2$d монет).</item>
+        <item quantity="many">Соберите ещё %1$d картинок, чтобы открыть сундук (+%2$d монет).</item>
+        <item quantity="other">Соберите ещё %1$d картинки, чтобы открыть сундук (+%2$d монет).</item>
+    </plurals>
+    <plurals name="chest_reward">
+        <item quantity="one">Вы получили %1$d монету!</item>
+        <item quantity="few">Вы получили %1$d монеты!</item>
+        <item quantity="many">Вы получили %1$d монет!</item>
+        <item quantity="other">Вы получили %1$d монеты!</item>
+    </plurals>
+    <string name="chest_done">Награда за эту коллекцию уже получена.</string>
+    <string name="import_title">Новая коллекция</string>
+    <string name="import_name">Название коллекции</string>
+    <string name="import_name_hint">Например: Мои кошки</string>
+    <string name="import_url">Сайт</string>
+    <string name="import_url_hint">Оставьте пустым для поиска по названию</string>
+    <string name="import_name_missing">Введите название коллекции</string>
+    <string name="import_rights">Добавляйте только картинки, на использование которых у вас есть право.</string>
+    <string name="import_open">ОТКРЫТЬ СТРАНИЦУ</string>
+    <string name="import_collect">ВЗЯТЬ КАРТИНКИ</string>
+    <string name="import_no_pictures">Картинки пока не найдены. Дождитесь загрузки, прокрутите вниз и повторите.</string>
+    <string name="import_pick_title">Выбор картинок</string>
+    <string name="import_selected">Выбрано %1$d из %2$d</string>
+    <string name="import_all_added">Картинки с этой страницы уже есть в коллекции.</string>
+    <plurals name="import_full">
+        <item quantity="one">В коллекции не больше %1$d картинки. Сначала снимите выбор с одной.</item>
+        <item quantity="few">В коллекции не больше %1$d картинок. Сначала снимите выбор с одной.</item>
+        <item quantity="many">В коллекции не больше %1$d картинок. Сначала снимите выбор с одной.</item>
+        <item quantity="other">В коллекции не больше %1$d картинки. Сначала снимите выбор с одной.</item>
+    </plurals>
+    <plurals name="import_add">
+        <item quantity="one">ДОБАВИТЬ %1$d КАРТИНКУ</item>
+        <item quantity="few">ДОБАВИТЬ %1$d КАРТИНКИ</item>
+        <item quantity="many">ДОБАВИТЬ %1$d КАРТИНОК</item>
+        <item quantity="other">ДОБАВИТЬ %1$d КАРТИНКИ</item>
+    </plurals>
+    <string name="import_progress">Загрузка %1$d/%2$d</string>
+    <plurals name="import_done">
+        <item quantity="one">Добавлена %1$d картинка.</item>
+        <item quantity="few">Добавлено %1$d картинки.</item>
+        <item quantity="many">Добавлено %1$d картинок.</item>
+        <item quantity="other">Добавлено %1$d картинки.</item>
+    </plurals>
+    <string name="import_done_skipped">Добавлено: %1$d. Пропущено (слишком маленькие или ошибка): %2$d.</string>
+    <string name="import_nothing">Ни одна картинка не подошла: слишком маленькие или не загрузились.</string>
+    <string name="import_failed">Не удалось сохранить картинки. Проверьте свободное место и повторите.</string>
+    <string name="own_progress">%1$d/%2$d картинок</string>
+    <string name="delete_collection">Удалить коллекцию</string>
+    <string name="delete_question">Удалить эту коллекцию вместе с картинками, звёздами и незаконченными играми?</string>
+    <string name="delete">Удалить</string>
+    <string name="difficulty_easy_free">ЛЕГКО  3×4</string>
+    <string name="difficulty_medium_free">СРЕДНЕ  4×5</string>
+    <string name="difficulty_hard_free">СЛОЖНО  5×7</string>
+    <string name="import_page_crashed">Страница оказалась слишком тяжёлой и была закрыта. Попробуйте другую.</string>
+    <string name="set_wallpaper">НА ОБОИ</string>
+    <string name="set_wallpaper_title">Установить обои на</string>
+    <string name="wallpaper_home">Главный экран</string>
+    <string name="wallpaper_lock">Экран блокировки</string>
+    <string name="wallpaper_both">Оба</string>
+    <string name="wallpaper_done">Обои установлены</string>
+    <string name="wallpaper_failed">Не удалось установить обои. Старые остались без изменений.</string>
+    <string name="wallpaper_forbidden">Это устройство не позволяет менять обои.</string>
+    <string name="wallpaper_drag">Перетащите картинку, чтобы выбрать нужную часть</string>
+    <string name="wallpaper_preview">Предпросмотр обоев</string>
+    <string name="crop_back">Сдвинуть рамку назад</string>
+    <string name="crop_forward">Сдвинуть рамку вперёд</string>
+    <string name="replay">СЫГРАТЬ ЕЩЁ</string>
+    <string name="lock_covered_title">Экран блокировки перекрыт</string>
+    <string name="lock_covered_text">Картинка установлена, но «карусель обоев» телефона показывает на экране блокировки свои изображения. Отключите её в настройках и установите обои снова.</string>
+    <string name="open_settings">Открыть настройки</string>
+    <string name="filter_fit">Подходящие</string>
+    <string name="filter_all">Все</string>
+    <string name="filter_empty">Нет картинок такого размера</string>
+    <string name="import_measuring">Измерение %1$d/%2$d</string>
+    <string name="import_picture_size">Картинка %1$d, %2$s</string>
+    <string name="import_too_small">Эта картинка слишком мала для пазла (меньше 500 px).</string>
+    <string name="filter_unmeasured">Не удалось измерить картинки. Смотрите вкладку «Все».</string>
+    <string name="browser_hint">Адрес или поисковый запрос</string>
+    <string name="browser_back">Предыдущая страница</string>
+    <string name="browser_forward">Следующая страница</string>
+    <string name="browser_reload">Обновить</string>
+    <string name="browser_stop">Остановить загрузку</string>
+    <string name="browser_https_only">Открываются только страницы https.</string>
+    <string name="import_open_result">Откройте страницу из результатов, затем возьмите картинки.</string>
+    <string name="ad_label">Реклама</string>
+    <string name="ad_reward_text">Посмотрите короткую рекламу и получите монеты на подсказки.</string>
+    <string name="ad_watch">Смотреть рекламу</string>
+    <string name="ad_skip">Пропустить</string>
+    <plurals name="ad_rewarded">
+        <item quantity="one">Получена %1$d монета</item>
+        <item quantity="few">Получено %1$d монеты</item>
+        <item quantity="many">Получено %1$d монет</item>
+        <item quantity="other">Получено %1$d монеты</item>
+    </plurals>
+    <string name="double_coins">УДВОИТЬ МОНЕТЫ</string>
+    <plurals name="double_coins_text">
+        <item quantity="one">Посмотрите короткую рекламу и получите ещё %1$d монету.</item>
+        <item quantity="few">Посмотрите короткую рекламу и получите ещё %1$d монеты.</item>
+        <item quantity="many">Посмотрите короткую рекламу и получите ещё %1$d монет.</item>
+        <item quantity="other">Посмотрите короткую рекламу и получите ещё %1$d монеты.</item>
+    </plurals>
+    <string name="privacy">Конфиденциальность</string>
+    <plurals name="ad_watch_for_coins">
+        <item quantity="one">Реклама: +%1$d монета</item>
+        <item quantity="few">Реклама: +%1$d монеты</item>
+        <item quantity="many">Реклама: +%1$d монет</item>
+        <item quantity="other">Реклама: +%1$d монеты</item>
+    </plurals>
+    <string name="ad_loading">Загрузка рекламы…</string>
+    <string name="ad_unavailable">Реклама пока не готова. Попробуйте позже.</string>
+    <plurals name="hint_missing_title">
+        <item quantity="one">Не хватает %1$d монеты</item>
+        <item quantity="few">Не хватает %1$d монет</item>
+        <item quantity="many">Не хватает %1$d монет</item>
+        <item quantity="other">Не хватает %1$d монеты</item>
+    </plurals>
+    <plurals name="moves_count">
+        <item quantity="one">%1$d ход</item>
+        <item quantity="few">%1$d хода</item>
+        <item quantity="many">%1$d ходов</item>
+        <item quantity="other">%1$d хода</item>
+    </plurals>
+</resources>

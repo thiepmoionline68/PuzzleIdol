@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Takaisin</string>
+    <string name="coins">Kolikot</string>
+    <plurals name="streak_days">
+        <item quantity="one">%1$d päivä</item>
+        <item quantity="other">%1$d päivää</item>
+    </plurals>
+    <string name="locked">Lukittu</string>
+    <string name="stars_format">%1$d/3 tähteä</string>
+    <string name="tutorial_title">Vaihda vetämällä!</string>
+    <string name="try_now">KOKEILE</string>
+    <string name="home_title">Koti</string>
+    <string name="play">PELAA</string>
+    <string name="load_error">Tietojen lataus epäonnistui</string>
+    <string name="collections">Kokoelmat</string>
+    <string name="daily_picture">Päivän kuva</string>
+    <string name="album">Albumi</string>
+    <string name="streak">Päiväputki</string>
+    <string name="choose_difficulty">Valitse vaikeustaso</string>
+    <string name="difficulty_easy">HELPPO  3×4   +10 kolikkoa</string>
+    <string name="difficulty_medium">KESKITASO  4×5   +20 kolikkoa</string>
+    <string name="difficulty_hard">VAIKEA  5×7   +35 kolikkoa</string>
+    <string name="difficulty_hard_locked">VAIKEA  5×7  (ratkaise 5)</string>
+    <string name="star_rule">Jokaisesta läpäistystä tasosta saa 1 tähden</string>
+    <string name="puzzle_board">Palapelin alusta</string>
+    <string name="image_error">Kuvan lataus epäonnistui. Tarkista yhteys ja yritä uudelleen.</string>
+    <string name="retry">Yritä uudelleen</string>
+    <string name="great">MAHTAVAA!</string>
+    <string name="next_picture">SEURAAVA KUVA</string>
+    <string name="your_album">Oma albumisi</string>
+    <string name="close">Sulje</string>
+    <string name="play_bonus">PELAA  +30 kolikkoa</string>
+    <string name="tap_to_unlock">Avaa napauttamalla</string>
+    <string name="unlock">Avaa</string>
+    <string name="cancel">Peruuta</string>
+    <plurals name="unlock_question">
+        <item quantity="one">Avataanko kokoelma %1$d kolikolla?</item>
+        <item quantity="other">Avataanko kokoelma %1$d kolikolla?</item>
+    </plurals>
+    <plurals name="unlock_missing">
+        <item quantity="one">Sinulta puuttuu %1$d kolikko.</item>
+        <item quantity="other">Sinulta puuttuu %1$d kolikkoa.</item>
+    </plurals>
+    <string name="moves_format">Siirrot: %1$d</string>
+    <string name="show_preview">MALLIKUVA</string>
+    <string name="close_preview">Mallikuva, sulje napauttamalla</string>
+    <string name="hint">VIHJE  30 kolikkoa</string>
+    <plurals name="earned_coins">
+        <item quantity="one">+%1$d kolikko</item>
+        <item quantity="other">+%1$d kolikkoa</item>
+    </plurals>
+    <string name="back_to_collection">KOKOELMAAN</string>
+    <string name="back_home">ALKUUN</string>
+    <string name="difficulty_easy_done">HELPPO  3×4   ✓</string>
+    <string name="difficulty_medium_done">KESKITASO  4×5   ✓</string>
+    <string name="difficulty_hard_done">VAIKEA  5×7   ✓</string>
+    <string name="view_album">KATSO ALBUMI</string>
+    <plurals name="album_no_badge">
+        <item quantity="one">%1$d kuva ratkaistu · ei vielä merkkejä</item>
+        <item quantity="other">%1$d kuvaa ratkaistu · ei vielä merkkejä</item>
+    </plurals>
+    <string name="album_summary">Ratkaistu: %1$d · Merkit: %2$d</string>
+    <string name="album_empty">Ei vielä kuvia. Ratkaise yksi, niin se näkyy tässä.</string>
+    <string name="badge_earned">Merkki %1$s, saavutettu</string>
+    <string name="badge_locked">Merkki %1$s, ei vielä saavutettu, %2$d/%3$d</string>
+    <plurals name="streak_title">
+        <item quantity="one">%1$d päivän putki!</item>
+        <item quantity="other">%1$d päivän putki!</item>
+    </plurals>
+    <string name="streak_none">Aloita putki</string>
+    <string name="streak_hint_start">Voita yksi peli päivässä ja saat kolikoita.</string>
+    <string name="streak_hint_keep">Voita tänään, niin putki jatkuu.</string>
+    <string name="streak_hint_tomorrow">Palaa huomenna hakemaan lisää.</string>
+    <string name="day_number">Päivä %1$d</string>
+    <string name="day_claimed">✓ Päivä %1$d</string>
+    <plurals name="claim">
+        <item quantity="one">LUNASTA %1$d KOLIKKO</item>
+        <item quantity="other">LUNASTA %1$d KOLIKKOA</item>
+    </plurals>
+    <string name="close_caps">SULJE</string>
+    <plurals name="hard_locked_hint">
+        <item quantity="one">Ratkaise vielä %1$d kuva avataksesi Vaikean.</item>
+        <item quantity="other">Ratkaise vielä %1$d kuvaa avataksesi Vaikean.</item>
+    </plurals>
+    <plurals name="hint_missing_coins">
+        <item quantity="one">Vihjeeseen puuttuu %1$d kolikko. Voita lisää pelejä saadaksesi kolikoita.</item>
+        <item quantity="other">Vihjeeseen puuttuu %1$d kolikkoa. Voita lisää pelejä saadaksesi kolikoita.</item>
+    </plurals>
+    <string name="tutorial_text">Sopivat reunat liittävät palat yhteen</string>
+    <string name="chest">Palkintoarkku</string>
+    <string name="chest_locked">%1$d/%2$d kuvaa · koko sarja avaa arkun (+%3$d kolikkoa)</string>
+    <plurals name="chest_ready">
+        <item quantity="one">Sarja valmis! Napauta arkkua ja saat %1$d kolikon</item>
+        <item quantity="other">Sarja valmis! Napauta arkkua ja saat %1$d kolikkoa</item>
+    </plurals>
+    <string name="chest_opened">%1$d/%2$d kuvaa · arkku avattu</string>
+    <plurals name="chest_missing">
+        <item quantity="one">Ratkaise vielä %1$d kuva avataksesi arkun (+%2$d kolikkoa).</item>
+        <item quantity="other">Ratkaise vielä %1$d kuvaa avataksesi arkun (+%2$d kolikkoa).</item>
+    </plurals>
+    <plurals name="chest_reward">
+        <item quantity="one">Sait %1$d kolikon!</item>
+        <item quantity="other">Sait %1$d kolikkoa!</item>
+    </plurals>
+    <string name="chest_done">Olet jo lunastanut tämän sarjan palkinnon.</string>
+    <string name="import_title">Uusi kokoelma</string>
+    <string name="import_name">Kokoelman nimi</string>
+    <string name="import_name_hint">Esimerkiksi: Omat kissat</string>
+    <string name="import_url">Verkkosivu</string>
+    <string name="import_url_hint">Jätä tyhjäksi, niin haetaan nimellä</string>
+    <string name="import_name_missing">Anna kokoelmalle nimi</string>
+    <string name="import_rights">Tuo vain kuvia, joiden käyttöön sinulla on oikeus.</string>
+    <string name="import_open">AVAA SIVU</string>
+    <string name="import_collect">HAE KUVAT</string>
+    <string name="import_no_pictures">Kuvia ei vielä löytynyt. Anna sivun latautua, vieritä alas ja yritä uudelleen.</string>
+    <string name="import_pick_title">Valitse kuvat</string>
+    <string name="import_selected">Valittu %1$d/%2$d</string>
+    <string name="import_all_added">Tämän sivun kuvat ovat jo kokoelmassa.</string>
+    <plurals name="import_full">
+        <item quantity="one">Kokoelmaan mahtuu enintään %1$d kuva. Poista ensin yksi valinta.</item>
+        <item quantity="other">Kokoelmaan mahtuu enintään %1$d kuvaa. Poista ensin yksi valinta.</item>
+    </plurals>
+    <plurals name="import_add">
+        <item quantity="one">LISÄÄ %1$d KUVA</item>
+        <item quantity="other">LISÄÄ %1$d KUVAA</item>
+    </plurals>
+    <string name="import_progress">Ladataan %1$d/%2$d</string>
+    <plurals name="import_done">
+        <item quantity="one">%1$d kuva lisätty.</item>
+        <item quantity="other">%1$d kuvaa lisätty.</item>
+    </plurals>
+    <string name="import_done_skipped">Lisätty: %1$d. Ohitettu (liian pieni tai virhe): %2$d.</string>
+    <string name="import_nothing">Yhtään kuvaa ei voitu käyttää: liian pieniä tai lataus epäonnistui.</string>
+    <string name="import_failed">Kuvia ei voitu tallentaa. Tarkista vapaa tila ja yritä uudelleen.</string>
+    <string name="own_progress">%1$d/%2$d kuvaa</string>
+    <string name="delete_collection">Poista kokoelma</string>
+    <string name="delete_question">Poistetaanko kokoelma kuvineen, tähtineen ja keskeneräisine peleineen?</string>
+    <string name="delete">Poista</string>
+    <string name="difficulty_easy_free">HELPPO  3×4</string>
+    <string name="difficulty_medium_free">KESKITASO  4×5</string>
+    <string name="difficulty_hard_free">VAIKEA  5×7</string>
+    <string name="import_page_crashed">Sivu oli liian raskas ja suljettiin. Kokeile toista.</string>
+    <string name="set_wallpaper">ASETA TAUSTAKUVAKSI</string>
+    <string name="set_wallpaper_title">Aseta taustakuva</string>
+    <string name="wallpaper_home">Aloitusnäyttö</string>
+    <string name="wallpaper_lock">Lukitusnäyttö</string>
+    <string name="wallpaper_both">Molemmat</string>
+    <string name="wallpaper_done">Taustakuva asetettu</string>
+    <string name="wallpaper_failed">Taustakuvaa ei voitu asettaa. Vanha säilyi.</string>
+    <string name="wallpaper_forbidden">Tämä laite ei salli taustakuvan vaihtamista.</string>
+    <string name="wallpaper_drag">Valitse säilytettävä alue vetämällä kuvaa</string>
+    <string name="wallpaper_preview">Taustakuvan esikatselu</string>
+    <string name="crop_back">Siirrä kehystä taaksepäin</string>
+    <string name="crop_forward">Siirrä kehystä eteenpäin</string>
+    <string name="replay">PELAA UUDELLEEN</string>
+    <string name="lock_covered_title">Lukitusnäyttö on peitetty</string>
+    <string name="lock_covered_text">Kuva asetettiin, mutta puhelimen taustakuvakaruselli näyttää omia kuviaan lukitusnäytöllä. Poista se käytöstä asetuksissa ja aseta taustakuva uudelleen.</string>
+    <string name="open_settings">Avaa asetukset</string>
+    <string name="filter_fit">Kelvolliset</string>
+    <string name="filter_all">Kaikki</string>
+    <string name="filter_empty">Tämän kokoisia kuvia ei ole</string>
+    <string name="import_measuring">Mitataan %1$d/%2$d</string>
+    <string name="import_picture_size">Kuva %1$d, %2$s</string>
+    <string name="import_too_small">Tämä kuva on liian pieni palapeliin (alle 500 px).</string>
+    <string name="filter_unmeasured">Kuvia ei voitu mitata. Katso ne kohdasta Kaikki.</string>
+    <string name="browser_hint">Osoite tai hakusanat</string>
+    <string name="browser_back">Edellinen sivu</string>
+    <string name="browser_forward">Seuraava sivu</string>
+    <string name="browser_reload">Lataa uudelleen</string>
+    <string name="browser_stop">Keskeytä lataus</string>
+    <string name="browser_https_only">Vain https-sivuja voi avata.</string>
+    <string name="import_open_result">Avaa sivu hakutuloksista ja hae sitten kuvat.</string>
+    <string name="ad_label">Mainos</string>
+    <string name="ad_reward_text">Katso lyhyt mainos ja saat kolikoita vihjeisiin.</string>
+    <string name="ad_watch">Katso mainos</string>
+    <string name="ad_skip">Ohita</string>
+    <plurals name="ad_rewarded">
+        <item quantity="one">Sait %1$d kolikon</item>
+        <item quantity="other">Sait %1$d kolikkoa</item>
+    </plurals>
+    <string name="double_coins">TUPLAA KOLIKOT</string>
+    <plurals name="double_coins_text">
+        <item quantity="one">Katso lyhyt mainos ja saat %1$d kolikon lisää.</item>
+        <item quantity="other">Katso lyhyt mainos ja saat %1$d kolikkoa lisää.</item>
+    </plurals>
+    <string name="privacy">Tietosuoja</string>
+    <plurals name="ad_watch_for_coins">
+        <item quantity="one">Katso mainos: +%1$d kolikko</item>
+        <item quantity="other">Katso mainos: +%1$d kolikkoa</item>
+    </plurals>
+    <string name="ad_loading">Mainosta ladataan…</string>
+    <string name="ad_unavailable">Mainos ei ole vielä valmis. Yritä myöhemmin.</string>
+    <plurals name="hint_missing_title">
+        <item quantity="one">Sinulta puuttuu %1$d kolikko</item>
+        <item quantity="other">Sinulta puuttuu %1$d kolikkoa</item>
+    </plurals>
+    <plurals name="moves_count">
+        <item quantity="one">%1$d siirto</item>
+        <item quantity="other">%1$d siirtoa</item>
+    </plurals>
+</resources>

@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">ফিরে যান</string>
+    <string name="coins">কয়েন</string>
+    <plurals name="streak_days">
+        <item quantity="one">%1$d দিন</item>
+        <item quantity="other">%1$d দিন</item>
+    </plurals>
+    <string name="locked">লক করা</string>
+    <string name="stars_format">%1$d/3 তারা</string>
+    <string name="tutorial_title">অদলবদল করতে টানুন!</string>
+    <string name="try_now">চেষ্টা করুন</string>
+    <string name="home_title">হোম</string>
+    <string name="play">খেলুন</string>
+    <string name="load_error">ডেটা লোড করা যায়নি</string>
+    <string name="collections">সংগ্রহ</string>
+    <string name="daily_picture">আজকের ছবি</string>
+    <string name="album">অ্যালবাম</string>
+    <string name="streak">দৈনিক ধারা</string>
+    <string name="choose_difficulty">স্তর বেছে নিন</string>
+    <string name="difficulty_easy">সহজ  3×4   +10 কয়েন</string>
+    <string name="difficulty_medium">মাঝারি  4×5   +20 কয়েন</string>
+    <string name="difficulty_hard">কঠিন  5×7   +35 কয়েন</string>
+    <string name="difficulty_hard_locked">কঠিন  5×7  (5টি শেষ করুন)</string>
+    <string name="star_rule">প্রতিটি স্তর শেষ করলে 1টি তারা</string>
+    <string name="puzzle_board">পাজল বোর্ড</string>
+    <string name="image_error">ছবি লোড হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।</string>
+    <string name="retry">আবার চেষ্টা করুন</string>
+    <string name="great">দারুণ!</string>
+    <string name="next_picture">পরের ছবি</string>
+    <string name="your_album">আপনার অ্যালবাম</string>
+    <string name="close">বন্ধ করুন</string>
+    <string name="play_bonus">খেলুন  +30 কয়েন</string>
+    <string name="tap_to_unlock">খুলতে ট্যাপ করুন</string>
+    <string name="unlock">খুলুন</string>
+    <string name="cancel">বাতিল</string>
+    <plurals name="unlock_question">
+        <item quantity="one">%1$d কয়েন দিয়ে এই সংগ্রহ খুলবেন?</item>
+        <item quantity="other">%1$d কয়েন দিয়ে এই সংগ্রহ খুলবেন?</item>
+    </plurals>
+    <plurals name="unlock_missing">
+        <item quantity="one">আপনার আরও %1$d কয়েন দরকার।</item>
+        <item quantity="other">আপনার আরও %1$d কয়েন দরকার।</item>
+    </plurals>
+    <string name="moves_format">চাল: %1$d</string>
+    <string name="show_preview">নমুনা দেখুন</string>
+    <string name="close_preview">নমুনা ছবি, বন্ধ করতে ট্যাপ করুন</string>
+    <string name="hint">ইঙ্গিত  30 কয়েন</string>
+    <plurals name="earned_coins">
+        <item quantity="one">+%1$d কয়েন</item>
+        <item quantity="other">+%1$d কয়েন</item>
+    </plurals>
+    <string name="back_to_collection">সংগ্রহে যান</string>
+    <string name="back_home">হোমে যান</string>
+    <string name="difficulty_easy_done">সহজ  3×4   ✓</string>
+    <string name="difficulty_medium_done">মাঝারি  4×5   ✓</string>
+    <string name="difficulty_hard_done">কঠিন  5×7   ✓</string>
+    <string name="view_album">অ্যালবাম দেখুন</string>
+    <plurals name="album_no_badge">
+        <item quantity="one">%1$dটি ছবি সম্পূর্ণ · এখনও কোনো ব্যাজ নেই</item>
+        <item quantity="other">%1$dটি ছবি সম্পূর্ণ · এখনও কোনো ব্যাজ নেই</item>
+    </plurals>
+    <string name="album_summary">সম্পূর্ণ: %1$d · ব্যাজ: %2$d</string>
+    <string name="album_empty">এখনও কোনো ছবি নেই। একটি সম্পূর্ণ করলে এখানে যোগ হবে।</string>
+    <string name="badge_earned">%1$s ব্যাজ, অর্জিত</string>
+    <string name="badge_locked">%1$s ব্যাজ, এখনও অর্জিত হয়নি, %3$dটির মধ্যে %2$d</string>
+    <plurals name="streak_title">
+        <item quantity="one">টানা %1$d দিন!</item>
+        <item quantity="other">টানা %1$d দিন!</item>
+    </plurals>
+    <string name="streak_none">আপনার ধারা শুরু করুন</string>
+    <string name="streak_hint_start">কয়েন পেতে প্রতিদিন একটি খেলা জিতুন।</string>
+    <string name="streak_hint_keep">ধারা ধরে রাখতে আজ একটি খেলা জিতুন।</string>
+    <string name="streak_hint_tomorrow">আরও পেতে কাল আবার আসুন।</string>
+    <string name="day_number">দিন %1$d</string>
+    <string name="day_claimed">✓ দিন %1$d</string>
+    <plurals name="claim">
+        <item quantity="one">%1$d কয়েন নিন</item>
+        <item quantity="other">%1$d কয়েন নিন</item>
+    </plurals>
+    <string name="close_caps">বন্ধ করুন</string>
+    <plurals name="hard_locked_hint">
+        <item quantity="one">কঠিন স্তর খুলতে আরও %1$dটি ছবি শেষ করুন।</item>
+        <item quantity="other">কঠিন স্তর খুলতে আরও %1$dটি ছবি শেষ করুন।</item>
+    </plurals>
+    <plurals name="hint_missing_coins">
+        <item quantity="one">ইঙ্গিতের জন্য আরও %1$d কয়েন দরকার। কয়েন পেতে আরও খেলা জিতুন।</item>
+        <item quantity="other">ইঙ্গিতের জন্য আরও %1$d কয়েন দরকার। কয়েন পেতে আরও খেলা জিতুন।</item>
+    </plurals>
+    <string name="tutorial_text">মিলে যাওয়া কিনারা টুকরোগুলো জুড়ে দেয়</string>
+    <string name="chest">পুরস্কারের সিন্দুক</string>
+    <string name="chest_locked">%1$d/%2$dটি ছবি · পুরো সেট শেষ করলে সিন্দুক (+%3$d কয়েন)</string>
+    <plurals name="chest_ready">
+        <item quantity="one">সেট সম্পূর্ণ! %1$d কয়েন পেতে সিন্দুকে ট্যাপ করুন</item>
+        <item quantity="other">সেট সম্পূর্ণ! %1$d কয়েন পেতে সিন্দুকে ট্যাপ করুন</item>
+    </plurals>
+    <string name="chest_opened">%1$d/%2$dটি ছবি · সিন্দুক খোলা হয়েছে</string>
+    <plurals name="chest_missing">
+        <item quantity="one">সিন্দুক খুলতে আরও %1$dটি ছবি শেষ করুন (+%2$d কয়েন)।</item>
+        <item quantity="other">সিন্দুক খুলতে আরও %1$dটি ছবি শেষ করুন (+%2$d কয়েন)।</item>
+    </plurals>
+    <plurals name="chest_reward">
+        <item quantity="one">আপনি %1$d কয়েন পেয়েছেন!</item>
+        <item quantity="other">আপনি %1$d কয়েন পেয়েছেন!</item>
+    </plurals>
+    <string name="chest_done">এই সেটের পুরস্কার আপনি আগেই নিয়েছেন।</string>
+    <string name="import_title">নতুন সংগ্রহ</string>
+    <string name="import_name">সংগ্রহের নাম</string>
+    <string name="import_name_hint">যেমন: আমার বিড়াল</string>
+    <string name="import_url">ওয়েবসাইট</string>
+    <string name="import_url_hint">নাম দিয়ে খুঁজতে খালি রাখুন</string>
+    <string name="import_name_missing">সংগ্রহের নাম লিখুন</string>
+    <string name="import_rights">শুধু যে ছবি ব্যবহারের অধিকার আপনার আছে তা যোগ করুন।</string>
+    <string name="import_open">পেজ খুলুন</string>
+    <string name="import_collect">ছবি নিন</string>
+    <string name="import_no_pictures">এখনও কোনো ছবি পাওয়া যায়নি। পেজ লোড হতে দিন, নিচে স্ক্রল করে আবার চেষ্টা করুন।</string>
+    <string name="import_pick_title">ছবি বেছে নিন</string>
+    <string name="import_selected">%2$dটির মধ্যে %1$dটি বাছা হয়েছে</string>
+    <string name="import_all_added">এই পেজের ছবিগুলো আগে থেকেই সংগ্রহে আছে।</string>
+    <plurals name="import_full">
+        <item quantity="one">একটি সংগ্রহে সর্বোচ্চ %1$dটি ছবি। আগে একটি বাদ দিন।</item>
+        <item quantity="other">একটি সংগ্রহে সর্বোচ্চ %1$dটি ছবি। আগে একটি বাদ দিন।</item>
+    </plurals>
+    <plurals name="import_add">
+        <item quantity="one">%1$dটি ছবি যোগ করুন</item>
+        <item quantity="other">%1$dটি ছবি যোগ করুন</item>
+    </plurals>
+    <string name="import_progress">ডাউনলোড হচ্ছে %1$d/%2$d</string>
+    <plurals name="import_done">
+        <item quantity="one">%1$dটি ছবি যোগ হয়েছে।</item>
+        <item quantity="other">%1$dটি ছবি যোগ হয়েছে।</item>
+    </plurals>
+    <string name="import_done_skipped">যোগ হয়েছে: %1$d। বাদ (খুব ছোট বা ব্যর্থ): %2$d।</string>
+    <string name="import_nothing">কোনো ছবি ব্যবহারযোগ্য নয়: খুব ছোট বা ডাউনলোড ব্যর্থ।</string>
+    <string name="import_failed">ছবি সেভ করা যায়নি। খালি জায়গা দেখে আবার চেষ্টা করুন।</string>
+    <string name="own_progress">%1$d/%2$dটি ছবি</string>
+    <string name="delete_collection">সংগ্রহ মুছুন</string>
+    <string name="delete_question">ছবি, তারা ও অসম্পূর্ণ খেলাসহ এই সংগ্রহ মুছবেন?</string>
+    <string name="delete">মুছুন</string>
+    <string name="difficulty_easy_free">সহজ  3×4</string>
+    <string name="difficulty_medium_free">মাঝারি  4×5</string>
+    <string name="difficulty_hard_free">কঠিন  5×7</string>
+    <string name="import_page_crashed">পেজটি খুব ভারী ছিল, তাই বন্ধ করা হয়েছে। অন্য পেজ চেষ্টা করুন।</string>
+    <string name="set_wallpaper">ওয়ালপেপার করুন</string>
+    <string name="set_wallpaper_title">কোথায় ওয়ালপেপার দেবেন</string>
+    <string name="wallpaper_home">হোম স্ক্রিন</string>
+    <string name="wallpaper_lock">লক স্ক্রিন</string>
+    <string name="wallpaper_both">দুটোই</string>
+    <string name="wallpaper_done">ওয়ালপেপার সেট হয়েছে</string>
+    <string name="wallpaper_failed">ওয়ালপেপার সেট করা যায়নি। আগেরটিই আছে।</string>
+    <string name="wallpaper_forbidden">এই ডিভাইসে ওয়ালপেপার বদলানোর অনুমতি নেই।</string>
+    <string name="wallpaper_drag">কোন অংশ রাখবেন তা বাছতে ছবিটি টানুন</string>
+    <string name="wallpaper_preview">ওয়ালপেপারের প্রিভিউ</string>
+    <string name="crop_back">ফ্রেম পেছনে সরান</string>
+    <string name="crop_forward">ফ্রেম সামনে সরান</string>
+    <string name="replay">আবার খেলুন</string>
+    <string name="lock_covered_title">আপনার লক স্ক্রিন ঢাকা আছে</string>
+    <string name="lock_covered_text">ছবি সেট হয়েছে, কিন্তু ফোনের ওয়ালপেপার ক্যারাউজেল লক স্ক্রিনে নিজের ছবি দেখাচ্ছে। সেটিংসে এটি বন্ধ করে আবার ওয়ালপেপার সেট করুন।</string>
+    <string name="open_settings">সেটিংস খুলুন</string>
+    <string name="filter_fit">ব্যবহারযোগ্য</string>
+    <string name="filter_all">সব</string>
+    <string name="filter_empty">এই আকারের কোনো ছবি নেই</string>
+    <string name="import_measuring">আকার মাপা হচ্ছে %1$d/%2$d</string>
+    <string name="import_picture_size">ছবি %1$d, %2$s</string>
+    <string name="import_too_small">পাজলের জন্য এই ছবিটি খুব ছোট (500 px-এর কম)।</string>
+    <string name="filter_unmeasured">ছবির আকার মাপা যায়নি। “সব” অংশে দেখুন।</string>
+    <string name="browser_hint">ঠিকানা বা খোঁজার শব্দ</string>
+    <string name="browser_back">আগের পেজ</string>
+    <string name="browser_forward">পরের পেজ</string>
+    <string name="browser_reload">আবার লোড করুন</string>
+    <string name="browser_stop">লোড থামান</string>
+    <string name="browser_https_only">শুধু https পেজ খোলা যায়।</string>
+    <string name="import_open_result">ফলাফল থেকে একটি পেজ খুলে ছবি নিন।</string>
+    <string name="ad_label">বিজ্ঞাপন</string>
+    <string name="ad_reward_text">ইঙ্গিতের কয়েন পেতে একটি ছোট বিজ্ঞাপন দেখুন।</string>
+    <string name="ad_watch">বিজ্ঞাপন দেখুন</string>
+    <string name="ad_skip">এড়িয়ে যান</string>
+    <plurals name="ad_rewarded">
+        <item quantity="one">আপনি %1$d কয়েন পেয়েছেন</item>
+        <item quantity="other">আপনি %1$d কয়েন পেয়েছেন</item>
+    </plurals>
+    <string name="double_coins">কয়েন দ্বিগুণ করুন</string>
+    <plurals name="double_coins_text">
+        <item quantity="one">আরও %1$d কয়েন পেতে একটি ছোট বিজ্ঞাপন দেখুন।</item>
+        <item quantity="other">আরও %1$d কয়েন পেতে একটি ছোট বিজ্ঞাপন দেখুন।</item>
+    </plurals>
+    <string name="privacy">গোপনীয়তা</string>
+    <plurals name="ad_watch_for_coins">
+        <item quantity="one">বিজ্ঞাপন দেখুন: +%1$d কয়েন</item>
+        <item quantity="other">বিজ্ঞাপন দেখুন: +%1$d কয়েন</item>
+    </plurals>
+    <string name="ad_loading">বিজ্ঞাপন লোড হচ্ছে…</string>
+    <string name="ad_unavailable">বিজ্ঞাপন এখনও প্রস্তুত নয়। পরে চেষ্টা করুন।</string>
+    <plurals name="hint_missing_title">
+        <item quantity="one">আপনার আরও %1$d কয়েন দরকার</item>
+        <item quantity="other">আপনার আরও %1$d কয়েন দরকার</item>
+    </plurals>
+    <plurals name="moves_count">
+        <item quantity="one">%1$dটি চাল</item>
+        <item quantity="other">%1$dটি চাল</item>
+    </plurals>
+</resources>

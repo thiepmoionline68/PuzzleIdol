@@ -40,7 +40,7 @@ class StreakDialogFragment : DialogFragment(R.layout.dialog_streak) {
             if (data == null) return@collectWhenStarted
             binding.title.text =
                 if (data.streak == 0) getString(R.string.streak_none)
-                else getString(R.string.streak_title, data.streak)
+                else resources.getQuantityString(R.plurals.streak_title, data.streak, data.streak)
             data.days.forEachIndexed { index, day -> cells[index].show(index + 1, day) }
             binding.hint.setText(
                 when {
@@ -50,7 +50,7 @@ class StreakDialogFragment : DialogFragment(R.layout.dialog_streak) {
                 }
             )
             if (data.claimable > 0) {
-                binding.button.text = getString(R.string.claim, data.claimable)
+                binding.button.text = resources.getQuantityString(R.plurals.claim, data.claimable, data.claimable)
                 binding.button.setOnClickListener {
                     // Before claiming: Home must hold the old balance until the coins land on it.
                     setFragmentResult(CLAIMED, bundleOf(CLAIMED to data.claimable))

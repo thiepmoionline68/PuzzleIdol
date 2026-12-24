@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">返回</string>
+    <string name="coins">金币</string>
+    <plurals name="streak_days">
+        <item quantity="other">%1$d天</item>
+    </plurals>
+    <string name="locked">未解锁</string>
+    <string name="stars_format">%1$d/3 颗星</string>
+    <string name="tutorial_title">拖动即可交换！</string>
+    <string name="try_now">试一试</string>
+    <string name="home_title">首页</string>
+    <string name="play">开始</string>
+    <string name="load_error">数据加载失败</string>
+    <string name="collections">合集</string>
+    <string name="daily_picture">今日图片</string>
+    <string name="album">相册</string>
+    <string name="streak">连续签到</string>
+    <string name="choose_difficulty">选择难度</string>
+    <string name="difficulty_easy">简单  3×4   +10 金币</string>
+    <string name="difficulty_medium">中等  4×5   +20 金币</string>
+    <string name="difficulty_hard">困难  5×7   +35 金币</string>
+    <string name="difficulty_hard_locked">困难  5×7（完成 5 张解锁）</string>
+    <string name="star_rule">每完成一个难度得 1 颗星</string>
+    <string name="puzzle_board">拼图板</string>
+    <string name="image_error">图片加载失败。请检查网络后重试。</string>
+    <string name="retry">重试</string>
+    <string name="great">太棒了！</string>
+    <string name="next_picture">下一张</string>
+    <string name="your_album">我的相册</string>
+    <string name="close">关闭</string>
+    <string name="play_bonus">开始  +30 金币</string>
+    <string name="tap_to_unlock">点击解锁</string>
+    <string name="unlock">解锁</string>
+    <string name="cancel">取消</string>
+    <plurals name="unlock_question">
+        <item quantity="other">花费 %1$d 金币解锁这个合集？</item>
+    </plurals>
+    <plurals name="unlock_missing">
+        <item quantity="other">还差 %1$d 金币。</item>
+    </plurals>
+    <string name="moves_format">步数：%1$d</string>
+    <string name="show_preview">查看原图</string>
+    <string name="close_preview">原图预览，点击关闭</string>
+    <string name="hint">提示  30 金币</string>
+    <plurals name="earned_coins">
+        <item quantity="other">+%1$d 金币</item>
+    </plurals>
+    <string name="back_to_collection">返回合集</string>
+    <string name="back_home">返回首页</string>
+    <string name="difficulty_easy_done">简单  3×4   ✓</string>
+    <string name="difficulty_medium_done">中等  4×5   ✓</string>
+    <string name="difficulty_hard_done">困难  5×7   ✓</string>
+    <string name="view_album">查看相册</string>
+    <plurals name="album_no_badge">
+        <item quantity="other">已完成 %1$d 张 · 暂无徽章</item>
+    </plurals>
+    <string name="album_summary">已完成：%1$d · 徽章：%2$d</string>
+    <string name="album_empty">还没有图片。完成一张拼图就会出现在这里。</string>
+    <string name="badge_earned">%1$s徽章，已获得</string>
+    <string name="badge_locked">%1$s徽章，未获得，%2$d/%3$d</string>
+    <plurals name="streak_title">
+        <item quantity="other">连续 %1$d 天！</item>
+    </plurals>
+    <string name="streak_none">开始连续记录</string>
+    <string name="streak_hint_start">每天赢一局即可领取金币。</string>
+    <string name="streak_hint_keep">今天赢一局保持连续记录。</string>
+    <string name="streak_hint_tomorrow">明天再来领取。</string>
+    <string name="day_number">第 %1$d 天</string>
+    <string name="day_claimed">✓ 第 %1$d 天</string>
+    <plurals name="claim">
+        <item quantity="other">领取 %1$d 金币</item>
+    </plurals>
+    <string name="close_caps">关闭</string>
+    <plurals name="hard_locked_hint">
+        <item quantity="other">再完成 %1$d 张即可解锁困难难度。</item>
+    </plurals>
+    <plurals name="hint_missing_coins">
+        <item quantity="other">使用提示还差 %1$d 金币。多赢几局赚取金币。</item>
+    </plurals>
+    <string name="tutorial_text">边缘吻合的拼块会连在一起</string>
+    <string name="chest">奖励宝箱</string>
+    <string name="chest_locked">%1$d/%2$d 张 · 集齐整套开宝箱（+%3$d 金币）</string>
+    <plurals name="chest_ready">
+        <item quantity="other">已集齐！点击宝箱领取 %1$d 金币</item>
+    </plurals>
+    <string name="chest_opened">%1$d/%2$d 张 · 宝箱已打开</string>
+    <plurals name="chest_missing">
+        <item quantity="other">再完成 %1$d 张即可打开宝箱（+%2$d 金币）。</item>
+    </plurals>
+    <plurals name="chest_reward">
+        <item quantity="other">你获得了 %1$d 金币！</item>
+    </plurals>
+    <string name="chest_done">该合集的奖励已领取。</string>
+    <string name="import_title">新建合集</string>
+    <string name="import_name">合集名称</string>
+    <string name="import_name_hint">例如：我的猫咪</string>
+    <string name="import_url">网页</string>
+    <string name="import_url_hint">留空则按名称搜索</string>
+    <string name="import_name_missing">请输入合集名称</string>
+    <string name="import_rights">请只导入你有权使用的图片。</string>
+    <string name="import_open">打开网页</string>
+    <string name="import_collect">抓取图片</string>
+    <string name="import_no_pictures">暂未找到图片。等网页加载完，向下滑动后重试。</string>
+    <string name="import_pick_title">选择图片</string>
+    <string name="import_selected">已选 %1$d/%2$d 张</string>
+    <string name="import_all_added">本页图片已在合集中。</string>
+    <plurals name="import_full">
+        <item quantity="other">每个合集最多 %1$d 张图片。请先取消选择一张。</item>
+    </plurals>
+    <plurals name="import_add">
+        <item quantity="other">添加 %1$d 张</item>
+    </plurals>
+    <string name="import_progress">正在下载 %1$d/%2$d</string>
+    <plurals name="import_done">
+        <item quantity="other">已添加 %1$d 张图片。</item>
+    </plurals>
+    <string name="import_done_skipped">已添加 %1$d 张，跳过 %2$d 张（太小或下载失败）。</string>
+    <string name="import_nothing">没有可用的图片：尺寸太小或下载失败。</string>
+    <string name="import_failed">图片保存失败。请检查存储空间后重试。</string>
+    <string name="own_progress">%1$d/%2$d 张</string>
+    <string name="delete_collection">删除合集</string>
+    <string name="delete_question">删除该合集及其图片、星星和未完成的游戏？</string>
+    <string name="delete">删除</string>
+    <string name="difficulty_easy_free">简单  3×4</string>
+    <string name="difficulty_medium_free">中等  4×5</string>
+    <string name="difficulty_hard_free">困难  5×7</string>
+    <string name="import_page_crashed">该网页占用过大，已被关闭。请换一个网页。</string>
+    <string name="set_wallpaper">设为壁纸</string>
+    <string name="set_wallpaper_title">将壁纸应用到</string>
+    <string name="wallpaper_home">主屏幕</string>
+    <string name="wallpaper_lock">锁定屏幕</string>
+    <string name="wallpaper_both">两者</string>
+    <string name="wallpaper_done">壁纸已设置</string>
+    <string name="wallpaper_failed">壁纸设置失败。原壁纸保持不变。</string>
+    <string name="wallpaper_forbidden">此设备不允许更换壁纸。</string>
+    <string name="wallpaper_drag">拖动图片选择保留区域</string>
+    <string name="wallpaper_preview">壁纸预览</string>
+    <string name="crop_back">取景框前移</string>
+    <string name="crop_forward">取景框后移</string>
+    <string name="replay">再玩一次</string>
+    <string name="lock_covered_title">锁屏被覆盖了</string>
+    <string name="lock_covered_text">图片已设置，但手机的壁纸轮播正在锁屏上显示它自己的图片。请在设置中关闭它，然后重新设置壁纸。</string>
+    <string name="open_settings">打开设置</string>
+    <string name="filter_fit">可用</string>
+    <string name="filter_all">全部</string>
+    <string name="filter_empty">没有这个尺寸的图片</string>
+    <string name="import_measuring">正在测量 %1$d/%2$d</string>
+    <string name="import_picture_size">图片 %1$d，%2$s</string>
+    <string name="import_too_small">这张图片太小，无法做成拼图（小于 500 px）。</string>
+    <string name="filter_unmeasured">无法测量图片尺寸。请在“全部”中查看。</string>
+    <string name="browser_hint">网址或搜索词</string>
+    <string name="browser_back">上一页</string>
+    <string name="browser_forward">下一页</string>
+    <string name="browser_reload">刷新</string>
+    <string name="browser_stop">停止加载</string>
+    <string name="browser_https_only">只能打开 https 网页。</string>
+    <string name="import_open_result">请从搜索结果中打开一个网页，再抓取图片。</string>
+    <string name="ad_label">广告</string>
+    <string name="ad_reward_text">观看一段短广告，获得用于提示的金币。</string>
+    <string name="ad_watch">观看广告</string>
+    <string name="ad_skip">跳过</string>
+    <plurals name="ad_rewarded">
+        <item quantity="other">获得 %1$d 金币</item>
+    </plurals>
+    <string name="double_coins">金币翻倍</string>
+    <plurals name="double_coins_text">
+        <item quantity="other">观看一段短广告，再得 %1$d 金币。</item>
+    </plurals>
+    <string name="privacy">隐私</string>
+    <plurals name="ad_watch_for_coins">
+        <item quantity="other">看广告 +%1$d 金币</item>
+    </plurals>
+    <string name="ad_loading">广告加载中…</string>
+    <string name="ad_unavailable">广告尚未准备好，请稍后再试。</string>
+    <plurals name="hint_missing_title">
+        <item quantity="other">还差 %1$d 金币</item>
+    </plurals>
+    <plurals name="moves_count">
+        <item quantity="other">%1$d 步</item>
+    </plurals>
+</resources>

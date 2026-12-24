@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Tillbaka</string>
+    <string name="coins">Mynt</string>
+    <plurals name="streak_days">
+        <item quantity="one">%1$d dag</item>
+        <item quantity="other">%1$d dagar</item>
+    </plurals>
+    <string name="locked">Låst</string>
+    <string name="stars_format">%1$d/3 stjärnor</string>
+    <string name="tutorial_title">Dra för att byta!</string>
+    <string name="try_now">PROVA</string>
+    <string name="home_title">Hem</string>
+    <string name="play">SPELA</string>
+    <string name="load_error">Kunde inte läsa in data</string>
+    <string name="collections">Samlingar</string>
+    <string name="daily_picture">Dagens bild</string>
+    <string name="album">Album</string>
+    <string name="streak">Dagssvit</string>
+    <string name="choose_difficulty">Välj svårighet</string>
+    <string name="difficulty_easy">LÄTT  3×4   +10 mynt</string>
+    <string name="difficulty_medium">MEDEL  4×5   +20 mynt</string>
+    <string name="difficulty_hard">SVÅR  5×7   +35 mynt</string>
+    <string name="difficulty_hard_locked">SVÅR  5×7  (klara 5 först)</string>
+    <string name="star_rule">Varje avklarad nivå ger 1 stjärna</string>
+    <string name="puzzle_board">Pusselbräde</string>
+    <string name="image_error">Kunde inte läsa in bilden. Kontrollera anslutningen och försök igen.</string>
+    <string name="retry">Försök igen</string>
+    <string name="great">HÄRLIGT!</string>
+    <string name="next_picture">NÄSTA BILD</string>
+    <string name="your_album">Ditt album</string>
+    <string name="close">Stäng</string>
+    <string name="play_bonus">SPELA  +30 mynt</string>
+    <string name="tap_to_unlock">Tryck för att låsa upp</string>
+    <string name="unlock">Lås upp</string>
+    <string name="cancel">Avbryt</string>
+    <plurals name="unlock_question">
+        <item quantity="one">Låsa upp samlingen för %1$d mynt?</item>
+        <item quantity="other">Låsa upp samlingen för %1$d mynt?</item>
+    </plurals>
+    <plurals name="unlock_missing">
+        <item quantity="one">Du behöver %1$d mynt till.</item>
+        <item quantity="other">Du behöver %1$d mynt till.</item>
+    </plurals>
+    <string name="moves_format">Drag: %1$d</string>
+    <string name="show_preview">FÖRLAGA</string>
+    <string name="close_preview">Förlaga, tryck för att stänga</string>
+    <string name="hint">TIPS  30 mynt</string>
+    <plurals name="earned_coins">
+        <item quantity="one">+%1$d mynt</item>
+        <item quantity="other">+%1$d mynt</item>
+    </plurals>
+    <string name="back_to_collection">TILL SAMLINGEN</string>
+    <string name="back_home">TILL HEM</string>
+    <string name="difficulty_easy_done">LÄTT  3×4   ✓</string>
+    <string name="difficulty_medium_done">MEDEL  4×5   ✓</string>
+    <string name="difficulty_hard_done">SVÅR  5×7   ✓</string>
+    <string name="view_album">VISA ALBUM</string>
+    <plurals name="album_no_badge">
+        <item quantity="one">%1$d bild lagd · inga märken än</item>
+        <item quantity="other">%1$d bilder lagda · inga märken än</item>
+    </plurals>
+    <string name="album_summary">Lagda: %1$d · Märken: %2$d</string>
+    <string name="album_empty">Inga bilder än. Lägg en så hamnar den här.</string>
+    <string name="badge_earned">Märket %1$s, uppnått</string>
+    <string name="badge_locked">Märket %1$s, inte uppnått än, %2$d av %3$d</string>
+    <plurals name="streak_title">
+        <item quantity="one">%1$d dag i rad!</item>
+        <item quantity="other">%1$d dagar i rad!</item>
+    </plurals>
+    <string name="streak_none">Starta din svit</string>
+    <string name="streak_hint_start">Vinn en omgång om dagen och få mynt.</string>
+    <string name="streak_hint_keep">Vinn en omgång i dag för att behålla sviten.</string>
+    <string name="streak_hint_tomorrow">Kom tillbaka i morgon för mer.</string>
+    <string name="day_number">Dag %1$d</string>
+    <string name="day_claimed">✓ Dag %1$d</string>
+    <plurals name="claim">
+        <item quantity="one">HÄMTA %1$d MYNT</item>
+        <item quantity="other">HÄMTA %1$d MYNT</item>
+    </plurals>
+    <string name="close_caps">STÄNG</string>
+    <plurals name="hard_locked_hint">
+        <item quantity="one">Lägg %1$d bild till för att låsa upp Svår.</item>
+        <item quantity="other">Lägg %1$d bilder till för att låsa upp Svår.</item>
+    </plurals>
+    <plurals name="hint_missing_coins">
+        <item quantity="one">Du behöver %1$d mynt till för ett tips. Vinn fler omgångar för att få mynt.</item>
+        <item quantity="other">Du behöver %1$d mynt till för ett tips. Vinn fler omgångar för att få mynt.</item>
+    </plurals>
+    <string name="tutorial_text">Kanter som passar håller ihop bitarna</string>
+    <string name="chest">Belöningskista</string>
+    <string name="chest_locked">%1$d/%2$d bilder · klara samlingen för en kista (+%3$d mynt)</string>
+    <plurals name="chest_ready">
+        <item quantity="one">Samlingen är klar! Tryck på kistan och få %1$d mynt</item>
+        <item quantity="other">Samlingen är klar! Tryck på kistan och få %1$d mynt</item>
+    </plurals>
+    <string name="chest_opened">%1$d/%2$d bilder · kistan öppnad</string>
+    <plurals name="chest_missing">
+        <item quantity="one">Lägg %1$d bild till för att öppna kistan (+%2$d mynt).</item>
+        <item quantity="other">Lägg %1$d bilder till för att öppna kistan (+%2$d mynt).</item>
+    </plurals>
+    <plurals name="chest_reward">
+        <item quantity="one">Du fick %1$d mynt!</item>
+        <item quantity="other">Du fick %1$d mynt!</item>
+    </plurals>
+    <string name="chest_done">Du har redan hämtat samlingens belöning.</string>
+    <string name="import_title">Ny samling</string>
+    <string name="import_name">Samlingens namn</string>
+    <string name="import_name_hint">Till exempel: Mina katter</string>
+    <string name="import_url">Webbplats</string>
+    <string name="import_url_hint">Lämna tomt för att söka på namnet</string>
+    <string name="import_name_missing">Ange ett namn på samlingen</string>
+    <string name="import_rights">Importera bara bilder du har rätt att använda.</string>
+    <string name="import_open">ÖPPNA SIDAN</string>
+    <string name="import_collect">HÄMTA BILDER</string>
+    <string name="import_no_pictures">Inga bilder än. Låt sidan laddas, skrolla ned och försök igen.</string>
+    <string name="import_pick_title">Välj bilder</string>
+    <string name="import_selected">%1$d av %2$d valda</string>
+    <string name="import_all_added">Bilderna på den här sidan finns redan i samlingen.</string>
+    <plurals name="import_full">
+        <item quantity="one">En samling rymmer högst %1$d bild. Avmarkera en först.</item>
+        <item quantity="other">En samling rymmer högst %1$d bilder. Avmarkera en först.</item>
+    </plurals>
+    <plurals name="import_add">
+        <item quantity="one">LÄGG TILL %1$d BILD</item>
+        <item quantity="other">LÄGG TILL %1$d BILDER</item>
+    </plurals>
+    <string name="import_progress">Hämtar %1$d/%2$d</string>
+    <plurals name="import_done">
+        <item quantity="one">%1$d bild lades till.</item>
+        <item quantity="other">%1$d bilder lades till.</item>
+    </plurals>
+    <string name="import_done_skipped">Tillagda: %1$d. Överhoppade (för små eller misslyckade): %2$d.</string>
+    <string name="import_nothing">Ingen bild kunde användas: de var för små eller kunde inte hämtas.</string>
+    <string name="import_failed">Kunde inte spara bilderna. Kontrollera ledigt utrymme och försök igen.</string>
+    <string name="own_progress">%1$d/%2$d bilder</string>
+    <string name="delete_collection">Ta bort samlingen</string>
+    <string name="delete_question">Ta bort samlingen med bilder, stjärnor och pågående omgångar?</string>
+    <string name="delete">Ta bort</string>
+    <string name="difficulty_easy_free">LÄTT  3×4</string>
+    <string name="difficulty_medium_free">MEDEL  4×5</string>
+    <string name="difficulty_hard_free">SVÅR  5×7</string>
+    <string name="import_page_crashed">Sidan var för tung och stängdes. Prova en annan.</string>
+    <string name="set_wallpaper">ANVÄND SOM BAKGRUND</string>
+    <string name="set_wallpaper_title">Ange bakgrund för</string>
+    <string name="wallpaper_home">Startskärm</string>
+    <string name="wallpaper_lock">Låsskärm</string>
+    <string name="wallpaper_both">Båda</string>
+    <string name="wallpaper_done">Bakgrunden är inställd</string>
+    <string name="wallpaper_failed">Kunde inte byta bakgrund. Den gamla finns kvar.</string>
+    <string name="wallpaper_forbidden">Den här enheten tillåter inte byte av bakgrund.</string>
+    <string name="wallpaper_drag">Dra bilden för att välja utsnitt</string>
+    <string name="wallpaper_preview">Förhandsvisning av bakgrunden</string>
+    <string name="crop_back">Flytta ramen bakåt</string>
+    <string name="crop_forward">Flytta ramen framåt</string>
+    <string name="replay">SPELA IGEN</string>
+    <string name="lock_covered_title">Låsskärmen är täckt</string>
+    <string name="lock_covered_text">Bilden är inställd, men telefonens bakgrundskarusell visar egna bilder på låsskärmen. Stäng av den i Inställningar och ställ in bakgrunden igen.</string>
+    <string name="open_settings">Öppna Inställningar</string>
+    <string name="filter_fit">Användbara</string>
+    <string name="filter_all">Alla</string>
+    <string name="filter_empty">Inga bilder i den storleken</string>
+    <string name="import_measuring">Mäter %1$d/%2$d</string>
+    <string name="import_picture_size">Bild %1$d, %2$s</string>
+    <string name="import_too_small">Bilden är för liten för ett pussel (under 500 px).</string>
+    <string name="filter_unmeasured">Bilderna kunde inte mätas. Se dem under Alla.</string>
+    <string name="browser_hint">Adress eller sökord</string>
+    <string name="browser_back">Föregående sida</string>
+    <string name="browser_forward">Nästa sida</string>
+    <string name="browser_reload">Uppdatera</string>
+    <string name="browser_stop">Sluta läsa in</string>
+    <string name="browser_https_only">Endast https-sidor kan öppnas.</string>
+    <string name="import_open_result">Öppna en sida bland resultaten och hämta sedan bilderna.</string>
+    <string name="ad_label">Annons</string>
+    <string name="ad_reward_text">Titta på en kort annons och få mynt till tips.</string>
+    <string name="ad_watch">Se annons</string>
+    <string name="ad_skip">Hoppa över</string>
+    <plurals name="ad_rewarded">
+        <item quantity="one">Du fick %1$d mynt</item>
+        <item quantity="other">Du fick %1$d mynt</item>
+    </plurals>
+    <string name="double_coins">DUBBLA MYNTEN</string>
+    <plurals name="double_coins_text">
+        <item quantity="one">Titta på en kort annons och få %1$d mynt till.</item>
+        <item quantity="other">Titta på en kort annons och få %1$d mynt till.</item>
+    </plurals>
+    <string name="privacy">Integritet</string>
+    <plurals name="ad_watch_for_coins">
+        <item quantity="one">Se annons: +%1$d mynt</item>
+        <item quantity="other">Se annons: +%1$d mynt</item>
+    </plurals>
+    <string name="ad_loading">Läser in annons…</string>
+    <string name="ad_unavailable">Annonsen är inte redo. Försök igen senare.</string>
+    <plurals name="hint_missing_title">
+        <item quantity="one">Du behöver %1$d mynt till</item>
+        <item quantity="other">Du behöver %1$d mynt till</item>
+    </plurals>
+    <plurals name="moves_count">
+        <item quantity="one">%1$d drag</item>
+        <item quantity="other">%1$d drag</item>
+    </plurals>
+</resources>

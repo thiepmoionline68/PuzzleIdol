@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Zpět</string>
+    <string name="coins">Mince</string>
+    <plurals name="streak_days">
+        <item quantity="one">%1$d den</item>
+        <item quantity="few">%1$d dny</item>
+        <item quantity="many">%1$d dne</item>
+        <item quantity="other">%1$d dní</item>
+    </plurals>
+    <string name="locked">Zamčeno</string>
+    <string name="stars_format">%1$d/3 hvězd</string>
+    <string name="tutorial_title">Přetažením vyměňte!</string>
+    <string name="try_now">VYZKOUŠET</string>
+    <string name="home_title">Domů</string>
+    <string name="play">HRÁT</string>
+    <string name="load_error">Data se nepodařilo načíst</string>
+    <string name="collections">Sbírky</string>
+    <string name="daily_picture">Obrázek dne</string>
+    <string name="album">Album</string>
+    <string name="streak">Denní série</string>
+    <string name="choose_difficulty">Vyberte obtížnost</string>
+    <string name="difficulty_easy">LEHKÁ  3×4   +10 mincí</string>
+    <string name="difficulty_medium">STŘEDNÍ  4×5   +20 mincí</string>
+    <string name="difficulty_hard">TĚŽKÁ  5×7   +35 mincí</string>
+    <string name="difficulty_hard_locked">TĚŽKÁ  5×7  (složte 5)</string>
+    <string name="star_rule">Za každou dokončenou úroveň je 1 hvězda</string>
+    <string name="puzzle_board">Hrací plocha</string>
+    <string name="image_error">Obrázek se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.</string>
+    <string name="retry">Zkusit znovu</string>
+    <string name="great">SKVĚLÉ!</string>
+    <string name="next_picture">DALŠÍ OBRÁZEK</string>
+    <string name="your_album">Vaše album</string>
+    <string name="close">Zavřít</string>
+    <string name="play_bonus">HRÁT  +30 mincí</string>
+    <string name="tap_to_unlock">Klepnutím odemknete</string>
+    <string name="unlock">Odemknout</string>
+    <string name="cancel">Zrušit</string>
+    <plurals name="unlock_question">
+        <item quantity="one">Odemknout tuto sbírku za %1$d minci?</item>
+        <item quantity="few">Odemknout tuto sbírku za %1$d mince?</item>
+        <item quantity="many">Odemknout tuto sbírku za %1$d mince?</item>
+        <item quantity="other">Odemknout tuto sbírku za %1$d mincí?</item>
+    </plurals>
+    <plurals name="unlock_missing">
+        <item quantity="one">Chybí vám %1$d mince.</item>
+        <item quantity="few">Chybí vám %1$d mince.</item>
+        <item quantity="many">Chybí vám %1$d mince.</item>
+        <item quantity="other">Chybí vám %1$d mincí.</item>
+    </plurals>
+    <string name="moves_format">Tahy: %1$d</string>
+    <string name="show_preview">VZOR</string>
+    <string name="close_preview">Vzorový obrázek, klepnutím zavřete</string>
+    <string name="hint">NÁPOVĚDA  30 mincí</string>
+    <plurals name="earned_coins">
+        <item quantity="one">+%1$d mince</item>
+        <item quantity="few">+%1$d mince</item>
+        <item quantity="many">+%1$d mince</item>
+        <item quantity="other">+%1$d mincí</item>
+    </plurals>
+    <string name="back_to_collection">DO SBÍRKY</string>
+    <string name="back_home">DOMŮ</string>
+    <string name="difficulty_easy_done">LEHKÁ  3×4   ✓</string>
+    <string name="difficulty_medium_done">STŘEDNÍ  4×5   ✓</string>
+    <string name="difficulty_hard_done">TĚŽKÁ  5×7   ✓</string>
+    <string name="view_album">ZOBRAZIT ALBUM</string>
+    <plurals name="album_no_badge">
+        <item quantity="one">Složen %1$d obrázek · zatím žádný odznak</item>
+        <item quantity="few">Složeny %1$d obrázky · zatím žádný odznak</item>
+        <item quantity="many">Složeno %1$d obrázku · zatím žádný odznak</item>
+        <item quantity="other">Složeno %1$d obrázků · zatím žádný odznak</item>
+    </plurals>
+    <string name="album_summary">Složeno: %1$d · Odznaky: %2$d</string>
+    <string name="album_empty">Zatím žádné obrázky. Složte jeden a objeví se tady.</string>
+    <string name="badge_earned">Odznak %1$s, získán</string>
+    <string name="badge_locked">Odznak %1$s, zatím nezískán, %2$d z %3$d</string>
+    <plurals name="streak_title">
+        <item quantity="one">Série: %1$d den!</item>
+        <item quantity="few">Série: %1$d dny!</item>
+        <item quantity="many">Série: %1$d dne!</item>
+        <item quantity="other">Série: %1$d dní!</item>
+    </plurals>
+    <string name="streak_none">Začněte sérii</string>
+    <string name="streak_hint_start">Vyhrajte jednu hru denně a získejte mince.</string>
+    <string name="streak_hint_keep">Vyhrajte dnes a udržte si sérii.</string>
+    <string name="streak_hint_tomorrow">Vraťte se zítra pro další.</string>
+    <string name="day_number">%1$d. den</string>
+    <string name="day_claimed">✓ %1$d. den</string>
+    <plurals name="claim">
+        <item quantity="one">VYZVEDNOUT %1$d MINCI</item>
+        <item quantity="few">VYZVEDNOUT %1$d MINCE</item>
+        <item quantity="many">VYZVEDNOUT %1$d MINCE</item>
+        <item quantity="other">VYZVEDNOUT %1$d MINCÍ</item>
+    </plurals>
+    <string name="close_caps">ZAVŘÍT</string>
+    <plurals name="hard_locked_hint">
+        <item quantity="one">Složte ještě %1$d obrázek a odemkněte těžkou úroveň.</item>
+        <item quantity="few">Složte ještě %1$d obrázky a odemkněte těžkou úroveň.</item>
+        <item quantity="many">Složte ještě %1$d obrázku a odemkněte těžkou úroveň.</item>
+        <item quantity="other">Složte ještě %1$d obrázků a odemkněte těžkou úroveň.</item>
+    </plurals>
+    <plurals name="hint_missing_coins">
+        <item quantity="one">Na nápovědu vám chybí %1$d mince. Vyhrávejte a získávejte mince.</item>
+        <item quantity="few">Na nápovědu vám chybí %1$d mince. Vyhrávejte a získávejte mince.</item>
+        <item quantity="many">Na nápovědu vám chybí %1$d mince. Vyhrávejte a získávejte mince.</item>
+        <item quantity="other">Na nápovědu vám chybí %1$d mincí. Vyhrávejte a získávejte mince.</item>
+    </plurals>
+    <string name="tutorial_text">Správné hrany spojí dílky k sobě</string>
+    <string name="chest">Truhla s odměnou</string>
+    <string name="chest_locked">%1$d/%2$d obrázků · složte celou sbírku: truhla (+%3$d mincí)</string>
+    <plurals name="chest_ready">
+        <item quantity="one">Sbírka je hotová! Klepněte na truhlu a získejte %1$d minci</item>
+        <item quantity="few">Sbírka je hotová! Klepněte na truhlu a získejte %1$d mince</item>
+        <item quantity="many">Sbírka je hotová! Klepněte na truhlu a získejte %1$d mince</item>
+        <item quantity="other">Sbírka je hotová! Klepněte na truhlu a získejte %1$d mincí</item>
+    </plurals>
+    <string name="chest_opened">%1$d/%2$d obrázků · truhla otevřena</string>
+    <plurals name="chest_missing">
+        <item quantity="one">Složte ještě %1$d obrázek a otevřete truhlu (+%2$d mincí).</item>
+        <item quantity="few">Složte ještě %1$d obrázky a otevřete truhlu (+%2$d mincí).</item>
+        <item quantity="many">Složte ještě %1$d obrázku a otevřete truhlu (+%2$d mincí).</item>
+        <item quantity="other">Složte ještě %1$d obrázků a otevřete truhlu (+%2$d mincí).</item>
+    </plurals>
+    <plurals name="chest_reward">
+        <item quantity="one">Získali jste %1$d minci!</item>
+        <item quantity="few">Získali jste %1$d mince!</item>
+        <item quantity="many">Získali jste %1$d mince!</item>
+        <item quantity="other">Získali jste %1$d mincí!</item>
+    </plurals>
+    <string name="chest_done">Odměnu za tuto sbírku už máte.</string>
+    <string name="import_title">Nová sbírka</string>
+    <string name="import_name">Název sbírky</string>
+    <string name="import_name_hint">Například: Moje kočky</string>
+    <string name="import_url">Webová stránka</string>
+    <string name="import_url_hint">Nechte prázdné pro hledání podle názvu</string>
+    <string name="import_name_missing">Zadejte název sbírky</string>
+    <string name="import_rights">Přidávejte jen obrázky, které máte právo používat.</string>
+    <string name="import_open">OTEVŘÍT STRÁNKU</string>
+    <string name="import_collect">ZÍSKAT OBRÁZKY</string>
+    <string name="import_no_pictures">Zatím žádné obrázky. Počkejte na načtení, sjeďte dolů a zkuste to znovu.</string>
+    <string name="import_pick_title">Vyberte obrázky</string>
+    <string name="import_selected">Vybráno %1$d z %2$d</string>
+    <string name="import_all_added">Obrázky z této stránky už ve sbírce jsou.</string>
+    <plurals name="import_full">
+        <item quantity="one">Sbírka pojme nejvýše %1$d obrázek. Nejdřív jeden odznačte.</item>
+        <item quantity="few">Sbírka pojme nejvýše %1$d obrázky. Nejdřív jeden odznačte.</item>
+        <item quantity="many">Sbírka pojme nejvýše %1$d obrázku. Nejdřív jeden odznačte.</item>
+        <item quantity="other">Sbírka pojme nejvýše %1$d obrázků. Nejdřív jeden odznačte.</item>
+    </plurals>
+    <plurals name="import_add">
+        <item quantity="one">PŘIDAT %1$d OBRÁZEK</item>
+        <item quantity="few">PŘIDAT %1$d OBRÁZKY</item>
+        <item quantity="many">PŘIDAT %1$d OBRÁZKU</item>
+        <item quantity="other">PŘIDAT %1$d OBRÁZKŮ</item>
+    </plurals>
+    <string name="import_progress">Stahování %1$d/%2$d</string>
+    <plurals name="import_done">
+        <item quantity="one">Přidán %1$d obrázek.</item>
+        <item quantity="few">Přidány %1$d obrázky.</item>
+        <item quantity="many">Přidáno %1$d obrázku.</item>
+        <item quantity="other">Přidáno %1$d obrázků.</item>
+    </plurals>
+    <string name="import_done_skipped">Přidáno: %1$d. Přeskočeno (příliš malé nebo chyba): %2$d.</string>
+    <string name="import_nothing">Žádný obrázek nešel použít: jsou příliš malé nebo se nestáhly.</string>
+    <string name="import_failed">Obrázky se nepodařilo uložit. Zkontrolujte volné místo a zkuste to znovu.</string>
+    <string name="own_progress">%1$d/%2$d obrázků</string>
+    <string name="delete_collection">Smazat sbírku</string>
+    <string name="delete_question">Smazat tuto sbírku i s obrázky, hvězdami a rozehranými hrami?</string>
+    <string name="delete">Smazat</string>
+    <string name="difficulty_easy_free">LEHKÁ  3×4</string>
+    <string name="difficulty_medium_free">STŘEDNÍ  4×5</string>
+    <string name="difficulty_hard_free">TĚŽKÁ  5×7</string>
+    <string name="import_page_crashed">Stránka byla příliš náročná a zavřela se. Zkuste jinou.</string>
+    <string name="set_wallpaper">NASTAVIT JAKO TAPETU</string>
+    <string name="set_wallpaper_title">Nastavit tapetu na</string>
+    <string name="wallpaper_home">Plocha</string>
+    <string name="wallpaper_lock">Zamykací obrazovka</string>
+    <string name="wallpaper_both">Obojí</string>
+    <string name="wallpaper_done">Tapeta nastavena</string>
+    <string name="wallpaper_failed">Tapetu se nepodařilo nastavit. Původní zůstala.</string>
+    <string name="wallpaper_forbidden">Toto zařízení neumožňuje měnit tapetu.</string>
+    <string name="wallpaper_drag">Přetažením obrázku vyberte, co zachovat</string>
+    <string name="wallpaper_preview">Náhled tapety</string>
+    <string name="crop_back">Posunout rámeček zpět</string>
+    <string name="crop_forward">Posunout rámeček vpřed</string>
+    <string name="replay">HRÁT ZNOVU</string>
+    <string name="lock_covered_title">Zamykací obrazovka je překrytá</string>
+    <string name="lock_covered_text">Obrázek je nastaven, ale kolotoč tapet v telefonu zobrazuje na zamykací obrazovce vlastní fotky. Vypněte ho v nastavení a tapetu nastavte znovu.</string>
+    <string name="open_settings">Otevřít nastavení</string>
+    <string name="filter_fit">Vhodné</string>
+    <string name="filter_all">Vše</string>
+    <string name="filter_empty">Žádné obrázky této velikosti</string>
+    <string name="import_measuring">Měření %1$d/%2$d</string>
+    <string name="import_picture_size">Obrázek %1$d, %2$s</string>
+    <string name="import_too_small">Tento obrázek je na puzzle příliš malý (pod 500 px).</string>
+    <string name="filter_unmeasured">Velikost obrázků se nepodařilo změřit. Najdete je ve Vše.</string>
+    <string name="browser_hint">Adresa nebo hledaný výraz</string>
+    <string name="browser_back">Předchozí stránka</string>
+    <string name="browser_forward">Další stránka</string>
+    <string name="browser_reload">Obnovit</string>
+    <string name="browser_stop">Zastavit načítání</string>
+    <string name="browser_https_only">Lze otevřít jen stránky https.</string>
+    <string name="import_open_result">Otevřete stránku z výsledků a pak získejte obrázky.</string>
+    <string name="ad_label">Reklama</string>
+    <string name="ad_reward_text">Zhlédněte krátkou reklamu a získejte mince na nápovědy.</string>
+    <string name="ad_watch">Zhlédnout reklamu</string>
+    <string name="ad_skip">Přeskočit</string>
+    <plurals name="ad_rewarded">
+        <item quantity="one">Získána %1$d mince</item>
+        <item quantity="few">Získány %1$d mince</item>
+        <item quantity="many">Získáno %1$d mince</item>
+        <item quantity="other">Získáno %1$d mincí</item>
+    </plurals>
+    <string name="double_coins">ZDVOJNÁSOBIT MINCE</string>
+    <plurals name="double_coins_text">
+        <item quantity="one">Zhlédněte krátkou reklamu a získejte o %1$d minci navíc.</item>
+        <item quantity="few">Zhlédněte krátkou reklamu a získejte o %1$d mince navíc.</item>
+        <item quantity="many">Zhlédněte krátkou reklamu a získejte o %1$d mince navíc.</item>
+        <item quantity="other">Zhlédněte krátkou reklamu a získejte o %1$d mincí navíc.</item>
+    </plurals>
+    <string name="privacy">Soukromí</string>
+    <plurals name="ad_watch_for_coins">
+        <item quantity="one">Reklama: +%1$d mince</item>
+        <item quantity="few">Reklama: +%1$d mince</item>
+        <item quantity="many">Reklama: +%1$d mince</item>
+        <item quantity="other">Reklama: +%1$d mincí</item>
+    </plurals>
+    <string name="ad_loading">Načítání reklamy…</string>
+    <string name="ad_unavailable">Reklama ještě není připravená. Zkuste to později.</string>
+    <plurals name="hint_missing_title">
+        <item quantity="one">Chybí vám %1$d mince</item>
+        <item quantity="few">Chybí vám %1$d mince</item>
+        <item quantity="many">Chybí vám %1$d mince</item>
+        <item quantity="other">Chybí vám %1$d mincí</item>
+    </plurals>
+    <plurals name="moves_count">
+        <item quantity="one">%1$d tah</item>
+        <item quantity="few">%1$d tahy</item>
+        <item quantity="many">%1$d tahu</item>
+        <item quantity="other">%1$d tahů</item>
+    </plurals>
+</resources>

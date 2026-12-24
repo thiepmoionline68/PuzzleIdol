@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Quay lại</string>
+    <string name="coins">Số xu</string>
+    <plurals name="streak_days">
+        <item quantity="other">%1$d ngày</item>
+    </plurals>
+    <string name="locked">Đang khoá</string>
+    <string name="stars_format">%1$d/3 sao</string>
+    <string name="tutorial_title">Kéo để đổi chỗ!</string>
+    <string name="try_now">THỬ NGAY</string>
+    <string name="home_title">Trang chủ</string>
+    <string name="play">CHƠI</string>
+    <string name="load_error">Không tải được dữ liệu</string>
+    <string name="collections">Bộ sưu tập</string>
+    <string name="daily_picture">Tranh hôm nay</string>
+    <string name="album">Album</string>
+    <string name="streak">Chuỗi ngày</string>
+    <string name="choose_difficulty">Chọn độ khó</string>
+    <string name="difficulty_easy">DỄ  3×4   +10 xu</string>
+    <string name="difficulty_medium">VỪA  4×5   +20 xu</string>
+    <string name="difficulty_hard">KHÓ  5×7   +35 xu</string>
+    <string name="difficulty_hard_locked">KHÓ  5×7  (xong 5 ảnh)</string>
+    <string name="star_rule">Mỗi mức hoàn thành được 1 sao</string>
+    <string name="puzzle_board">Bàn ghép</string>
+    <string name="image_error">Không tải được ảnh. Kiểm tra mạng rồi thử lại.</string>
+    <string name="retry">Thử lại</string>
+    <string name="great">TUYỆT VỜI!</string>
+    <string name="next_picture">ẢNH TIẾP THEO</string>
+    <string name="your_album">Album của bạn</string>
+    <string name="close">Đóng</string>
+    <string name="play_bonus">CHƠI  +30 xu</string>
+    <string name="tap_to_unlock">Chạm để mở</string>
+    <string name="unlock">Mở khoá</string>
+    <string name="cancel">Huỷ</string>
+    <plurals name="unlock_question">
+        <item quantity="other">Mở bộ này với %1$d xu?</item>
+    </plurals>
+    <plurals name="unlock_missing">
+        <item quantity="other">Bạn còn thiếu %1$d xu.</item>
+    </plurals>
+    <string name="moves_format">Lượt: %1$d</string>
+    <string name="show_preview">XEM MẪU</string>
+    <string name="close_preview">Ảnh mẫu, chạm để đóng</string>
+    <string name="hint">GỢI Ý  30 xu</string>
+    <plurals name="earned_coins">
+        <item quantity="other">+%1$d xu</item>
+    </plurals>
+    <string name="back_to_collection">VỀ BỘ SƯU TẬP</string>
+    <string name="back_home">VỀ TRANG CHỦ</string>
+    <string name="difficulty_easy_done">DỄ  3×4   ✓</string>
+    <string name="difficulty_medium_done">VỪA  4×5   ✓</string>
+    <string name="difficulty_hard_done">KHÓ  5×7   ✓</string>
+    <string name="view_album">XEM ALBUM</string>
+    <plurals name="album_no_badge">
+        <item quantity="other">%1$d ảnh đã ghép · chưa có huy hiệu</item>
+    </plurals>
+    <string name="album_summary">%1$d ảnh đã ghép · %2$d huy hiệu</string>
+    <string name="album_empty">Chưa có ảnh nào. Ghép xong một ảnh để thêm vào đây.</string>
+    <string name="badge_earned">Huy hiệu %1$s, đã đạt</string>
+    <string name="badge_locked">Huy hiệu %1$s, chưa đạt, %2$d trên %3$d ảnh</string>
+    <plurals name="streak_title">
+        <item quantity="other">Chuỗi %1$d ngày!</item>
+    </plurals>
+    <string name="streak_none">Bắt đầu chuỗi ngày</string>
+    <string name="streak_hint_start">Thắng 1 ván mỗi ngày để nhận xu.</string>
+    <string name="streak_hint_keep">Thắng 1 ván hôm nay để giữ chuỗi.</string>
+    <string name="streak_hint_tomorrow">Mai quay lại để nhận tiếp.</string>
+    <string name="day_number">Ngày %1$d</string>
+    <string name="day_claimed">✓ Ngày %1$d</string>
+    <plurals name="claim">
+        <item quantity="other">NHẬN %1$d XU</item>
+    </plurals>
+    <string name="close_caps">ĐÓNG</string>
+    <plurals name="hard_locked_hint">
+        <item quantity="other">Ghép xong thêm %1$d ảnh nữa để mở mức Khó.</item>
+    </plurals>
+    <plurals name="hint_missing_coins">
+        <item quantity="other">Bạn còn thiếu %1$d xu để dùng gợi ý. Thắng thêm ván để kiếm xu.</item>
+    </plurals>
+    <string name="tutorial_text">Ghép đúng cạnh, các mảnh sẽ dính lại</string>
+    <string name="chest">Rương thưởng</string>
+    <string name="chest_locked">%1$d/%2$d ảnh · đủ bộ mở rương %3$d xu</string>
+    <plurals name="chest_ready">
+        <item quantity="other">Đủ bộ! Chạm rương để nhận %1$d xu</item>
+    </plurals>
+    <string name="chest_opened">%1$d/%2$d ảnh · đã mở rương</string>
+    <plurals name="chest_missing">
+        <item quantity="other">Ghép thêm %1$d ảnh để mở rương %2$d xu.</item>
+    </plurals>
+    <plurals name="chest_reward">
+        <item quantity="other">Bạn nhận được %1$d xu!</item>
+    </plurals>
+    <string name="chest_done">Bạn đã nhận thưởng của bộ này.</string>
+    <string name="import_title">Tạo bộ mới</string>
+    <string name="import_name">Tên bộ sưu tập</string>
+    <string name="import_name_hint">Ví dụ: Mèo của tôi</string>
+    <string name="import_url">Trang web</string>
+    <string name="import_url_hint">Để trống để tìm theo tên bộ</string>
+    <string name="import_name_missing">Nhập tên bộ sưu tập</string>
+    <string name="import_rights">Chỉ nhập ảnh bạn có quyền sử dụng.</string>
+    <string name="import_open">MỞ TRANG</string>
+    <string name="import_collect">LẤY ẢNH</string>
+    <string name="import_no_pictures">Chưa thấy ảnh nào. Đợi trang tải xong, cuộn xuống rồi thử lại.</string>
+    <string name="import_pick_title">Chọn ảnh</string>
+    <string name="import_selected">Đã chọn %1$d trong %2$d ảnh</string>
+    <string name="import_all_added">Các ảnh trên trang này đã có trong bộ.</string>
+    <plurals name="import_full">
+        <item quantity="other">Mỗi bộ tối đa %1$d ảnh. Bỏ chọn một ảnh trước.</item>
+    </plurals>
+    <plurals name="import_add">
+        <item quantity="other">THÊM %1$d ẢNH</item>
+    </plurals>
+    <string name="import_progress">Đang tải %1$d/%2$d</string>
+    <plurals name="import_done">
+        <item quantity="other">Đã thêm %1$d ảnh.</item>
+    </plurals>
+    <string name="import_done_skipped">Đã thêm %1$d ảnh, bỏ qua %2$d ảnh quá nhỏ hoặc tải lỗi.</string>
+    <string name="import_nothing">Không ảnh nào dùng được: ảnh quá nhỏ hoặc tải lỗi.</string>
+    <string name="import_failed">Không lưu được ảnh. Kiểm tra dung lượng máy rồi thử lại.</string>
+    <string name="own_progress">%1$d/%2$d ảnh</string>
+    <string name="delete_collection">Xoá bộ sưu tập</string>
+    <string name="delete_question">Xoá bộ này cùng ảnh, sao và ván đang chơi?</string>
+    <string name="delete">Xoá</string>
+    <string name="difficulty_easy_free">DỄ  3×4</string>
+    <string name="difficulty_medium_free">VỪA  4×5</string>
+    <string name="difficulty_hard_free">KHÓ  5×7</string>
+    <string name="import_page_crashed">Trang này quá nặng nên đã bị đóng. Thử một trang khác.</string>
+    <string name="set_wallpaper">ĐẶT LÀM HÌNH NỀN</string>
+    <string name="set_wallpaper_title">Đặt hình nền cho</string>
+    <string name="wallpaper_home">Màn hình chính</string>
+    <string name="wallpaper_lock">Màn hình khoá</string>
+    <string name="wallpaper_both">Cả hai</string>
+    <string name="wallpaper_done">Đã đặt hình nền</string>
+    <string name="wallpaper_failed">Không đặt được hình nền. Hình nền cũ vẫn giữ nguyên.</string>
+    <string name="wallpaper_forbidden">Máy này không cho đổi hình nền.</string>
+    <string name="wallpaper_drag">Kéo ảnh để chọn phần muốn giữ</string>
+    <string name="wallpaper_preview">Xem trước hình nền</string>
+    <string name="crop_back">Dịch khung về trước</string>
+    <string name="crop_forward">Dịch khung về sau</string>
+    <string name="replay">CHƠI LẠI</string>
+    <string name="lock_covered_title">Màn hình khoá đang bị che</string>
+    <string name="lock_covered_text">Ảnh đã được đặt, nhưng Băng chuyền hình nền (Wallpaper Carousel) của máy đang hiện ảnh riêng trên màn hình khoá. Tắt nó trong cài đặt, rồi đặt hình nền lại.</string>
+    <string name="open_settings">Mở cài đặt</string>
+    <string name="filter_fit">Đạt</string>
+    <string name="filter_all">Tất cả</string>
+    <string name="filter_empty">Không có ảnh cỡ này</string>
+    <string name="import_measuring">Đang đo %1$d/%2$d</string>
+    <string name="import_picture_size">Ảnh %1$d, %2$s</string>
+    <string name="import_too_small">Ảnh này quá nhỏ để ghép (dưới 500 px).</string>
+    <string name="filter_unmeasured">Không đo được kích cỡ ảnh. Xem ở mục Tất cả.</string>
+    <string name="browser_hint">Địa chỉ hoặc từ cần tìm</string>
+    <string name="browser_back">Trang trước</string>
+    <string name="browser_forward">Trang sau</string>
+    <string name="browser_reload">Tải lại</string>
+    <string name="browser_stop">Dừng tải</string>
+    <string name="browser_https_only">Chỉ mở được trang https.</string>
+    <string name="import_open_result">Hãy mở một trang web trong kết quả rồi lấy ảnh.</string>
+    <string name="ad_label">Quảng cáo</string>
+    <string name="ad_reward_text">Xem một quảng cáo ngắn để nhận xu dùng cho gợi ý.</string>
+    <string name="ad_watch">Xem quảng cáo</string>
+    <string name="ad_skip">Bỏ qua</string>
+    <plurals name="ad_rewarded">
+        <item quantity="other">Đã nhận %1$d xu</item>
+    </plurals>
+    <string name="double_coins">NHÂN ĐÔI XU</string>
+    <plurals name="double_coins_text">
+        <item quantity="other">Xem một quảng cáo ngắn để nhận thêm %1$d xu.</item>
+    </plurals>
+    <string name="privacy">Quyền riêng tư</string>
+    <plurals name="ad_watch_for_coins">
+        <item quantity="other">Xem quảng cáo +%1$d xu</item>
+    </plurals>
+    <string name="ad_loading">Đang tải quảng cáo…</string>
+    <string name="ad_unavailable">Chưa tải được quảng cáo. Thử lại sau.</string>
+    <plurals name="hint_missing_title">
+        <item quantity="other">Bạn còn thiếu %1$d xu</item>
+    </plurals>
+    <plurals name="moves_count">
+        <item quantity="other">%1$d lượt</item>
+    </plurals>
+</resources>

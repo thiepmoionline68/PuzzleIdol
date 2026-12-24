@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Kembali</string>
+    <string name="coins">Koin</string>
+    <plurals name="streak_days">
+        <item quantity="other">%1$d hari</item>
+    </plurals>
+    <string name="locked">Terkunci</string>
+    <string name="stars_format">%1$d/3 bintang</string>
+    <string name="tutorial_title">Geser untuk menukar!</string>
+    <string name="try_now">COBA</string>
+    <string name="home_title">Beranda</string>
+    <string name="play">MAIN</string>
+    <string name="load_error">Gagal memuat data</string>
+    <string name="collections">Koleksi</string>
+    <string name="daily_picture">Gambar hari ini</string>
+    <string name="album">Album</string>
+    <string name="streak">Rentetan harian</string>
+    <string name="choose_difficulty">Pilih tingkat</string>
+    <string name="difficulty_easy">MUDAH  3×4   +10 koin</string>
+    <string name="difficulty_medium">SEDANG  4×5   +20 koin</string>
+    <string name="difficulty_hard">SULIT  5×7   +35 koin</string>
+    <string name="difficulty_hard_locked">SULIT  5×7  (selesaikan 5)</string>
+    <string name="star_rule">Setiap tingkat yang selesai memberi 1 bintang</string>
+    <string name="puzzle_board">Papan puzzle</string>
+    <string name="image_error">Gagal memuat gambar. Periksa koneksi lalu coba lagi.</string>
+    <string name="retry">Coba lagi</string>
+    <string name="great">HEBAT!</string>
+    <string name="next_picture">GAMBAR BERIKUTNYA</string>
+    <string name="your_album">Album kamu</string>
+    <string name="close">Tutup</string>
+    <string name="play_bonus">MAIN  +30 koin</string>
+    <string name="tap_to_unlock">Ketuk untuk membuka</string>
+    <string name="unlock">Buka</string>
+    <string name="cancel">Batal</string>
+    <plurals name="unlock_question">
+        <item quantity="other">Buka koleksi ini dengan %1$d koin?</item>
+    </plurals>
+    <plurals name="unlock_missing">
+        <item quantity="other">Kamu kurang %1$d koin.</item>
+    </plurals>
+    <string name="moves_format">Langkah: %1$d</string>
+    <string name="show_preview">LIHAT CONTOH</string>
+    <string name="close_preview">Gambar contoh, ketuk untuk menutup</string>
+    <string name="hint">PETUNJUK  30 koin</string>
+    <plurals name="earned_coins">
+        <item quantity="other">+%1$d koin</item>
+    </plurals>
+    <string name="back_to_collection">KE KOLEKSI</string>
+    <string name="back_home">KE BERANDA</string>
+    <string name="difficulty_easy_done">MUDAH  3×4   ✓</string>
+    <string name="difficulty_medium_done">SEDANG  4×5   ✓</string>
+    <string name="difficulty_hard_done">SULIT  5×7   ✓</string>
+    <string name="view_album">LIHAT ALBUM</string>
+    <plurals name="album_no_badge">
+        <item quantity="other">%1$d gambar selesai · belum ada lencana</item>
+    </plurals>
+    <string name="album_summary">Selesai: %1$d · Lencana: %2$d</string>
+    <string name="album_empty">Belum ada gambar. Selesaikan satu untuk menambahkannya di sini.</string>
+    <string name="badge_earned">Lencana %1$s, diraih</string>
+    <string name="badge_locked">Lencana %1$s, belum diraih, %2$d dari %3$d</string>
+    <plurals name="streak_title">
+        <item quantity="other">Rentetan %1$d hari!</item>
+    </plurals>
+    <string name="streak_none">Mulai rentetanmu</string>
+    <string name="streak_hint_start">Menangkan satu permainan setiap hari untuk dapat koin.</string>
+    <string name="streak_hint_keep">Menangkan satu permainan hari ini agar rentetan berlanjut.</string>
+    <string name="streak_hint_tomorrow">Kembali besok untuk dapat lagi.</string>
+    <string name="day_number">Hari %1$d</string>
+    <string name="day_claimed">✓ Hari %1$d</string>
+    <plurals name="claim">
+        <item quantity="other">KLAIM %1$d KOIN</item>
+    </plurals>
+    <string name="close_caps">TUTUP</string>
+    <plurals name="hard_locked_hint">
+        <item quantity="other">Selesaikan %1$d gambar lagi untuk membuka Sulit.</item>
+    </plurals>
+    <plurals name="hint_missing_coins">
+        <item quantity="other">Kamu kurang %1$d koin untuk petunjuk. Menangkan lebih banyak permainan untuk dapat koin.</item>
+    </plurals>
+    <string name="tutorial_text">Sisi yang cocok akan menyatukan kepingan</string>
+    <string name="chest">Peti hadiah</string>
+    <string name="chest_locked">%1$d/%2$d gambar · lengkapi set untuk peti (+%3$d koin)</string>
+    <plurals name="chest_ready">
+        <item quantity="other">Set lengkap! Ketuk peti untuk dapat %1$d koin</item>
+    </plurals>
+    <string name="chest_opened">%1$d/%2$d gambar · peti sudah dibuka</string>
+    <plurals name="chest_missing">
+        <item quantity="other">Selesaikan %1$d gambar lagi untuk membuka peti (+%2$d koin).</item>
+    </plurals>
+    <plurals name="chest_reward">
+        <item quantity="other">Kamu dapat %1$d koin!</item>
+    </plurals>
+    <string name="chest_done">Kamu sudah mengambil hadiah set ini.</string>
+    <string name="import_title">Koleksi baru</string>
+    <string name="import_name">Nama koleksi</string>
+    <string name="import_name_hint">Contoh: Kucingku</string>
+    <string name="import_url">Situs web</string>
+    <string name="import_url_hint">Kosongkan untuk mencari berdasarkan nama</string>
+    <string name="import_name_missing">Masukkan nama koleksi</string>
+    <string name="import_rights">Impor hanya gambar yang berhak kamu gunakan.</string>
+    <string name="import_open">BUKA HALAMAN</string>
+    <string name="import_collect">AMBIL GAMBAR</string>
+    <string name="import_no_pictures">Belum ada gambar. Tunggu halaman termuat, gulir ke bawah, lalu coba lagi.</string>
+    <string name="import_pick_title">Pilih gambar</string>
+    <string name="import_selected">%1$d dari %2$d dipilih</string>
+    <string name="import_all_added">Gambar di halaman ini sudah ada di koleksi.</string>
+    <plurals name="import_full">
+        <item quantity="other">Satu koleksi maksimal %1$d gambar. Batalkan satu pilihan dulu.</item>
+    </plurals>
+    <plurals name="import_add">
+        <item quantity="other">TAMBAH %1$d GAMBAR</item>
+    </plurals>
+    <string name="import_progress">Mengunduh %1$d/%2$d</string>
+    <plurals name="import_done">
+        <item quantity="other">%1$d gambar ditambahkan.</item>
+    </plurals>
+    <string name="import_done_skipped">Ditambahkan: %1$d. Dilewati (terlalu kecil atau gagal): %2$d.</string>
+    <string name="import_nothing">Tidak ada gambar yang bisa dipakai: terlalu kecil atau gagal diunduh.</string>
+    <string name="import_failed">Gagal menyimpan gambar. Periksa ruang kosong lalu coba lagi.</string>
+    <string name="own_progress">%1$d/%2$d gambar</string>
+    <string name="delete_collection">Hapus koleksi</string>
+    <string name="delete_question">Hapus koleksi ini beserta gambar, bintang, dan permainan yang belum selesai?</string>
+    <string name="delete">Hapus</string>
+    <string name="difficulty_easy_free">MUDAH  3×4</string>
+    <string name="difficulty_medium_free">SEDANG  4×5</string>
+    <string name="difficulty_hard_free">SULIT  5×7</string>
+    <string name="import_page_crashed">Halaman ini terlalu berat sehingga ditutup. Coba halaman lain.</string>
+    <string name="set_wallpaper">JADIKAN WALLPAPER</string>
+    <string name="set_wallpaper_title">Pasang wallpaper di</string>
+    <string name="wallpaper_home">Layar utama</string>
+    <string name="wallpaper_lock">Layar kunci</string>
+    <string name="wallpaper_both">Keduanya</string>
+    <string name="wallpaper_done">Wallpaper terpasang</string>
+    <string name="wallpaper_failed">Gagal memasang wallpaper. Wallpaper lama tetap dipakai.</string>
+    <string name="wallpaper_forbidden">Perangkat ini tidak mengizinkan ganti wallpaper.</string>
+    <string name="wallpaper_drag">Geser gambar untuk memilih bagian yang dipakai</string>
+    <string name="wallpaper_preview">Pratinjau wallpaper</string>
+    <string name="crop_back">Geser bingkai ke belakang</string>
+    <string name="crop_forward">Geser bingkai ke depan</string>
+    <string name="replay">MAIN LAGI</string>
+    <string name="lock_covered_title">Layar kunci tertutup</string>
+    <string name="lock_covered_text">Gambar sudah dipasang, tetapi korsel wallpaper ponselmu menampilkan gambarnya sendiri di layar kunci. Matikan di Setelan, lalu pasang lagi wallpapernya.</string>
+    <string name="open_settings">Buka Setelan</string>
+    <string name="filter_fit">Layak</string>
+    <string name="filter_all">Semua</string>
+    <string name="filter_empty">Tidak ada gambar ukuran ini</string>
+    <string name="import_measuring">Mengukur %1$d/%2$d</string>
+    <string name="import_picture_size">Gambar %1$d, %2$s</string>
+    <string name="import_too_small">Gambar ini terlalu kecil untuk puzzle (di bawah 500 px).</string>
+    <string name="filter_unmeasured">Gambar tidak bisa diukur. Lihat di Semua.</string>
+    <string name="browser_hint">Alamat atau kata pencarian</string>
+    <string name="browser_back">Halaman sebelumnya</string>
+    <string name="browser_forward">Halaman berikutnya</string>
+    <string name="browser_reload">Muat ulang</string>
+    <string name="browser_stop">Hentikan</string>
+    <string name="browser_https_only">Hanya halaman https yang bisa dibuka.</string>
+    <string name="import_open_result">Buka halaman dari hasil pencarian, lalu ambil gambarnya.</string>
+    <string name="ad_label">Iklan</string>
+    <string name="ad_reward_text">Tonton iklan singkat untuk dapat koin petunjuk.</string>
+    <string name="ad_watch">Tonton iklan</string>
+    <string name="ad_skip">Lewati</string>
+    <plurals name="ad_rewarded">
+        <item quantity="other">Kamu dapat %1$d koin</item>
+    </plurals>
+    <string name="double_coins">GANDAKAN KOIN</string>
+    <plurals name="double_coins_text">
+        <item quantity="other">Tonton iklan singkat untuk dapat %1$d koin lagi.</item>
+    </plurals>
+    <string name="privacy">Privasi</string>
+    <plurals name="ad_watch_for_coins">
+        <item quantity="other">Tonton iklan: +%1$d koin</item>
+    </plurals>
+    <string name="ad_loading">Memuat iklan…</string>
+    <string name="ad_unavailable">Iklan belum siap. Coba lagi nanti.</string>
+    <plurals name="hint_missing_title">
+        <item quantity="other">Kamu kurang %1$d koin</item>
+    </plurals>
+    <plurals name="moves_count">
+        <item quantity="other">%1$d langkah</item>
+    </plurals>
+</resources>

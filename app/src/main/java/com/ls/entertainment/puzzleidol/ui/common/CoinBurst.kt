@@ -33,7 +33,7 @@ private fun Context.animationsOff() =
  * each lands, ending with a "+amount" badge. With animations off only the number changes.
  */
 fun flyCoins(root: ViewGroup, chip: View, counter: CoinCounter, amount: Int) {
-    chip.announceForAccessibility(root.context.getString(R.string.ad_rewarded, amount))
+    chip.announceForAccessibility(root.resources.getQuantityString(R.plurals.ad_rewarded, amount, amount))
     if (root.context.animationsOff() || root.width == 0) {
         counter.thaw()
         return
@@ -42,8 +42,9 @@ fun flyCoins(root: ViewGroup, chip: View, counter: CoinCounter, amount: Int) {
     val size = (30 * density).toInt()
     val rootAt = IntArray(2).also(root::getLocationInWindow)
     val chipAt = IntArray(2).also(chip::getLocationInWindow)
-    // Over the coin icon at the left of the chip.
-    val end = PointF(chipAt[0] - rootAt[0] + 8 * density, chipAt[1] - rootAt[1] + (chip.height - size) / 2f)
+    // Over the coin icon, at the start of the chip: the right in right to left languages.
+    val iconX = if (chip.layoutDirection == View.LAYOUT_DIRECTION_RTL) chip.width - size - 8 * density else 8 * density
+    val end = PointF(chipAt[0] - rootAt[0] + iconX, chipAt[1] - rootAt[1] + (chip.height - size) / 2f)
     val start = PointF((root.width - size) / 2f, (root.height - size) / 2f)
 
     var landed = 0

@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">वापस</string>
+    <string name="coins">सिक्के</string>
+    <plurals name="streak_days">
+        <item quantity="one">%1$d दिन</item>
+        <item quantity="other">%1$d दिन</item>
+    </plurals>
+    <string name="locked">लॉक है</string>
+    <string name="stars_format">%1$d/3 तारे</string>
+    <string name="tutorial_title">बदलने के लिए खींचें!</string>
+    <string name="try_now">आज़माएँ</string>
+    <string name="home_title">होम</string>
+    <string name="play">खेलें</string>
+    <string name="load_error">डेटा लोड नहीं हो सका</string>
+    <string name="collections">संग्रह</string>
+    <string name="daily_picture">आज की तस्वीर</string>
+    <string name="album">एल्बम</string>
+    <string name="streak">रोज़ की लड़ी</string>
+    <string name="choose_difficulty">स्तर चुनें</string>
+    <string name="difficulty_easy">आसान  3×4   +10 सिक्के</string>
+    <string name="difficulty_medium">मध्यम  4×5   +20 सिक्के</string>
+    <string name="difficulty_hard">कठिन  5×7   +35 सिक्के</string>
+    <string name="difficulty_hard_locked">कठिन  5×7  (5 पूरी करें)</string>
+    <string name="star_rule">हर पूरे किए स्तर पर 1 तारा</string>
+    <string name="puzzle_board">पहेली बोर्ड</string>
+    <string name="image_error">तस्वीर लोड नहीं हुई। कनेक्शन जाँचकर फिर कोशिश करें।</string>
+    <string name="retry">फिर कोशिश करें</string>
+    <string name="great">शानदार!</string>
+    <string name="next_picture">अगली तस्वीर</string>
+    <string name="your_album">आपका एल्बम</string>
+    <string name="close">बंद करें</string>
+    <string name="play_bonus">खेलें  +30 सिक्के</string>
+    <string name="tap_to_unlock">खोलने के लिए टैप करें</string>
+    <string name="unlock">खोलें</string>
+    <string name="cancel">रद्द करें</string>
+    <plurals name="unlock_question">
+        <item quantity="one">%1$d सिक्के में यह संग्रह खोलें?</item>
+        <item quantity="other">%1$d सिक्कों में यह संग्रह खोलें?</item>
+    </plurals>
+    <plurals name="unlock_missing">
+        <item quantity="one">आपको %1$d सिक्का और चाहिए।</item>
+        <item quantity="other">आपको %1$d सिक्के और चाहिए।</item>
+    </plurals>
+    <string name="moves_format">चालें: %1$d</string>
+    <string name="show_preview">नमूना देखें</string>
+    <string name="close_preview">नमूना तस्वीर, बंद करने के लिए टैप करें</string>
+    <string name="hint">संकेत  30 सिक्के</string>
+    <plurals name="earned_coins">
+        <item quantity="one">+%1$d सिक्का</item>
+        <item quantity="other">+%1$d सिक्के</item>
+    </plurals>
+    <string name="back_to_collection">संग्रह पर जाएँ</string>
+    <string name="back_home">होम पर जाएँ</string>
+    <string name="difficulty_easy_done">आसान  3×4   ✓</string>
+    <string name="difficulty_medium_done">मध्यम  4×5   ✓</string>
+    <string name="difficulty_hard_done">कठिन  5×7   ✓</string>
+    <string name="view_album">एल्बम देखें</string>
+    <plurals name="album_no_badge">
+        <item quantity="one">%1$d तस्वीर पूरी · अभी कोई बैज नहीं</item>
+        <item quantity="other">%1$d तस्वीरें पूरी · अभी कोई बैज नहीं</item>
+    </plurals>
+    <string name="album_summary">पूरी: %1$d · बैज: %2$d</string>
+    <string name="album_empty">अभी कोई तस्वीर नहीं। एक पूरी करें, वह यहाँ दिखेगी।</string>
+    <string name="badge_earned">%1$s बैज, मिल गया</string>
+    <string name="badge_locked">%1$s बैज, अभी नहीं मिला, %3$d में से %2$d</string>
+    <plurals name="streak_title">
+        <item quantity="one">%1$d दिन की लड़ी!</item>
+        <item quantity="other">%1$d दिन की लड़ी!</item>
+    </plurals>
+    <string name="streak_none">अपनी लड़ी शुरू करें</string>
+    <string name="streak_hint_start">सिक्के पाने के लिए रोज़ एक खेल जीतें।</string>
+    <string name="streak_hint_keep">लड़ी बनाए रखने के लिए आज एक खेल जीतें।</string>
+    <string name="streak_hint_tomorrow">और पाने के लिए कल फिर आएँ।</string>
+    <string name="day_number">दिन %1$d</string>
+    <string name="day_claimed">✓ दिन %1$d</string>
+    <plurals name="claim">
+        <item quantity="one">%1$d सिक्का लें</item>
+        <item quantity="other">%1$d सिक्के लें</item>
+    </plurals>
+    <string name="close_caps">बंद करें</string>
+    <plurals name="hard_locked_hint">
+        <item quantity="one">कठिन स्तर खोलने के लिए %1$d तस्वीर और पूरी करें।</item>
+        <item quantity="other">कठिन स्तर खोलने के लिए %1$d तस्वीरें और पूरी करें।</item>
+    </plurals>
+    <plurals name="hint_missing_coins">
+        <item quantity="one">संकेत के लिए %1$d सिक्का और चाहिए। सिक्के कमाने के लिए और खेल जीतें।</item>
+        <item quantity="other">संकेत के लिए %1$d सिक्के और चाहिए। सिक्के कमाने के लिए और खेल जीतें।</item>
+    </plurals>
+    <string name="tutorial_text">सही किनारे टुकड़ों को जोड़ देते हैं</string>
+    <string name="chest">इनाम का संदूक</string>
+    <string name="chest_locked">%1$d/%2$d तस्वीरें · पूरा सेट करें और संदूक पाएँ (+%3$d सिक्के)</string>
+    <plurals name="chest_ready">
+        <item quantity="one">सेट पूरा! %1$d सिक्का पाने के लिए संदूक टैप करें</item>
+        <item quantity="other">सेट पूरा! %1$d सिक्के पाने के लिए संदूक टैप करें</item>
+    </plurals>
+    <string name="chest_opened">%1$d/%2$d तस्वीरें · संदूक खुल चुका</string>
+    <plurals name="chest_missing">
+        <item quantity="one">संदूक खोलने के लिए %1$d तस्वीर और पूरी करें (+%2$d सिक्के)।</item>
+        <item quantity="other">संदूक खोलने के लिए %1$d तस्वीरें और पूरी करें (+%2$d सिक्के)।</item>
+    </plurals>
+    <plurals name="chest_reward">
+        <item quantity="one">आपको %1$d सिक्का मिला!</item>
+        <item quantity="other">आपको %1$d सिक्के मिले!</item>
+    </plurals>
+    <string name="chest_done">आप इस सेट का इनाम ले चुके हैं।</string>
+    <string name="import_title">नया संग्रह</string>
+    <string name="import_name">संग्रह का नाम</string>
+    <string name="import_name_hint">जैसे: मेरी बिल्लियाँ</string>
+    <string name="import_url">वेबसाइट</string>
+    <string name="import_url_hint">नाम से खोजने के लिए खाली छोड़ें</string>
+    <string name="import_name_missing">संग्रह का नाम लिखें</string>
+    <string name="import_rights">केवल वही तस्वीरें जोड़ें जिन्हें इस्तेमाल करने का आपको अधिकार है।</string>
+    <string name="import_open">पेज खोलें</string>
+    <string name="import_collect">तस्वीरें लें</string>
+    <string name="import_no_pictures">अभी कोई तस्वीर नहीं मिली। पेज लोड होने दें, नीचे स्क्रोल करें और फिर कोशिश करें।</string>
+    <string name="import_pick_title">तस्वीरें चुनें</string>
+    <string name="import_selected">%2$d में से %1$d चुनी गईं</string>
+    <string name="import_all_added">इस पेज की तस्वीरें पहले से संग्रह में हैं।</string>
+    <plurals name="import_full">
+        <item quantity="one">एक संग्रह में ज़्यादा से ज़्यादा %1$d तस्वीर। पहले एक हटाएँ।</item>
+        <item quantity="other">एक संग्रह में ज़्यादा से ज़्यादा %1$d तस्वीरें। पहले एक हटाएँ।</item>
+    </plurals>
+    <plurals name="import_add">
+        <item quantity="one">%1$d तस्वीर जोड़ें</item>
+        <item quantity="other">%1$d तस्वीरें जोड़ें</item>
+    </plurals>
+    <string name="import_progress">डाउनलोड हो रहा है %1$d/%2$d</string>
+    <plurals name="import_done">
+        <item quantity="one">%1$d तस्वीर जोड़ी गई।</item>
+        <item quantity="other">%1$d तस्वीरें जोड़ी गईं।</item>
+    </plurals>
+    <string name="import_done_skipped">जोड़ी गईं: %1$d। छोड़ी गईं (बहुत छोटी या विफल): %2$d।</string>
+    <string name="import_nothing">कोई तस्वीर काम की नहीं: बहुत छोटी थीं या डाउनलोड नहीं हुईं।</string>
+    <string name="import_failed">तस्वीरें सेव नहीं हुईं। खाली जगह जाँचकर फिर कोशिश करें।</string>
+    <string name="own_progress">%1$d/%2$d तस्वीरें</string>
+    <string name="delete_collection">संग्रह हटाएँ</string>
+    <string name="delete_question">यह संग्रह तस्वीरों, तारों और अधूरे खेलों समेत हटाएँ?</string>
+    <string name="delete">हटाएँ</string>
+    <string name="difficulty_easy_free">आसान  3×4</string>
+    <string name="difficulty_medium_free">मध्यम  4×5</string>
+    <string name="difficulty_hard_free">कठिन  5×7</string>
+    <string name="import_page_crashed">यह पेज बहुत भारी था, इसलिए बंद कर दिया गया। दूसरा पेज आज़माएँ।</string>
+    <string name="set_wallpaper">वॉलपेपर लगाएँ</string>
+    <string name="set_wallpaper_title">वॉलपेपर कहाँ लगाएँ</string>
+    <string name="wallpaper_home">होम स्क्रीन</string>
+    <string name="wallpaper_lock">लॉक स्क्रीन</string>
+    <string name="wallpaper_both">दोनों</string>
+    <string name="wallpaper_done">वॉलपेपर लग गया</string>
+    <string name="wallpaper_failed">वॉलपेपर नहीं लग सका। पुराना वाला बना हुआ है।</string>
+    <string name="wallpaper_forbidden">इस डिवाइस पर वॉलपेपर बदलने की अनुमति नहीं है।</string>
+    <string name="wallpaper_drag">रखने वाला हिस्सा चुनने के लिए तस्वीर खींचें</string>
+    <string name="wallpaper_preview">वॉलपेपर का पूर्वावलोकन</string>
+    <string name="crop_back">फ़्रेम पीछे खिसकाएँ</string>
+    <string name="crop_forward">फ़्रेम आगे खिसकाएँ</string>
+    <string name="replay">फिर खेलें</string>
+    <string name="lock_covered_title">आपकी लॉक स्क्रीन ढकी हुई है</string>
+    <string name="lock_covered_text">तस्वीर लग गई है, पर फ़ोन का वॉलपेपर कैरोसेल लॉक स्क्रीन पर अपनी तस्वीरें दिखा रहा है। इसे सेटिंग में बंद करें और वॉलपेपर दोबारा लगाएँ।</string>
+    <string name="open_settings">सेटिंग खोलें</string>
+    <string name="filter_fit">उपयोगी</string>
+    <string name="filter_all">सभी</string>
+    <string name="filter_empty">इस आकार की कोई तस्वीर नहीं</string>
+    <string name="import_measuring">आकार मापा जा रहा है %1$d/%2$d</string>
+    <string name="import_picture_size">तस्वीर %1$d, %2$s</string>
+    <string name="import_too_small">यह तस्वीर पहेली के लिए बहुत छोटी है (500 px से कम)।</string>
+    <string name="filter_unmeasured">तस्वीरों का आकार नहीं मापा जा सका। “सभी” में देखें।</string>
+    <string name="browser_hint">पता या खोज के शब्द</string>
+    <string name="browser_back">पिछला पेज</string>
+    <string name="browser_forward">अगला पेज</string>
+    <string name="browser_reload">फिर लोड करें</string>
+    <string name="browser_stop">लोड रोकें</string>
+    <string name="browser_https_only">केवल https पेज खोले जा सकते हैं।</string>
+    <string name="import_open_result">नतीजों में से कोई पेज खोलें, फिर उसकी तस्वीरें लें।</string>
+    <string name="ad_label">विज्ञापन</string>
+    <string name="ad_reward_text">संकेत के सिक्के पाने के लिए एक छोटा विज्ञापन देखें।</string>
+    <string name="ad_watch">विज्ञापन देखें</string>
+    <string name="ad_skip">छोड़ें</string>
+    <plurals name="ad_rewarded">
+        <item quantity="one">आपको %1$d सिक्का मिला</item>
+        <item quantity="other">आपको %1$d सिक्के मिले</item>
+    </plurals>
+    <string name="double_coins">सिक्के दोगुने करें</string>
+    <plurals name="double_coins_text">
+        <item quantity="one">%1$d सिक्का और पाने के लिए एक छोटा विज्ञापन देखें।</item>
+        <item quantity="other">%1$d सिक्के और पाने के लिए एक छोटा विज्ञापन देखें।</item>
+    </plurals>
+    <string name="privacy">निजता</string>
+    <plurals name="ad_watch_for_coins">
+        <item quantity="one">विज्ञापन देखें: +%1$d सिक्का</item>
+        <item quantity="other">विज्ञापन देखें: +%1$d सिक्के</item>
+    </plurals>
+    <string name="ad_loading">विज्ञापन लोड हो रहा है…</string>
+    <string name="ad_unavailable">विज्ञापन अभी तैयार नहीं है। बाद में कोशिश करें।</string>
+    <plurals name="hint_missing_title">
+        <item quantity="one">आपको %1$d सिक्का और चाहिए</item>
+        <item quantity="other">आपको %1$d सिक्के और चाहिए</item>
+    </plurals>
+    <plurals name="moves_count">
+        <item quantity="one">%1$d चाल</item>
+        <item quantity="other">%1$d चालें</item>
+    </plurals>
+</resources>

@@ -11,6 +11,21 @@ data class Catalog(val version: Int, val collections: List<PuzzleCollection>) {
         collections.firstNotNullOfOrNull { c -> c.pictures.find { it.id == id } }
 }
 
+/** Titles are written in Vietnamese; everyone else gets the English ones where there are any. */
+fun Catalog.localized(language: String): Catalog {
+    if (language == "vi") return this
+    return copy(
+        collections = collections.map { c ->
+            c.copy(
+                title = c.titleEn.ifBlank { c.title },
+                pictures = c.pictures.map {
+                    it.copy(title = it.titleEn.ifBlank { it.title }, story = it.storyEn.ifBlank { it.story })
+                },
+            )
+        },
+    )
+}
+
 data class PuzzleCollection(
     val id: String,
     val title: String,
@@ -19,6 +34,7 @@ data class PuzzleCollection(
     val pictures: List<Picture>,
     /** Made by the player from a web page; earns stars but never coins. */
     val custom: Boolean = false,
+    val titleEn: String = "",
 )
 
 data class Picture(
@@ -28,4 +44,6 @@ data class Picture(
     val imageUrl: String,
     /** Small version for lists; same as imageUrl when the catalog has none. */
     val thumbUrl: String,
+    val titleEn: String = "",
+    val storyEn: String = "",
 )

@@ -97,7 +97,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
             adRewards = data.adRewards
             binding.dailyButton.setText(if (data.dailyBonus) R.string.play_bonus else R.string.play)
             counter.set(data.coins)
-            binding.streakChip.streakText.text = getString(R.string.streak_days, data.streakDays)
+            binding.streakChip.streakText.text = resources.getQuantityString(R.plurals.streak_days, data.streakDays, data.streakDays)
             adapter.submitList(data.collections) { contentReady() }
             // Covers of own collections may hold anything, so then no ad beside them.
             native.allowed = data.collections.none { isCustom(it.id) }
@@ -120,13 +120,13 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
     private fun confirmUnlock(card: CollectionCard, coins: Int, adRewards: Int, watch: () -> Unit) {
         val dialog = MaterialAlertDialogBuilder(requireContext()).setTitle(card.title)
         if (coins >= card.unlockPrice) {
-            dialog.setMessage(getString(R.string.unlock_question, card.unlockPrice))
+            dialog.setMessage(resources.getQuantityString(R.plurals.unlock_question, card.unlockPrice, card.unlockPrice))
                 .setPositiveButton(R.string.unlock) { _, _ -> viewModel.unlock(card.id, card.unlockPrice) }
                 .setNegativeButton(R.string.cancel, null)
         } else {
-            dialog.setMessage(getString(R.string.unlock_missing, card.unlockPrice - coins))
+            dialog.setMessage(resources.getQuantityString(R.plurals.unlock_missing, card.unlockPrice - coins, card.unlockPrice - coins))
             if (ads.limits.enabled && adRewards < ads.limits.rewardedPerDay) {
-                dialog.setPositiveButton(getString(R.string.ad_watch_for_coins, AD_REWARD)) { _, _ -> watch() }
+                dialog.setPositiveButton(resources.getQuantityString(R.plurals.ad_watch_for_coins, AD_REWARD, AD_REWARD)) { _, _ -> watch() }
                     .setNegativeButton(R.string.close, null)
             } else {
                 dialog.setPositiveButton(R.string.close, null)

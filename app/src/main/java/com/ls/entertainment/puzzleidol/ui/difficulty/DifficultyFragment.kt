@@ -73,7 +73,7 @@ class DifficultyFragment : Fragment(R.layout.fragment_difficulty) {
                 } else {
                     Snackbar.make(
                         binding.root,
-                        getString(R.string.hard_locked_hint, data.picturesToHard),
+                        resources.getQuantityString(R.plurals.hard_locked_hint, data.picturesToHard, data.picturesToHard),
                         Snackbar.LENGTH_LONG,
                     ).setAnchorView(binding.sheet).show()
                 }

@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">واپس</string>
+    <string name="coins">سکے</string>
+    <plurals name="streak_days">
+        <item quantity="one">%1$d دن</item>
+        <item quantity="other">%1$d دن</item>
+    </plurals>
+    <string name="locked">مقفل</string>
+    <string name="stars_format">%1$d/3 ستارے</string>
+    <string name="tutorial_title">بدلنے کے لیے گھسیٹیں!</string>
+    <string name="try_now">آزمائیں</string>
+    <string name="home_title">ہوم</string>
+    <string name="play">کھیلیں</string>
+    <string name="load_error">ڈیٹا لوڈ نہیں ہو سکا</string>
+    <string name="collections">مجموعے</string>
+    <string name="daily_picture">آج کی تصویر</string>
+    <string name="album">البم</string>
+    <string name="streak">روزانہ تسلسل</string>
+    <string name="choose_difficulty">سطح منتخب کریں</string>
+    <string name="difficulty_easy">آسان  3×4   +10 سکے</string>
+    <string name="difficulty_medium">درمیانی  4×5   +20 سکے</string>
+    <string name="difficulty_hard">مشکل  5×7   +35 سکے</string>
+    <string name="difficulty_hard_locked">مشکل  5×7  (5 مکمل کریں)</string>
+    <string name="star_rule">ہر مکمل سطح پر 1 ستارہ</string>
+    <string name="puzzle_board">پزل بورڈ</string>
+    <string name="image_error">تصویر لوڈ نہیں ہوئی۔ کنکشن دیکھ کر دوبارہ کوشش کریں۔</string>
+    <string name="retry">دوبارہ کوشش</string>
+    <string name="great">زبردست!</string>
+    <string name="next_picture">اگلی تصویر</string>
+    <string name="your_album">آپ کا البم</string>
+    <string name="close">بند کریں</string>
+    <string name="play_bonus">کھیلیں  +30 سکے</string>
+    <string name="tap_to_unlock">کھولنے کے لیے ٹیپ کریں</string>
+    <string name="unlock">کھولیں</string>
+    <string name="cancel">منسوخ</string>
+    <plurals name="unlock_question">
+        <item quantity="one">یہ مجموعہ %1$d سکے میں کھولیں؟</item>
+        <item quantity="other">یہ مجموعہ %1$d سکوں میں کھولیں؟</item>
+    </plurals>
+    <plurals name="unlock_missing">
+        <item quantity="one">آپ کو %1$d سکہ مزید چاہیے۔</item>
+        <item quantity="other">آپ کو %1$d سکے مزید چاہئیں۔</item>
+    </plurals>
+    <string name="moves_format">چالیں: %1$d</string>
+    <string name="show_preview">نمونہ دیکھیں</string>
+    <string name="close_preview">نمونہ تصویر، بند کرنے کے لیے ٹیپ کریں</string>
+    <string name="hint">اشارہ  30 سکے</string>
+    <plurals name="earned_coins">
+        <item quantity="one">+%1$d سکہ</item>
+        <item quantity="other">+%1$d سکے</item>
+    </plurals>
+    <string name="back_to_collection">مجموعے پر جائیں</string>
+    <string name="back_home">ہوم پر جائیں</string>
+    <string name="difficulty_easy_done">آسان  3×4   ✓</string>
+    <string name="difficulty_medium_done">درمیانی  4×5   ✓</string>
+    <string name="difficulty_hard_done">مشکل  5×7   ✓</string>
+    <string name="view_album">البم دیکھیں</string>
+    <plurals name="album_no_badge">
+        <item quantity="one">%1$d تصویر مکمل · ابھی کوئی بیج نہیں</item>
+        <item quantity="other">%1$d تصاویر مکمل · ابھی کوئی بیج نہیں</item>
+    </plurals>
+    <string name="album_summary">مکمل: %1$d · بیجز: %2$d</string>
+    <string name="album_empty">ابھی کوئی تصویر نہیں۔ ایک مکمل کریں تو یہاں آ جائے گی۔</string>
+    <string name="badge_earned">%1$s بیج، حاصل ہو گیا</string>
+    <string name="badge_locked">%1$s بیج، ابھی حاصل نہیں ہوا، %3$d میں سے %2$d</string>
+    <plurals name="streak_title">
+        <item quantity="one">%1$d دن کا تسلسل!</item>
+        <item quantity="other">%1$d دن کا تسلسل!</item>
+    </plurals>
+    <string name="streak_none">اپنا تسلسل شروع کریں</string>
+    <string name="streak_hint_start">سکے پانے کے لیے روز ایک کھیل جیتیں۔</string>
+    <string name="streak_hint_keep">تسلسل برقرار رکھنے کے لیے آج ایک کھیل جیتیں۔</string>
+    <string name="streak_hint_tomorrow">مزید کے لیے کل دوبارہ آئیں۔</string>
+    <string name="day_number">دن %1$d</string>
+    <string name="day_claimed">✓ دن %1$d</string>
+    <plurals name="claim">
+        <item quantity="one">%1$d سکہ لیں</item>
+        <item quantity="other">%1$d سکے لیں</item>
+    </plurals>
+    <string name="close_caps">بند کریں</string>
+    <plurals name="hard_locked_hint">
+        <item quantity="one">مشکل سطح کھولنے کے لیے %1$d تصویر مزید مکمل کریں۔</item>
+        <item quantity="other">مشکل سطح کھولنے کے لیے %1$d تصاویر مزید مکمل کریں۔</item>
+    </plurals>
+    <plurals name="hint_missing_coins">
+        <item quantity="one">اشارے کے لیے %1$d سکہ مزید چاہیے۔ سکے کمانے کے لیے مزید کھیل جیتیں۔</item>
+        <item quantity="other">اشارے کے لیے %1$d سکے مزید چاہئیں۔ سکے کمانے کے لیے مزید کھیل جیتیں۔</item>
+    </plurals>
+    <string name="tutorial_text">ملتے ہوئے کنارے ٹکڑوں کو جوڑ دیتے ہیں</string>
+    <string name="chest">انعامی صندوق</string>
+    <string name="chest_locked">%1$d/%2$d تصاویر · پورا سیٹ مکمل کر کے صندوق پائیں (+%3$d سکے)</string>
+    <plurals name="chest_ready">
+        <item quantity="one">سیٹ مکمل! %1$d سکہ پانے کے لیے صندوق پر ٹیپ کریں</item>
+        <item quantity="other">سیٹ مکمل! %1$d سکے پانے کے لیے صندوق پر ٹیپ کریں</item>
+    </plurals>
+    <string name="chest_opened">%1$d/%2$d تصاویر · صندوق کھل چکا</string>
+    <plurals name="chest_missing">
+        <item quantity="one">صندوق کھولنے کے لیے %1$d تصویر مزید مکمل کریں (+%2$d سکے)۔</item>
+        <item quantity="other">صندوق کھولنے کے لیے %1$d تصاویر مزید مکمل کریں (+%2$d سکے)۔</item>
+    </plurals>
+    <plurals name="chest_reward">
+        <item quantity="one">آپ کو %1$d سکہ ملا!</item>
+        <item quantity="other">آپ کو %1$d سکے ملے!</item>
+    </plurals>
+    <string name="chest_done">آپ اس سیٹ کا انعام لے چکے ہیں۔</string>
+    <string name="import_title">نیا مجموعہ</string>
+    <string name="import_name">مجموعے کا نام</string>
+    <string name="import_name_hint">مثلاً: میری بلیاں</string>
+    <string name="import_url">ویب سائٹ</string>
+    <string name="import_url_hint">نام سے تلاش کے لیے خالی چھوڑیں</string>
+    <string name="import_name_missing">مجموعے کا نام لکھیں</string>
+    <string name="import_rights">صرف وہ تصاویر شامل کریں جنہیں استعمال کرنے کا آپ کو حق ہو۔</string>
+    <string name="import_open">صفحہ کھولیں</string>
+    <string name="import_collect">تصاویر لیں</string>
+    <string name="import_no_pictures">ابھی کوئی تصویر نہیں ملی۔ صفحہ لوڈ ہونے دیں، نیچے اسکرول کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="import_pick_title">تصاویر منتخب کریں</string>
+    <string name="import_selected">%2$d میں سے %1$d منتخب</string>
+    <string name="import_all_added">اس صفحے کی تصاویر پہلے ہی مجموعے میں ہیں۔</string>
+    <plurals name="import_full">
+        <item quantity="one">ایک مجموعے میں زیادہ سے زیادہ %1$d تصویر۔ پہلے ایک ہٹائیں۔</item>
+        <item quantity="other">ایک مجموعے میں زیادہ سے زیادہ %1$d تصاویر۔ پہلے ایک ہٹائیں۔</item>
+    </plurals>
+    <plurals name="import_add">
+        <item quantity="one">%1$d تصویر شامل کریں</item>
+        <item quantity="other">%1$d تصاویر شامل کریں</item>
+    </plurals>
+    <string name="import_progress">ڈاؤن لوڈ ہو رہا ہے %1$d/%2$d</string>
+    <plurals name="import_done">
+        <item quantity="one">%1$d تصویر شامل ہو گئی۔</item>
+        <item quantity="other">%1$d تصاویر شامل ہو گئیں۔</item>
+    </plurals>
+    <string name="import_done_skipped">شامل: %1$d۔ چھوڑی گئیں (بہت چھوٹی یا ناکام): %2$d۔</string>
+    <string name="import_nothing">کوئی تصویر قابل استعمال نہیں: بہت چھوٹی تھیں یا ڈاؤن لوڈ نہ ہوئیں۔</string>
+    <string name="import_failed">تصاویر محفوظ نہ ہو سکیں۔ خالی جگہ دیکھ کر دوبارہ کوشش کریں۔</string>
+    <string name="own_progress">%1$d/%2$d تصاویر</string>
+    <string name="delete_collection">مجموعہ حذف کریں</string>
+    <string name="delete_question">یہ مجموعہ تصاویر، ستاروں اور ادھورے کھیلوں سمیت حذف کریں؟</string>
+    <string name="delete">حذف کریں</string>
+    <string name="difficulty_easy_free">آسان  3×4</string>
+    <string name="difficulty_medium_free">درمیانی  4×5</string>
+    <string name="difficulty_hard_free">مشکل  5×7</string>
+    <string name="import_page_crashed">یہ صفحہ بہت بھاری تھا اس لیے بند کر دیا گیا۔ دوسرا صفحہ آزمائیں۔</string>
+    <string name="set_wallpaper">وال پیپر لگائیں</string>
+    <string name="set_wallpaper_title">وال پیپر کہاں لگائیں</string>
+    <string name="wallpaper_home">ہوم اسکرین</string>
+    <string name="wallpaper_lock">لاک اسکرین</string>
+    <string name="wallpaper_both">دونوں</string>
+    <string name="wallpaper_done">وال پیپر لگ گیا</string>
+    <string name="wallpaper_failed">وال پیپر نہیں لگ سکا۔ پرانا برقرار ہے۔</string>
+    <string name="wallpaper_forbidden">اس ڈیوائس پر وال پیپر بدلنے کی اجازت نہیں۔</string>
+    <string name="wallpaper_drag">رکھنے والا حصہ چننے کے لیے تصویر گھسیٹیں</string>
+    <string name="wallpaper_preview">وال پیپر کا پیش منظر</string>
+    <string name="crop_back">فریم پیچھے کریں</string>
+    <string name="crop_forward">فریم آگے کریں</string>
+    <string name="replay">دوبارہ کھیلیں</string>
+    <string name="lock_covered_title">آپ کی لاک اسکرین ڈھکی ہوئی ہے</string>
+    <string name="lock_covered_text">تصویر لگ گئی ہے، لیکن فون کا وال پیپر کیروسل لاک اسکرین پر اپنی تصاویر دکھا رہا ہے۔ اسے ترتیبات میں بند کریں اور وال پیپر دوبارہ لگائیں۔</string>
+    <string name="open_settings">ترتیبات کھولیں</string>
+    <string name="filter_fit">قابل استعمال</string>
+    <string name="filter_all">سب</string>
+    <string name="filter_empty">اس سائز کی کوئی تصویر نہیں</string>
+    <string name="import_measuring">سائز ناپا جا رہا ہے %1$d/%2$d</string>
+    <string name="import_picture_size">تصویر %1$d، %2$s</string>
+    <string name="import_too_small">یہ تصویر پزل کے لیے بہت چھوٹی ہے (500 px سے کم)۔</string>
+    <string name="filter_unmeasured">تصاویر کا سائز معلوم نہ ہو سکا۔ «سب» میں دیکھیں۔</string>
+    <string name="browser_hint">پتہ یا تلاش کے الفاظ</string>
+    <string name="browser_back">پچھلا صفحہ</string>
+    <string name="browser_forward">اگلا صفحہ</string>
+    <string name="browser_reload">دوبارہ لوڈ</string>
+    <string name="browser_stop">لوڈنگ روکیں</string>
+    <string name="browser_https_only">صرف https صفحات کھل سکتے ہیں۔</string>
+    <string name="import_open_result">نتائج میں سے کوئی صفحہ کھولیں، پھر تصاویر لیں۔</string>
+    <string name="ad_label">اشتہار</string>
+    <string name="ad_reward_text">اشارے کے سکے پانے کے لیے ایک مختصر اشتہار دیکھیں۔</string>
+    <string name="ad_watch">اشتہار دیکھیں</string>
+    <string name="ad_skip">چھوڑیں</string>
+    <plurals name="ad_rewarded">
+        <item quantity="one">آپ کو %1$d سکہ ملا</item>
+        <item quantity="other">آپ کو %1$d سکے ملے</item>
+    </plurals>
+    <string name="double_coins">سکے دگنے کریں</string>
+    <plurals name="double_coins_text">
+        <item quantity="one">%1$d سکہ مزید پانے کے لیے مختصر اشتہار دیکھیں۔</item>
+        <item quantity="other">%1$d سکے مزید پانے کے لیے مختصر اشتہار دیکھیں۔</item>
+    </plurals>
+    <string name="privacy">رازداری</string>
+    <plurals name="ad_watch_for_coins">
+        <item quantity="one">اشتہار دیکھیں: +%1$d سکہ</item>
+        <item quantity="other">اشتہار دیکھیں: +%1$d سکے</item>
+    </plurals>
+    <string name="ad_loading">اشتہار لوڈ ہو رہا ہے…</string>
+    <string name="ad_unavailable">اشتہار ابھی تیار نہیں۔ بعد میں کوشش کریں۔</string>
+    <plurals name="hint_missing_title">
+        <item quantity="one">آپ کو %1$d سکہ مزید چاہیے</item>
+        <item quantity="other">آپ کو %1$d سکے مزید چاہئیں</item>
+    </plurals>
+    <plurals name="moves_count">
+        <item quantity="one">%1$d چال</item>
+        <item quantity="other">%1$d چالیں</item>
+    </plurals>
+</resources>

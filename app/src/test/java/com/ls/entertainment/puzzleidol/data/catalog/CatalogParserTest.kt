@@ -6,6 +6,7 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import com.ls.entertainment.puzzleidol.data.model.localized
 
 private fun picture(id: String, url: String = "https://x/$id.png") =
     """{"id":"$id","title":"$id","story":"","imageUrl":"$url"}"""
@@ -128,5 +129,21 @@ class CatalogParserTest {
         }
         urls.filter { it.startsWith("file:") }
             .forEach { assertTrue(it, File(assets, it.removePrefix("file:///android_asset/")).isFile) }
+    }
+
+    @Test
+    fun englishTitles_areShownToEveryoneButVietnamesePlayers() {
+        val json = """{"collections":[{"id":"c","title":"Áo dài","titleEn":"Ao dai","pictures":[
+            {"id":"a","title":"Nắng chiều","titleEn":"Evening sun","story":"Cũ","storyEn":"Old","imageUrl":"https://x/a.png"},
+            {"id":"b","title":"Chỉ có Việt","imageUrl":"https://x/b.png"}]}]}"""
+        val catalog = parseCatalog(json, false)!!
+
+        val english = catalog.localized("de").collections.single()
+        assertEquals("Ao dai", english.title)
+        assertEquals(listOf("Evening sun", "Chỉ có Việt"), english.pictures.map { it.title })
+        assertEquals("Old", english.pictures.first().story)
+
+        assertEquals("Áo dài", catalog.localized("vi").collections.single().title)
+        assertEquals("Nắng chiều", catalog.localized("vi").collections.single().pictures.first().title)
     }
 }

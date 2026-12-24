@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Tilbake</string>
+    <string name="coins">Mynter</string>
+    <plurals name="streak_days">
+        <item quantity="one">%1$d dag</item>
+        <item quantity="other">%1$d dager</item>
+    </plurals>
+    <string name="locked">Låst</string>
+    <string name="stars_format">%1$d/3 stjerner</string>
+    <string name="tutorial_title">Dra for å bytte!</string>
+    <string name="try_now">PRØV NÅ</string>
+    <string name="home_title">Hjem</string>
+    <string name="play">SPILL</string>
+    <string name="load_error">Kunne ikke laste inn data</string>
+    <string name="collections">Samlinger</string>
+    <string name="daily_picture">Dagens bilde</string>
+    <string name="album">Album</string>
+    <string name="streak">Dagsrekke</string>
+    <string name="choose_difficulty">Velg vanskelighetsgrad</string>
+    <string name="difficulty_easy">LETT  3×4   +10 mynter</string>
+    <string name="difficulty_medium">MIDDELS  4×5   +20 mynter</string>
+    <string name="difficulty_hard">VANSKELIG  5×7   +35 mynter</string>
+    <string name="difficulty_hard_locked">VANSKELIG  5×7  (klar 5 først)</string>
+    <string name="star_rule">Hvert fullførte nivå gir 1 stjerne</string>
+    <string name="puzzle_board">Puslebrett</string>
+    <string name="image_error">Kunne ikke laste inn bildet. Sjekk tilkoblingen og prøv igjen.</string>
+    <string name="retry">Prøv igjen</string>
+    <string name="great">FANTASTISK!</string>
+    <string name="next_picture">NESTE BILDE</string>
+    <string name="your_album">Albumet ditt</string>
+    <string name="close">Lukk</string>
+    <string name="play_bonus">SPILL  +30 mynter</string>
+    <string name="tap_to_unlock">Trykk for å låse opp</string>
+    <string name="unlock">Lås opp</string>
+    <string name="cancel">Avbryt</string>
+    <plurals name="unlock_question">
+        <item quantity="one">Låse opp samlingen for %1$d mynt?</item>
+        <item quantity="other">Låse opp samlingen for %1$d mynter?</item>
+    </plurals>
+    <plurals name="unlock_missing">
+        <item quantity="one">Du mangler %1$d mynt.</item>
+        <item quantity="other">Du mangler %1$d mynter.</item>
+    </plurals>
+    <string name="moves_format">Trekk: %1$d</string>
+    <string name="show_preview">SE MOTIVET</string>
+    <string name="close_preview">Motivet, trykk for å lukke</string>
+    <string name="hint">HINT  30 mynter</string>
+    <plurals name="earned_coins">
+        <item quantity="one">+%1$d mynt</item>
+        <item quantity="other">+%1$d mynter</item>
+    </plurals>
+    <string name="back_to_collection">TIL SAMLINGEN</string>
+    <string name="back_home">TIL HJEM</string>
+    <string name="difficulty_easy_done">LETT  3×4   ✓</string>
+    <string name="difficulty_medium_done">MIDDELS  4×5   ✓</string>
+    <string name="difficulty_hard_done">VANSKELIG  5×7   ✓</string>
+    <string name="view_album">SE ALBUM</string>
+    <plurals name="album_no_badge">
+        <item quantity="one">%1$d bilde lagt · ingen merker ennå</item>
+        <item quantity="other">%1$d bilder lagt · ingen merker ennå</item>
+    </plurals>
+    <string name="album_summary">Lagt: %1$d · Merker: %2$d</string>
+    <string name="album_empty">Ingen bilder ennå. Legg ett, så vises det her.</string>
+    <string name="badge_earned">Merket %1$s, oppnådd</string>
+    <string name="badge_locked">Merket %1$s, ikke oppnådd ennå, %2$d av %3$d</string>
+    <plurals name="streak_title">
+        <item quantity="one">%1$d dag på rad!</item>
+        <item quantity="other">%1$d dager på rad!</item>
+    </plurals>
+    <string name="streak_none">Start rekken din</string>
+    <string name="streak_hint_start">Vinn ett spill om dagen og få mynter.</string>
+    <string name="streak_hint_keep">Vinn et spill i dag for å holde rekken.</string>
+    <string name="streak_hint_tomorrow">Kom tilbake i morgen for mer.</string>
+    <string name="day_number">Dag %1$d</string>
+    <string name="day_claimed">✓ Dag %1$d</string>
+    <plurals name="claim">
+        <item quantity="one">HENT %1$d MYNT</item>
+        <item quantity="other">HENT %1$d MYNTER</item>
+    </plurals>
+    <string name="close_caps">LUKK</string>
+    <plurals name="hard_locked_hint">
+        <item quantity="one">Legg %1$d bilde til for å låse opp Vanskelig.</item>
+        <item quantity="other">Legg %1$d bilder til for å låse opp Vanskelig.</item>
+    </plurals>
+    <plurals name="hint_missing_coins">
+        <item quantity="one">Du mangler %1$d mynt til et hint. Vinn flere spill for å få mynter.</item>
+        <item quantity="other">Du mangler %1$d mynter til et hint. Vinn flere spill for å få mynter.</item>
+    </plurals>
+    <string name="tutorial_text">Kanter som passer, holder brikkene sammen</string>
+    <string name="chest">Premiekiste</string>
+    <string name="chest_locked">%1$d/%2$d bilder · fullfør samlingen for en kiste (+%3$d mynter)</string>
+    <plurals name="chest_ready">
+        <item quantity="one">Samlingen er komplett! Trykk på kisten og få %1$d mynt</item>
+        <item quantity="other">Samlingen er komplett! Trykk på kisten og få %1$d mynter</item>
+    </plurals>
+    <string name="chest_opened">%1$d/%2$d bilder · kisten er åpnet</string>
+    <plurals name="chest_missing">
+        <item quantity="one">Legg %1$d bilde til for å åpne kisten (+%2$d mynter).</item>
+        <item quantity="other">Legg %1$d bilder til for å åpne kisten (+%2$d mynter).</item>
+    </plurals>
+    <plurals name="chest_reward">
+        <item quantity="one">Du fikk %1$d mynt!</item>
+        <item quantity="other">Du fikk %1$d mynter!</item>
+    </plurals>
+    <string name="chest_done">Du har allerede hentet premien for denne samlingen.</string>
+    <string name="import_title">Ny samling</string>
+    <string name="import_name">Navn på samlingen</string>
+    <string name="import_name_hint">For eksempel: Kattene mine</string>
+    <string name="import_url">Nettsted</string>
+    <string name="import_url_hint">La stå tomt for å søke på navnet</string>
+    <string name="import_name_missing">Skriv inn et navn på samlingen</string>
+    <string name="import_rights">Importer bare bilder du har rett til å bruke.</string>
+    <string name="import_open">ÅPNE SIDEN</string>
+    <string name="import_collect">HENT BILDER</string>
+    <string name="import_no_pictures">Ingen bilder ennå. La siden lastes, rull ned og prøv igjen.</string>
+    <string name="import_pick_title">Velg bilder</string>
+    <string name="import_selected">%1$d av %2$d valgt</string>
+    <string name="import_all_added">Bildene på denne siden er allerede i samlingen.</string>
+    <plurals name="import_full">
+        <item quantity="one">En samling kan ha maks %1$d bilde. Fjern merkingen på ett først.</item>
+        <item quantity="other">En samling kan ha maks %1$d bilder. Fjern merkingen på ett først.</item>
+    </plurals>
+    <plurals name="import_add">
+        <item quantity="one">LEGG TIL %1$d BILDE</item>
+        <item quantity="other">LEGG TIL %1$d BILDER</item>
+    </plurals>
+    <string name="import_progress">Laster ned %1$d/%2$d</string>
+    <plurals name="import_done">
+        <item quantity="one">La til %1$d bilde.</item>
+        <item quantity="other">La til %1$d bilder.</item>
+    </plurals>
+    <string name="import_done_skipped">Lagt til: %1$d. Hoppet over (for små eller feilet): %2$d.</string>
+    <string name="import_nothing">Ingen bilder kunne brukes: de var for små eller ble ikke lastet ned.</string>
+    <string name="import_failed">Kunne ikke lagre bildene. Sjekk ledig plass og prøv igjen.</string>
+    <string name="own_progress">%1$d/%2$d bilder</string>
+    <string name="delete_collection">Slett samlingen</string>
+    <string name="delete_question">Slette samlingen med bilder, stjerner og påbegynte spill?</string>
+    <string name="delete">Slett</string>
+    <string name="difficulty_easy_free">LETT  3×4</string>
+    <string name="difficulty_medium_free">MIDDELS  4×5</string>
+    <string name="difficulty_hard_free">VANSKELIG  5×7</string>
+    <string name="import_page_crashed">Siden var for tung og ble lukket. Prøv en annen.</string>
+    <string name="set_wallpaper">BRUK SOM BAKGRUNN</string>
+    <string name="set_wallpaper_title">Angi bakgrunn for</string>
+    <string name="wallpaper_home">Startskjerm</string>
+    <string name="wallpaper_lock">Låseskjerm</string>
+    <string name="wallpaper_both">Begge</string>
+    <string name="wallpaper_done">Bakgrunnen er angitt</string>
+    <string name="wallpaper_failed">Kunne ikke angi bakgrunn. Den gamle er beholdt.</string>
+    <string name="wallpaper_forbidden">Denne enheten tillater ikke å bytte bakgrunn.</string>
+    <string name="wallpaper_drag">Dra bildet for å velge utsnittet</string>
+    <string name="wallpaper_preview">Forhåndsvisning av bakgrunnen</string>
+    <string name="crop_back">Flytt rammen bakover</string>
+    <string name="crop_forward">Flytt rammen forover</string>
+    <string name="replay">SPILL IGJEN</string>
+    <string name="lock_covered_title">Låseskjermen er dekket</string>
+    <string name="lock_covered_text">Bildet er angitt, men bakgrunnskarusellen på telefonen viser egne bilder på låseskjermen. Slå den av i Innstillinger og angi bakgrunnen på nytt.</string>
+    <string name="open_settings">Åpne Innstillinger</string>
+    <string name="filter_fit">Brukbare</string>
+    <string name="filter_all">Alle</string>
+    <string name="filter_empty">Ingen bilder i denne størrelsen</string>
+    <string name="import_measuring">Måler %1$d/%2$d</string>
+    <string name="import_picture_size">Bilde %1$d, %2$s</string>
+    <string name="import_too_small">Bildet er for lite til et puslespill (under 500 px).</string>
+    <string name="filter_unmeasured">Kunne ikke måle bildene. Se dem under Alle.</string>
+    <string name="browser_hint">Adresse eller søkeord</string>
+    <string name="browser_back">Forrige side</string>
+    <string name="browser_forward">Neste side</string>
+    <string name="browser_reload">Last inn på nytt</string>
+    <string name="browser_stop">Stopp innlasting</string>
+    <string name="browser_https_only">Bare https-sider kan åpnes.</string>
+    <string name="import_open_result">Åpne en side fra resultatene, og hent så bildene.</string>
+    <string name="ad_label">Annonse</string>
+    <string name="ad_reward_text">Se en kort annonse og få mynter til hint.</string>
+    <string name="ad_watch">Se annonse</string>
+    <string name="ad_skip">Hopp over</string>
+    <plurals name="ad_rewarded">
+        <item quantity="one">Du fikk %1$d mynt</item>
+        <item quantity="other">Du fikk %1$d mynter</item>
+    </plurals>
+    <string name="double_coins">DOBLE MYNTENE</string>
+    <plurals name="double_coins_text">
+        <item quantity="one">Se en kort annonse og få %1$d mynt til.</item>
+        <item quantity="other">Se en kort annonse og få %1$d mynter til.</item>
+    </plurals>
+    <string name="privacy">Personvern</string>
+    <plurals name="ad_watch_for_coins">
+        <item quantity="one">Se annonse: +%1$d mynt</item>
+        <item quantity="other">Se annonse: +%1$d mynter</item>
+    </plurals>
+    <string name="ad_loading">Laster inn annonse…</string>
+    <string name="ad_unavailable">Annonsen er ikke klar. Prøv igjen senere.</string>
+    <plurals name="hint_missing_title">
+        <item quantity="one">Du mangler %1$d mynt</item>
+        <item quantity="other">Du mangler %1$d mynter</item>
+    </plurals>
+    <plurals name="moves_count">
+        <item quantity="one">%1$d trekk</item>
+        <item quantity="other">%1$d trekk</item>
+    </plurals>
+</resources>

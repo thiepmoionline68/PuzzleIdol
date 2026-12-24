@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Înapoi</string>
+    <string name="coins">Monede</string>
+    <plurals name="streak_days">
+        <item quantity="one">%1$d zi</item>
+        <item quantity="few">%1$d zile</item>
+        <item quantity="other">%1$d de zile</item>
+    </plurals>
+    <string name="locked">Blocat</string>
+    <string name="stars_format">%1$d/3 stele</string>
+    <string name="tutorial_title">Trage pentru a schimba!</string>
+    <string name="try_now">ÎNCEARCĂ</string>
+    <string name="home_title">Acasă</string>
+    <string name="play">JOACĂ</string>
+    <string name="load_error">Datele nu au putut fi încărcate</string>
+    <string name="collections">Colecții</string>
+    <string name="daily_picture">Imaginea zilei</string>
+    <string name="album">Album</string>
+    <string name="streak">Serie zilnică</string>
+    <string name="choose_difficulty">Alege dificultatea</string>
+    <string name="difficulty_easy">UȘOR  3×4   +10 monede</string>
+    <string name="difficulty_medium">MEDIU  4×5   +20 de monede</string>
+    <string name="difficulty_hard">GREU  5×7   +35 de monede</string>
+    <string name="difficulty_hard_locked">GREU  5×7  (termină 5)</string>
+    <string name="star_rule">Fiecare nivel terminat aduce 1 stea</string>
+    <string name="puzzle_board">Tabla de puzzle</string>
+    <string name="image_error">Imaginea nu s-a încărcat. Verifică conexiunea și încearcă din nou.</string>
+    <string name="retry">Încearcă din nou</string>
+    <string name="great">GROZAV!</string>
+    <string name="next_picture">IMAGINEA URMĂTOARE</string>
+    <string name="your_album">Albumul tău</string>
+    <string name="close">Închide</string>
+    <string name="play_bonus">JOACĂ  +30 de monede</string>
+    <string name="tap_to_unlock">Atinge pentru deblocare</string>
+    <string name="unlock">Deblochează</string>
+    <string name="cancel">Anulează</string>
+    <plurals name="unlock_question">
+        <item quantity="one">Deblochezi colecția cu %1$d monedă?</item>
+        <item quantity="few">Deblochezi colecția cu %1$d monede?</item>
+        <item quantity="other">Deblochezi colecția cu %1$d de monede?</item>
+    </plurals>
+    <plurals name="unlock_missing">
+        <item quantity="one">Îți mai trebuie %1$d monedă.</item>
+        <item quantity="few">Îți mai trebuie %1$d monede.</item>
+        <item quantity="other">Îți mai trebuie %1$d de monede.</item>
+    </plurals>
+    <string name="moves_format">Mutări: %1$d</string>
+    <string name="show_preview">MODEL</string>
+    <string name="close_preview">Imaginea model, atinge pentru a închide</string>
+    <string name="hint">INDICIU  30 de monede</string>
+    <plurals name="earned_coins">
+        <item quantity="one">+%1$d monedă</item>
+        <item quantity="few">+%1$d monede</item>
+        <item quantity="other">+%1$d de monede</item>
+    </plurals>
+    <string name="back_to_collection">LA COLECȚIE</string>
+    <string name="back_home">ACASĂ</string>
+    <string name="difficulty_easy_done">UȘOR  3×4   ✓</string>
+    <string name="difficulty_medium_done">MEDIU  4×5   ✓</string>
+    <string name="difficulty_hard_done">GREU  5×7   ✓</string>
+    <string name="view_album">VEZI ALBUMUL</string>
+    <plurals name="album_no_badge">
+        <item quantity="one">%1$d imagine rezolvată · nicio insignă încă</item>
+        <item quantity="few">%1$d imagini rezolvate · nicio insignă încă</item>
+        <item quantity="other">%1$d de imagini rezolvate · nicio insignă încă</item>
+    </plurals>
+    <string name="album_summary">Rezolvate: %1$d · Insigne: %2$d</string>
+    <string name="album_empty">Nicio imagine încă. Rezolvă una ca să apară aici.</string>
+    <string name="badge_earned">Insigna %1$s, obținută</string>
+    <string name="badge_locked">Insigna %1$s, neobținută, %2$d din %3$d</string>
+    <plurals name="streak_title">
+        <item quantity="one">Serie de %1$d zi!</item>
+        <item quantity="few">Serie de %1$d zile!</item>
+        <item quantity="other">Serie de %1$d de zile!</item>
+    </plurals>
+    <string name="streak_none">Începe o serie</string>
+    <string name="streak_hint_start">Câștigă un joc pe zi și primești monede.</string>
+    <string name="streak_hint_keep">Câștigă azi ca să păstrezi seria.</string>
+    <string name="streak_hint_tomorrow">Revino mâine pentru mai multe.</string>
+    <string name="day_number">Ziua %1$d</string>
+    <string name="day_claimed">✓ Ziua %1$d</string>
+    <plurals name="claim">
+        <item quantity="one">IA %1$d MONEDĂ</item>
+        <item quantity="few">IA %1$d MONEDE</item>
+        <item quantity="other">IA %1$d DE MONEDE</item>
+    </plurals>
+    <string name="close_caps">ÎNCHIDE</string>
+    <plurals name="hard_locked_hint">
+        <item quantity="one">Mai rezolvă %1$d imagine ca să deblochezi Greu.</item>
+        <item quantity="few">Mai rezolvă %1$d imagini ca să deblochezi Greu.</item>
+        <item quantity="other">Mai rezolvă %1$d de imagini ca să deblochezi Greu.</item>
+    </plurals>
+    <plurals name="hint_missing_coins">
+        <item quantity="one">Îți mai trebuie %1$d monedă pentru un indiciu. Câștigă jocuri ca să primești monede.</item>
+        <item quantity="few">Îți mai trebuie %1$d monede pentru un indiciu. Câștigă jocuri ca să primești monede.</item>
+        <item quantity="other">Îți mai trebuie %1$d de monede pentru un indiciu. Câștigă jocuri ca să primești monede.</item>
+    </plurals>
+    <string name="tutorial_text">Marginile potrivite lipesc piesele</string>
+    <string name="chest">Cufărul cu premii</string>
+    <string name="chest_locked">%1$d/%2$d imagini · termină colecția pentru cufăr (+%3$d monede)</string>
+    <plurals name="chest_ready">
+        <item quantity="one">Colecție completă! Atinge cufărul și primești %1$d monedă</item>
+        <item quantity="few">Colecție completă! Atinge cufărul și primești %1$d monede</item>
+        <item quantity="other">Colecție completă! Atinge cufărul și primești %1$d de monede</item>
+    </plurals>
+    <string name="chest_opened">%1$d/%2$d imagini · cufăr deschis</string>
+    <plurals name="chest_missing">
+        <item quantity="one">Mai rezolvă %1$d imagine ca să deschizi cufărul (+%2$d monede).</item>
+        <item quantity="few">Mai rezolvă %1$d imagini ca să deschizi cufărul (+%2$d monede).</item>
+        <item quantity="other">Mai rezolvă %1$d de imagini ca să deschizi cufărul (+%2$d monede).</item>
+    </plurals>
+    <plurals name="chest_reward">
+        <item quantity="one">Ai primit %1$d monedă!</item>
+        <item quantity="few">Ai primit %1$d monede!</item>
+        <item quantity="other">Ai primit %1$d de monede!</item>
+    </plurals>
+    <string name="chest_done">Ai luat deja premiul acestei colecții.</string>
+    <string name="import_title">Colecție nouă</string>
+    <string name="import_name">Numele colecției</string>
+    <string name="import_name_hint">De exemplu: Pisicile mele</string>
+    <string name="import_url">Site web</string>
+    <string name="import_url_hint">Lasă gol pentru a căuta după nume</string>
+    <string name="import_name_missing">Scrie numele colecției</string>
+    <string name="import_rights">Importă doar imagini pe care ai dreptul să le folosești.</string>
+    <string name="import_open">DESCHIDE PAGINA</string>
+    <string name="import_collect">IA IMAGINILE</string>
+    <string name="import_no_pictures">Încă nu apar imagini. Așteaptă încărcarea, derulează în jos și încearcă din nou.</string>
+    <string name="import_pick_title">Alege imagini</string>
+    <string name="import_selected">%1$d din %2$d selectate</string>
+    <string name="import_all_added">Imaginile de pe această pagină sunt deja în colecție.</string>
+    <plurals name="import_full">
+        <item quantity="one">O colecție are cel mult %1$d imagine. Debifează una mai întâi.</item>
+        <item quantity="few">O colecție are cel mult %1$d imagini. Debifează una mai întâi.</item>
+        <item quantity="other">O colecție are cel mult %1$d de imagini. Debifează una mai întâi.</item>
+    </plurals>
+    <plurals name="import_add">
+        <item quantity="one">ADAUGĂ %1$d IMAGINE</item>
+        <item quantity="few">ADAUGĂ %1$d IMAGINI</item>
+        <item quantity="other">ADAUGĂ %1$d DE IMAGINI</item>
+    </plurals>
+    <string name="import_progress">Se descarcă %1$d/%2$d</string>
+    <plurals name="import_done">
+        <item quantity="one">S-a adăugat %1$d imagine.</item>
+        <item quantity="few">S-au adăugat %1$d imagini.</item>
+        <item quantity="other">S-au adăugat %1$d de imagini.</item>
+    </plurals>
+    <string name="import_done_skipped">Adăugate: %1$d. Omise (prea mici sau cu eroare): %2$d.</string>
+    <string name="import_nothing">Nicio imagine nu a fost bună: prea mici sau descărcarea a eșuat.</string>
+    <string name="import_failed">Imaginile nu au putut fi salvate. Verifică spațiul liber și încearcă din nou.</string>
+    <string name="own_progress">%1$d/%2$d imagini</string>
+    <string name="delete_collection">Șterge colecția</string>
+    <string name="delete_question">Ștergi colecția cu imagini, stele și jocurile neterminate?</string>
+    <string name="delete">Șterge</string>
+    <string name="difficulty_easy_free">UȘOR  3×4</string>
+    <string name="difficulty_medium_free">MEDIU  4×5</string>
+    <string name="difficulty_hard_free">GREU  5×7</string>
+    <string name="import_page_crashed">Pagina era prea grea și a fost închisă. Încearcă alta.</string>
+    <string name="set_wallpaper">PUNE CA FUNDAL</string>
+    <string name="set_wallpaper_title">Setează fundalul pentru</string>
+    <string name="wallpaper_home">Ecran principal</string>
+    <string name="wallpaper_lock">Ecran de blocare</string>
+    <string name="wallpaper_both">Ambele</string>
+    <string name="wallpaper_done">Fundal setat</string>
+    <string name="wallpaper_failed">Fundalul nu a putut fi setat. Cel vechi a rămas.</string>
+    <string name="wallpaper_forbidden">Acest dispozitiv nu permite schimbarea fundalului.</string>
+    <string name="wallpaper_drag">Trage imaginea pentru a alege partea păstrată</string>
+    <string name="wallpaper_preview">Previzualizare fundal</string>
+    <string name="crop_back">Mută cadrul înapoi</string>
+    <string name="crop_forward">Mută cadrul înainte</string>
+    <string name="replay">JOACĂ DIN NOU</string>
+    <string name="lock_covered_title">Ecranul de blocare este acoperit</string>
+    <string name="lock_covered_text">Imaginea a fost setată, dar caruselul de fundaluri al telefonului arată propriile imagini pe ecranul de blocare. Dezactivează-l din Setări, apoi setează din nou fundalul.</string>
+    <string name="open_settings">Deschide Setările</string>
+    <string name="filter_fit">Potrivite</string>
+    <string name="filter_all">Toate</string>
+    <string name="filter_empty">Nicio imagine de această mărime</string>
+    <string name="import_measuring">Se măsoară %1$d/%2$d</string>
+    <string name="import_picture_size">Imaginea %1$d, %2$s</string>
+    <string name="import_too_small">Imaginea este prea mică pentru un puzzle (sub 500 px).</string>
+    <string name="filter_unmeasured">Imaginile nu au putut fi măsurate. Vezi-le la Toate.</string>
+    <string name="browser_hint">Adresă sau cuvinte de căutat</string>
+    <string name="browser_back">Pagina anterioară</string>
+    <string name="browser_forward">Pagina următoare</string>
+    <string name="browser_reload">Reîncarcă</string>
+    <string name="browser_stop">Oprește încărcarea</string>
+    <string name="browser_https_only">Se pot deschide doar pagini https.</string>
+    <string name="import_open_result">Deschide o pagină din rezultate, apoi ia imaginile.</string>
+    <string name="ad_label">Reclamă</string>
+    <string name="ad_reward_text">Vezi o reclamă scurtă și primești monede pentru indicii.</string>
+    <string name="ad_watch">Vezi reclama</string>
+    <string name="ad_skip">Omite</string>
+    <plurals name="ad_rewarded">
+        <item quantity="one">Ai primit %1$d monedă</item>
+        <item quantity="few">Ai primit %1$d monede</item>
+        <item quantity="other">Ai primit %1$d de monede</item>
+    </plurals>
+    <string name="double_coins">DUBLEAZĂ MONEDELE</string>
+    <plurals name="double_coins_text">
+        <item quantity="one">Vezi o reclamă scurtă și mai primești %1$d monedă.</item>
+        <item quantity="few">Vezi o reclamă scurtă și mai primești %1$d monede.</item>
+        <item quantity="other">Vezi o reclamă scurtă și mai primești %1$d de monede.</item>
+    </plurals>
+    <string name="privacy">Confidențialitate</string>
+    <plurals name="ad_watch_for_coins">
+        <item quantity="one">Vezi reclama: +%1$d monedă</item>
+        <item quantity="few">Vezi reclama: +%1$d monede</item>
+        <item quantity="other">Vezi reclama: +%1$d de monede</item>
+    </plurals>
+    <string name="ad_loading">Se încarcă reclama…</string>
+    <string name="ad_unavailable">Reclama nu este încă gata. Încearcă mai târziu.</string>
+    <plurals name="hint_missing_title">
+        <item quantity="one">Îți mai trebuie %1$d monedă</item>
+        <item quantity="few">Îți mai trebuie %1$d monede</item>
+        <item quantity="other">Îți mai trebuie %1$d de monede</item>
+    </plurals>
+    <plurals name="moves_count">
+        <item quantity="one">%1$d mutare</item>
+        <item quantity="few">%1$d mutări</item>
+        <item quantity="other">%1$d de mutări</item>
+    </plurals>
+</resources>

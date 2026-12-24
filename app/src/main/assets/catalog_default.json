@@ -4,76 +4,97 @@
     {
       "id": "aodai",
       "title": "Áo dài",
+      "titleEn": "Ao dai",
       "coverUrl": "file:///android_asset/images/aodai_01.webp",
       "unlockPrice": 0,
       "pictures": [
         {
           "id": "aodai_01",
           "title": "Nắng chiều",
+          "titleEn": "Evening sun",
           "story": "Áo dài · Nắng chiều",
+          "storyEn": "Ao dai · Evening sun",
           "imageUrl": "file:///android_asset/images/aodai_01.webp",
           "thumbUrl": "file:///android_asset/images/aodai_01.webp"
         },
         {
           "id": "aodai_02",
           "title": "Cầu sắt ven sông",
+          "titleEn": "Iron bridge by the river",
           "story": "Áo dài · Cầu sắt ven sông",
+          "storyEn": "Ao dai · Iron bridge by the river",
           "imageUrl": "file:///android_asset/images/aodai_02.webp",
           "thumbUrl": "file:///android_asset/images/aodai_02.webp"
         },
         {
           "id": "aodai_03",
           "title": "Cửa gỗ phố cổ",
+          "titleEn": "Old town wooden door",
           "story": "Áo dài · Cửa gỗ phố cổ",
+          "storyEn": "Ao dai · Old town wooden door",
           "imageUrl": "file:///android_asset/images/aodai_03.webp",
           "thumbUrl": "file:///android_asset/images/aodai_03.webp"
         },
         {
           "id": "aodai_04",
           "title": "Kính râm áo hồng",
+          "titleEn": "Sunglasses and pink dress",
           "story": "Áo dài · Kính râm áo hồng",
+          "storyEn": "Ao dai · Sunglasses and pink dress",
           "imageUrl": "https://images.pexels.com/photos/35248037/pexels-photo-35248037.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/35248037/pexels-photo-35248037.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         },
         {
           "id": "aodai_05",
           "title": "Đen trắng",
+          "titleEn": "Black and white",
           "story": "Áo dài · Đen trắng",
+          "storyEn": "Ao dai · Black and white",
           "imageUrl": "https://images.pexels.com/photos/29435486/pexels-photo-29435486.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/29435486/pexels-photo-29435486.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         },
         {
           "id": "aodai_06",
           "title": "Vườn xanh",
+          "titleEn": "Green garden",
           "story": "Áo dài · Vườn xanh",
+          "storyEn": "Ao dai · Green garden",
           "imageUrl": "https://images.pexels.com/photos/20956964/pexels-photo-20956964.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/20956964/pexels-photo-20956964.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         },
         {
           "id": "aodai_07",
           "title": "Nón lá áo đen",
+          "titleEn": "Palm-leaf hat",
           "story": "Áo dài · Nón lá áo đen",
+          "storyEn": "Ao dai · Palm-leaf hat",
           "imageUrl": "https://images.pexels.com/photos/31204939/pexels-photo-31204939.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/31204939/pexels-photo-31204939.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         },
         {
           "id": "aodai_08",
           "title": "Hiên nhà xưa",
+          "titleEn": "Old veranda",
           "story": "Áo dài · Hiên nhà xưa",
+          "storyEn": "Ao dai · Old veranda",
           "imageUrl": "https://images.pexels.com/photos/36390794/pexels-photo-36390794.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/36390794/pexels-photo-36390794.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         },
         {
           "id": "aodai_09",
           "title": "Bên khung cửa",
+          "titleEn": "By the window",
           "story": "Áo dài · Bên khung cửa",
+          "storyEn": "Ao dai · By the window",
           "imageUrl": "https://images.pexels.com/photos/38722701/pexels-photo-38722701.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/38722701/pexels-photo-38722701.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         },
         {
           "id": "aodai_10",
           "title": "Góc vườn hoa",
+          "titleEn": "Flower garden corner",
           "story": "Áo dài · Góc vườn hoa",
+          "storyEn": "Ao dai · Flower garden corner",
           "imageUrl": "https://images.pexels.com/photos/29585898/pexels-photo-29585898.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/29585898/pexels-photo-29585898.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         }
@@ -82,76 +103,97 @@
     {
       "id": "street",
       "title": "Dạo phố",
+      "titleEn": "City stroll",
       "coverUrl": "file:///android_asset/images/street_01.webp",
       "unlockPrice": 0,
       "pictures": [
         {
           "id": "street_01",
           "title": "Sớm trên phố",
+          "titleEn": "Morning in the city",
           "story": "Dạo phố · Sớm trên phố",
+          "storyEn": "City stroll · Morning in the city",
           "imageUrl": "file:///android_asset/images/street_01.webp",
           "thumbUrl": "file:///android_asset/images/street_01.webp"
         },
         {
           "id": "street_02",
           "title": "Chiếc ô trong suốt",
+          "titleEn": "The clear umbrella",
           "story": "Dạo phố · Chiếc ô trong suốt",
+          "storyEn": "City stroll · The clear umbrella",
           "imageUrl": "file:///android_asset/images/street_02.webp",
           "thumbUrl": "file:///android_asset/images/street_02.webp"
         },
         {
           "id": "street_03",
           "title": "Váy hoa",
+          "titleEn": "Floral dress",
           "story": "Dạo phố · Váy hoa",
+          "storyEn": "City stroll · Floral dress",
           "imageUrl": "file:///android_asset/images/street_03.webp",
           "thumbUrl": "file:///android_asset/images/street_03.webp"
         },
         {
           "id": "street_04",
           "title": "Ban công",
+          "titleEn": "Balcony",
           "story": "Dạo phố · Ban công",
+          "storyEn": "City stroll · Balcony",
           "imageUrl": "https://images.pexels.com/photos/33819474/pexels-photo-33819474.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/33819474/pexels-photo-33819474.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         },
         {
           "id": "street_05",
           "title": "Lối đi trong vườn",
+          "titleEn": "Garden path",
           "story": "Dạo phố · Lối đi trong vườn",
+          "storyEn": "City stroll · Garden path",
           "imageUrl": "https://images.pexels.com/photos/19858322/pexels-photo-19858322.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/19858322/pexels-photo-19858322.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         },
         {
           "id": "street_06",
           "title": "Bó hồng",
+          "titleEn": "Bouquet of roses",
           "story": "Dạo phố · Bó hồng",
+          "storyEn": "City stroll · Bouquet of roses",
           "imageUrl": "https://images.pexels.com/photos/35127954/pexels-photo-35127954.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/35127954/pexels-photo-35127954.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         },
         {
           "id": "street_07",
           "title": "Thềm rêu",
+          "titleEn": "Mossy steps",
           "story": "Dạo phố · Thềm rêu",
+          "storyEn": "City stroll · Mossy steps",
           "imageUrl": "https://images.pexels.com/photos/7307131/pexels-photo-7307131.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/7307131/pexels-photo-7307131.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         },
         {
           "id": "street_08",
           "title": "Tường gạch cũ",
+          "titleEn": "Old brick wall",
           "story": "Dạo phố · Tường gạch cũ",
+          "storyEn": "City stroll · Old brick wall",
           "imageUrl": "https://images.pexels.com/photos/28916444/pexels-photo-28916444.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/28916444/pexels-photo-28916444.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         },
         {
           "id": "street_09",
           "title": "Cầu Long Biên",
+          "titleEn": "Long Bien Bridge",
           "story": "Dạo phố · Cầu Long Biên",
+          "storyEn": "City stroll · Long Bien Bridge",
           "imageUrl": "https://images.pexels.com/photos/36519079/pexels-photo-36519079.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/36519079/pexels-photo-36519079.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         },
         {
           "id": "street_10",
           "title": "Tường vàng",
+          "titleEn": "Yellow wall",
           "story": "Dạo phố · Tường vàng",
+          "storyEn": "City stroll · Yellow wall",
           "imageUrl": "https://images.pexels.com/photos/16282825/pexels-photo-16282825.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/16282825/pexels-photo-16282825.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         }
@@ -160,76 +202,97 @@
     {
       "id": "cafe",
       "title": "Cà phê",
+      "titleEn": "Coffee",
       "coverUrl": "file:///android_asset/images/cafe_01.webp",
       "unlockPrice": 0,
       "pictures": [
         {
           "id": "cafe_01",
           "title": "Ly cà phê chiều",
+          "titleEn": "Afternoon coffee",
           "story": "Cà phê · Ly cà phê chiều",
+          "storyEn": "Coffee · Afternoon coffee",
           "imageUrl": "file:///android_asset/images/cafe_01.webp",
           "thumbUrl": "file:///android_asset/images/cafe_01.webp"
         },
         {
           "id": "cafe_02",
           "title": "Góc làm việc",
+          "titleEn": "Work corner",
           "story": "Cà phê · Góc làm việc",
+          "storyEn": "Coffee · Work corner",
           "imageUrl": "file:///android_asset/images/cafe_02.webp",
           "thumbUrl": "file:///android_asset/images/cafe_02.webp"
         },
         {
           "id": "cafe_03",
           "title": "Nắng qua song cửa",
+          "titleEn": "Sun through the shutters",
           "story": "Cà phê · Nắng qua song cửa",
+          "storyEn": "Coffee · Sun through the shutters",
           "imageUrl": "file:///android_asset/images/cafe_03.webp",
           "thumbUrl": "file:///android_asset/images/cafe_03.webp"
         },
         {
           "id": "cafe_04",
           "title": "Ngắm mưa",
+          "titleEn": "Watching the rain",
           "story": "Cà phê · Ngắm mưa",
+          "storyEn": "Coffee · Watching the rain",
           "imageUrl": "https://images.pexels.com/photos/37129599/pexels-photo-37129599.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/37129599/pexels-photo-37129599.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         },
         {
           "id": "cafe_05",
           "title": "Trang sách giữa vườn",
+          "titleEn": "Pages in the garden",
           "story": "Cà phê · Trang sách giữa vườn",
+          "storyEn": "Coffee · Pages in the garden",
           "imageUrl": "https://images.pexels.com/photos/5709596/pexels-photo-5709596.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/5709596/pexels-photo-5709596.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         },
         {
           "id": "cafe_06",
           "title": "Đọc sách ngoài hiên",
+          "titleEn": "Reading on the porch",
           "story": "Cà phê · Đọc sách ngoài hiên",
+          "storyEn": "Coffee · Reading on the porch",
           "imageUrl": "https://images.pexels.com/photos/1576340/pexels-photo-1576340.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/1576340/pexels-photo-1576340.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         },
         {
           "id": "cafe_07",
           "title": "Sân gạch vàng",
+          "titleEn": "Golden brick yard",
           "story": "Cà phê · Sân gạch vàng",
+          "storyEn": "Coffee · Golden brick yard",
           "imageUrl": "https://images.pexels.com/photos/34594137/pexels-photo-34594137.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/34594137/pexels-photo-34594137.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         },
         {
           "id": "cafe_08",
           "title": "Tin nhắn",
+          "titleEn": "New message",
           "story": "Cà phê · Tin nhắn",
+          "storyEn": "Coffee · New message",
           "imageUrl": "https://images.pexels.com/photos/37578580/pexels-photo-37578580.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/37578580/pexels-photo-37578580.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         },
         {
           "id": "cafe_09",
           "title": "Váy trắng",
+          "titleEn": "White dress",
           "story": "Cà phê · Váy trắng",
+          "storyEn": "Coffee · White dress",
           "imageUrl": "https://images.pexels.com/photos/20881292/pexels-photo-20881292.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/20881292/pexels-photo-20881292.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         },
         {
           "id": "cafe_10",
           "title": "Quán nhỏ",
+          "titleEn": "Little cafe",
           "story": "Cà phê · Quán nhỏ",
+          "storyEn": "Coffee · Little cafe",
           "imageUrl": "https://images.pexels.com/photos/33794791/pexels-photo-33794791.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/33794791/pexels-photo-33794791.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         }
@@ -238,76 +301,97 @@
     {
       "id": "nature",
       "title": "Giữa thiên nhiên",
+      "titleEn": "Out in nature",
       "coverUrl": "file:///android_asset/images/nature_01.webp",
       "unlockPrice": 300,
       "pictures": [
         {
           "id": "nature_01",
           "title": "Mũ cói",
+          "titleEn": "Straw hat",
           "story": "Giữa thiên nhiên · Mũ cói",
+          "storyEn": "Out in nature · Straw hat",
           "imageUrl": "file:///android_asset/images/nature_01.webp",
           "thumbUrl": "file:///android_asset/images/nature_01.webp"
         },
         {
           "id": "nature_02",
           "title": "Lá phong đỏ",
+          "titleEn": "Red maple leaves",
           "story": "Giữa thiên nhiên · Lá phong đỏ",
+          "storyEn": "Out in nature · Red maple leaves",
           "imageUrl": "https://images.pexels.com/photos/19304060/pexels-photo-19304060.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/19304060/pexels-photo-19304060.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         },
         {
           "id": "nature_03",
           "title": "Gốc cây già",
+          "titleEn": "The old tree",
           "story": "Giữa thiên nhiên · Gốc cây già",
+          "storyEn": "Out in nature · The old tree",
           "imageUrl": "https://images.pexels.com/photos/41221922/pexels-photo-41221922.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/41221922/pexels-photo-41221922.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         },
         {
           "id": "nature_04",
           "title": "Đồng cỏ",
+          "titleEn": "Meadow",
           "story": "Giữa thiên nhiên · Đồng cỏ",
+          "storyEn": "Out in nature · Meadow",
           "imageUrl": "https://images.pexels.com/photos/20201089/pexels-photo-20201089.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/20201089/pexels-photo-20201089.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         },
         {
           "id": "nature_05",
           "title": "Dưới tán thông",
+          "titleEn": "Under the pines",
           "story": "Giữa thiên nhiên · Dưới tán thông",
+          "storyEn": "Out in nature · Under the pines",
           "imageUrl": "https://images.pexels.com/photos/2605896/pexels-photo-2605896.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/2605896/pexels-photo-2605896.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         },
         {
           "id": "nature_06",
           "title": "Sương sớm",
+          "titleEn": "Morning dew",
           "story": "Giữa thiên nhiên · Sương sớm",
+          "storyEn": "Out in nature · Morning dew",
           "imageUrl": "https://images.pexels.com/photos/1268633/pexels-photo-1268633.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/1268633/pexels-photo-1268633.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         },
         {
           "id": "nature_07",
           "title": "Vườn trong mưa",
+          "titleEn": "Garden in the rain",
           "story": "Giữa thiên nhiên · Vườn trong mưa",
+          "storyEn": "Out in nature · Garden in the rain",
           "imageUrl": "https://images.pexels.com/photos/28985353/pexels-photo-28985353.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/28985353/pexels-photo-28985353.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         },
         {
           "id": "nature_08",
           "title": "Sau kẽ lá",
+          "titleEn": "Behind the leaves",
           "story": "Giữa thiên nhiên · Sau kẽ lá",
+          "storyEn": "Out in nature · Behind the leaves",
           "imageUrl": "https://images.pexels.com/photos/3856919/pexels-photo-3856919.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/3856919/pexels-photo-3856919.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         },
         {
           "id": "nature_09",
           "title": "Mơ màng",
+          "titleEn": "Daydream",
           "story": "Giữa thiên nhiên · Mơ màng",
+          "storyEn": "Out in nature · Daydream",
           "imageUrl": "https://images.pexels.com/photos/715852/pexels-photo-715852.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/715852/pexels-photo-715852.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         },
         {
           "id": "nature_10",
           "title": "Tán dương xỉ",
+          "titleEn": "Under the ferns",
           "story": "Giữa thiên nhiên · Tán dương xỉ",
+          "storyEn": "Out in nature · Under the ferns",
           "imageUrl": "https://images.pexels.com/photos/10372789/pexels-photo-10372789.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/10372789/pexels-photo-10372789.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         }
@@ -316,76 +400,97 @@
     {
       "id": "flowers",
       "title": "Sắc hoa",
+      "titleEn": "Flowers",
       "coverUrl": "file:///android_asset/images/flowers_01.webp",
       "unlockPrice": 500,
       "pictures": [
         {
           "id": "flowers_01",
           "title": "Đầm sen",
+          "titleEn": "Lotus pond",
           "story": "Sắc hoa · Đầm sen",
+          "storyEn": "Flowers · Lotus pond",
           "imageUrl": "file:///android_asset/images/flowers_01.webp",
           "thumbUrl": "file:///android_asset/images/flowers_01.webp"
         },
         {
           "id": "flowers_02",
           "title": "Chợ hoa",
+          "titleEn": "Flower market",
           "story": "Sắc hoa · Chợ hoa",
+          "storyEn": "Flowers · Flower market",
           "imageUrl": "https://images.pexels.com/photos/20542914/pexels-photo-20542914.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/20542914/pexels-photo-20542914.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         },
         {
           "id": "flowers_03",
           "title": "Giỏ hoa",
+          "titleEn": "Flower basket",
           "story": "Sắc hoa · Giỏ hoa",
+          "storyEn": "Flowers · Flower basket",
           "imageUrl": "https://images.pexels.com/photos/20527134/pexels-photo-20527134.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/20527134/pexels-photo-20527134.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         },
         {
           "id": "flowers_04",
           "title": "Loa kèn vàng",
+          "titleEn": "Yellow lilies",
           "story": "Sắc hoa · Loa kèn vàng",
+          "storyEn": "Flowers · Yellow lilies",
           "imageUrl": "https://images.pexels.com/photos/37303414/pexels-photo-37303414.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/37303414/pexels-photo-37303414.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         },
         {
           "id": "flowers_05",
           "title": "Bên tường vàng",
+          "titleEn": "By the yellow wall",
           "story": "Sắc hoa · Bên tường vàng",
+          "storyEn": "Flowers · By the yellow wall",
           "imageUrl": "https://images.pexels.com/photos/37303440/pexels-photo-37303440.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/37303440/pexels-photo-37303440.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         },
         {
           "id": "flowers_06",
           "title": "Hoa nắng",
+          "titleEn": "Sunlit blooms",
           "story": "Sắc hoa · Hoa nắng",
+          "storyEn": "Flowers · Sunlit blooms",
           "imageUrl": "https://images.pexels.com/photos/19838739/pexels-photo-19838739.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/19838739/pexels-photo-19838739.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         },
         {
           "id": "flowers_07",
           "title": "Lily hồng",
+          "titleEn": "Pink lily",
           "story": "Sắc hoa · Lily hồng",
+          "storyEn": "Flowers · Pink lily",
           "imageUrl": "https://images.pexels.com/photos/34024545/pexels-photo-34024545.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/34024545/pexels-photo-34024545.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         },
         {
           "id": "flowers_08",
           "title": "Cành sen",
+          "titleEn": "Lotus stem",
           "story": "Sắc hoa · Cành sen",
+          "storyEn": "Flowers · Lotus stem",
           "imageUrl": "https://images.pexels.com/photos/12048111/pexels-photo-12048111.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/12048111/pexels-photo-12048111.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         },
         {
           "id": "flowers_09",
           "title": "Mai ngày Tết",
+          "titleEn": "Tet apricot blossom",
           "story": "Sắc hoa · Mai ngày Tết",
+          "storyEn": "Flowers · Tet apricot blossom",
           "imageUrl": "https://images.pexels.com/photos/36840771/pexels-photo-36840771.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/36840771/pexels-photo-36840771.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         },
         {
           "id": "flowers_10",
           "title": "Hoa baby",
+          "titleEn": "Baby’s breath",
           "story": "Sắc hoa · Hoa baby",
+          "storyEn": "Flowers · Baby’s breath",
           "imageUrl": "https://images.pexels.com/photos/30868692/pexels-photo-30868692.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1080&h=1440",
           "thumbUrl": "https://images.pexels.com/photos/30868692/pexels-photo-30868692.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=300&h=400"
         }

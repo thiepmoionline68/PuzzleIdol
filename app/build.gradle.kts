@@ -35,6 +35,8 @@ val liveUnits = mapOf(
 
 android {
     namespace = "com.ls.entertainment.puzzleidol"
+    // Lets Android 13+ offer a language of its own for this app.
+    androidResources { generateLocaleConfig = true }
     compileSdk {
         version = release(37)
     }

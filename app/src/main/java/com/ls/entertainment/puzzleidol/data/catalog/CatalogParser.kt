@@ -14,6 +14,7 @@ private data class CatalogDto(val version: Int = 1, val collections: List<Collec
 private data class CollectionDto(
     val id: String = "",
     val title: String = "",
+    val titleEn: String = "",
     val coverUrl: String = "",
     val unlockPrice: Int = 0,
     val pictures: List<PictureDto> = emptyList(),
@@ -23,7 +24,9 @@ private data class CollectionDto(
 private data class PictureDto(
     val id: String = "",
     val title: String = "",
+    val titleEn: String = "",
     val story: String = "",
+    val storyEn: String = "",
     val imageUrl: String = "",
     val thumbUrl: String = "",
 )
@@ -54,13 +57,17 @@ fun parseCatalog(text: String, allowAssetUrls: Boolean): Catalog? {
         val pictures = c.pictures
             .filter { it.id.isNotBlank() && !isCustom(it.id) && valid(it.imageUrl) && pictureIds.add(it.id) }
             .map {
-                Picture(it.id, it.title, it.story, it.imageUrl, it.thumbUrl.takeIf(::valid) ?: it.imageUrl)
+                Picture(
+                    it.id, it.title, it.story, it.imageUrl, it.thumbUrl.takeIf(::valid) ?: it.imageUrl,
+                    it.titleEn, it.storyEn,
+                )
             }
         if (pictures.isEmpty()) return@mapNotNull null
         collectionIds.add(c.id)
         PuzzleCollection(
             id = c.id,
             title = c.title,
+            titleEn = c.titleEn,
             coverUrl = c.coverUrl.takeIf(::valid) ?: pictures.first().thumbUrl,
             unlockPrice = c.unlockPrice.coerceAtLeast(0),
             pictures = pictures,

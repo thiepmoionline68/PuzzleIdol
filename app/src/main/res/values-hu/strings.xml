@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Vissza</string>
+    <string name="coins">Érmék</string>
+    <plurals name="streak_days">
+        <item quantity="one">%1$d nap</item>
+        <item quantity="other">%1$d nap</item>
+    </plurals>
+    <string name="locked">Zárolva</string>
+    <string name="stars_format">%1$d/3 csillag</string>
+    <string name="tutorial_title">Húzd a cseréhez!</string>
+    <string name="try_now">KIPRÓBÁLOM</string>
+    <string name="home_title">Kezdőlap</string>
+    <string name="play">JÁTÉK</string>
+    <string name="load_error">Nem sikerült betölteni az adatokat</string>
+    <string name="collections">Gyűjtemények</string>
+    <string name="daily_picture">A nap képe</string>
+    <string name="album">Album</string>
+    <string name="streak">Napi sorozat</string>
+    <string name="choose_difficulty">Válassz nehézséget</string>
+    <string name="difficulty_easy">KÖNNYŰ  3×4   +10 érme</string>
+    <string name="difficulty_medium">KÖZEPES  4×5   +20 érme</string>
+    <string name="difficulty_hard">NEHÉZ  5×7   +35 érme</string>
+    <string name="difficulty_hard_locked">NEHÉZ  5×7  (rakj ki 5-öt)</string>
+    <string name="star_rule">Minden teljesített szintért 1 csillag jár</string>
+    <string name="puzzle_board">Kirakótábla</string>
+    <string name="image_error">A kép nem töltődött be. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
+    <string name="retry">Újra</string>
+    <string name="great">SZUPER!</string>
+    <string name="next_picture">KÖVETKEZŐ KÉP</string>
+    <string name="your_album">Az albumod</string>
+    <string name="close">Bezárás</string>
+    <string name="play_bonus">JÁTÉK  +30 érme</string>
+    <string name="tap_to_unlock">Koppints a feloldáshoz</string>
+    <string name="unlock">Feloldás</string>
+    <string name="cancel">Mégse</string>
+    <plurals name="unlock_question">
+        <item quantity="one">Feloldod a gyűjteményt %1$d érméért?</item>
+        <item quantity="other">Feloldod a gyűjteményt %1$d érméért?</item>
+    </plurals>
+    <plurals name="unlock_missing">
+        <item quantity="one">Még %1$d érme hiányzik.</item>
+        <item quantity="other">Még %1$d érme hiányzik.</item>
+    </plurals>
+    <string name="moves_format">Lépések: %1$d</string>
+    <string name="show_preview">MINTA</string>
+    <string name="close_preview">Mintakép, koppints a bezáráshoz</string>
+    <string name="hint">TIPP  30 érme</string>
+    <plurals name="earned_coins">
+        <item quantity="one">+%1$d érme</item>
+        <item quantity="other">+%1$d érme</item>
+    </plurals>
+    <string name="back_to_collection">A GYŰJTEMÉNYHEZ</string>
+    <string name="back_home">KEZDŐLAPRA</string>
+    <string name="difficulty_easy_done">KÖNNYŰ  3×4   ✓</string>
+    <string name="difficulty_medium_done">KÖZEPES  4×5   ✓</string>
+    <string name="difficulty_hard_done">NEHÉZ  5×7   ✓</string>
+    <string name="view_album">ALBUM MEGNYITÁSA</string>
+    <plurals name="album_no_badge">
+        <item quantity="one">%1$d kirakott kép · még nincs jelvény</item>
+        <item quantity="other">%1$d kirakott kép · még nincs jelvény</item>
+    </plurals>
+    <string name="album_summary">Kirakva: %1$d · Jelvények: %2$d</string>
+    <string name="album_empty">Még nincs kép. Rakj ki egyet, és itt megjelenik.</string>
+    <string name="badge_earned">%1$s jelvény, megszerezve</string>
+    <string name="badge_locked">%1$s jelvény, még nincs meg, %2$d/%3$d</string>
+    <plurals name="streak_title">
+        <item quantity="one">%1$d napos sorozat!</item>
+        <item quantity="other">%1$d napos sorozat!</item>
+    </plurals>
+    <string name="streak_none">Kezdj sorozatot</string>
+    <string name="streak_hint_start">Nyerj naponta egy játékot az érmékért.</string>
+    <string name="streak_hint_keep">Nyerj ma, hogy megmaradjon a sorozat.</string>
+    <string name="streak_hint_tomorrow">Gyere vissza holnap a következőért.</string>
+    <string name="day_number">%1$d. nap</string>
+    <string name="day_claimed">✓ %1$d. nap</string>
+    <plurals name="claim">
+        <item quantity="one">%1$d ÉRME ÁTVÉTELE</item>
+        <item quantity="other">%1$d ÉRME ÁTVÉTELE</item>
+    </plurals>
+    <string name="close_caps">BEZÁRÁS</string>
+    <plurals name="hard_locked_hint">
+        <item quantity="one">Rakj ki még %1$d képet a Nehéz szinthez.</item>
+        <item quantity="other">Rakj ki még %1$d képet a Nehéz szinthez.</item>
+    </plurals>
+    <plurals name="hint_missing_coins">
+        <item quantity="one">A tipphez még %1$d érme kell. Nyerj több játékot érmékért.</item>
+        <item quantity="other">A tipphez még %1$d érme kell. Nyerj több játékot érmékért.</item>
+    </plurals>
+    <string name="tutorial_text">Az összeillő élek összetartják a darabokat</string>
+    <string name="chest">Jutalomláda</string>
+    <string name="chest_locked">%1$d/%2$d kép · a teljes sorozatért láda jár (+%3$d érme)</string>
+    <plurals name="chest_ready">
+        <item quantity="one">Kész a sorozat! Koppints a ládára %1$d érméért</item>
+        <item quantity="other">Kész a sorozat! Koppints a ládára %1$d érméért</item>
+    </plurals>
+    <string name="chest_opened">%1$d/%2$d kép · a láda kinyitva</string>
+    <plurals name="chest_missing">
+        <item quantity="one">Rakj ki még %1$d képet a ládához (+%2$d érme).</item>
+        <item quantity="other">Rakj ki még %1$d képet a ládához (+%2$d érme).</item>
+    </plurals>
+    <plurals name="chest_reward">
+        <item quantity="one">%1$d érmét kaptál!</item>
+        <item quantity="other">%1$d érmét kaptál!</item>
+    </plurals>
+    <string name="chest_done">A sorozat jutalmát már átvetted.</string>
+    <string name="import_title">Új gyűjtemény</string>
+    <string name="import_name">A gyűjtemény neve</string>
+    <string name="import_name_hint">Például: Macskáim</string>
+    <string name="import_url">Weboldal</string>
+    <string name="import_url_hint">Hagyd üresen a név szerinti kereséshez</string>
+    <string name="import_name_missing">Adj nevet a gyűjteménynek</string>
+    <string name="import_rights">Csak olyan képet importálj, amelyet jogosan használhatsz.</string>
+    <string name="import_open">OLDAL MEGNYITÁSA</string>
+    <string name="import_collect">KÉPEK LEKÉRÉSE</string>
+    <string name="import_no_pictures">Még nincs kép. Várd meg a betöltést, görgess lejjebb, és próbáld újra.</string>
+    <string name="import_pick_title">Képek kiválasztása</string>
+    <string name="import_selected">%1$d/%2$d kiválasztva</string>
+    <string name="import_all_added">Az oldal képei már benne vannak a gyűjteményben.</string>
+    <plurals name="import_full">
+        <item quantity="one">Egy gyűjteménybe legfeljebb %1$d kép fér. Előbb vedd ki az egyiket.</item>
+        <item quantity="other">Egy gyűjteménybe legfeljebb %1$d kép fér. Előbb vedd ki az egyiket.</item>
+    </plurals>
+    <plurals name="import_add">
+        <item quantity="one">%1$d KÉP HOZZÁADÁSA</item>
+        <item quantity="other">%1$d KÉP HOZZÁADÁSA</item>
+    </plurals>
+    <string name="import_progress">Letöltés %1$d/%2$d</string>
+    <plurals name="import_done">
+        <item quantity="one">%1$d kép hozzáadva.</item>
+        <item quantity="other">%1$d kép hozzáadva.</item>
+    </plurals>
+    <string name="import_done_skipped">Hozzáadva: %1$d. Kihagyva (túl kicsi vagy hibás): %2$d.</string>
+    <string name="import_nothing">Egy kép sem használható: túl kicsik vagy nem töltődtek le.</string>
+    <string name="import_failed">Nem sikerült menteni a képeket. Ellenőrizd a szabad helyet, és próbáld újra.</string>
+    <string name="own_progress">%1$d/%2$d kép</string>
+    <string name="delete_collection">Gyűjtemény törlése</string>
+    <string name="delete_question">Törlöd a gyűjteményt a képekkel, csillagokkal és félbehagyott játékokkal?</string>
+    <string name="delete">Törlés</string>
+    <string name="difficulty_easy_free">KÖNNYŰ  3×4</string>
+    <string name="difficulty_medium_free">KÖZEPES  4×5</string>
+    <string name="difficulty_hard_free">NEHÉZ  5×7</string>
+    <string name="import_page_crashed">Az oldal túl nehéz volt, ezért bezárult. Próbálj egy másikat.</string>
+    <string name="set_wallpaper">BEÁLLÍTÁS HÁTTÉRNEK</string>
+    <string name="set_wallpaper_title">Háttérkép beállítása ide</string>
+    <string name="wallpaper_home">Kezdőképernyő</string>
+    <string name="wallpaper_lock">Lezárási képernyő</string>
+    <string name="wallpaper_both">Mindkettő</string>
+    <string name="wallpaper_done">Háttérkép beállítva</string>
+    <string name="wallpaper_failed">Nem sikerült beállítani a háttérképet. A régi megmaradt.</string>
+    <string name="wallpaper_forbidden">Ezen az eszközön nem módosítható a háttérkép.</string>
+    <string name="wallpaper_drag">Húzd a képet a megtartandó rész kiválasztásához</string>
+    <string name="wallpaper_preview">Háttérkép előnézete</string>
+    <string name="crop_back">Keret mozgatása vissza</string>
+    <string name="crop_forward">Keret mozgatása előre</string>
+    <string name="replay">ÚJRA JÁTSZOM</string>
+    <string name="lock_covered_title">A lezárási képernyőt valami takarja</string>
+    <string name="lock_covered_text">A kép be lett állítva, de a telefon háttérkép-körhintája a saját képeit mutatja a lezárási képernyőn. Kapcsold ki a beállításokban, majd állítsd be újra a háttérképet.</string>
+    <string name="open_settings">Beállítások megnyitása</string>
+    <string name="filter_fit">Használható</string>
+    <string name="filter_all">Mind</string>
+    <string name="filter_empty">Nincs ilyen méretű kép</string>
+    <string name="import_measuring">Mérés %1$d/%2$d</string>
+    <string name="import_picture_size">%1$d. kép, %2$s</string>
+    <string name="import_too_small">Ez a kép túl kicsi a kirakóhoz (500 px alatt).</string>
+    <string name="filter_unmeasured">A képeket nem sikerült lemérni. Nézd meg a Mind fülön.</string>
+    <string name="browser_hint">Cím vagy keresőszavak</string>
+    <string name="browser_back">Előző oldal</string>
+    <string name="browser_forward">Következő oldal</string>
+    <string name="browser_reload">Újratöltés</string>
+    <string name="browser_stop">Betöltés leállítása</string>
+    <string name="browser_https_only">Csak https oldalak nyithatók meg.</string>
+    <string name="import_open_result">Nyiss meg egy oldalt a találatok közül, majd kérd le a képeket.</string>
+    <string name="ad_label">Hirdetés</string>
+    <string name="ad_reward_text">Nézz meg egy rövid hirdetést, és szerezz érméket a tippekhez.</string>
+    <string name="ad_watch">Hirdetés megnézése</string>
+    <string name="ad_skip">Kihagyás</string>
+    <plurals name="ad_rewarded">
+        <item quantity="one">%1$d érmét kaptál</item>
+        <item quantity="other">%1$d érmét kaptál</item>
+    </plurals>
+    <string name="double_coins">ÉRMÉK DUPLÁZÁSA</string>
+    <plurals name="double_coins_text">
+        <item quantity="one">Nézz meg egy rövid hirdetést még %1$d érméért.</item>
+        <item quantity="other">Nézz meg egy rövid hirdetést még %1$d érméért.</item>
+    </plurals>
+    <string name="privacy">Adatvédelem</string>
+    <plurals name="ad_watch_for_coins">
+        <item quantity="one">Hirdetés: +%1$d érme</item>
+        <item quantity="other">Hirdetés: +%1$d érme</item>
+    </plurals>
+    <string name="ad_loading">Hirdetés betöltése…</string>
+    <string name="ad_unavailable">A hirdetés még nem elérhető. Próbáld később.</string>
+    <plurals name="hint_missing_title">
+        <item quantity="one">Még %1$d érme hiányzik</item>
+        <item quantity="other">Még %1$d érme hiányzik</item>
+    </plurals>
+    <plurals name="moves_count">
+        <item quantity="one">%1$d lépés</item>
+        <item quantity="other">%1$d lépés</item>
+    </plurals>
+</resources>

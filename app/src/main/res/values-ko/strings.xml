@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">뒤로</string>
+    <string name="coins">코인</string>
+    <plurals name="streak_days">
+        <item quantity="other">%1$d일</item>
+    </plurals>
+    <string name="locked">잠김</string>
+    <string name="stars_format">별 %1$d/3</string>
+    <string name="tutorial_title">끌어서 바꾸세요!</string>
+    <string name="try_now">해 보기</string>
+    <string name="home_title">홈</string>
+    <string name="play">플레이</string>
+    <string name="load_error">데이터를 불러오지 못했습니다</string>
+    <string name="collections">컬렉션</string>
+    <string name="daily_picture">오늘의 사진</string>
+    <string name="album">앨범</string>
+    <string name="streak">연속 기록</string>
+    <string name="choose_difficulty">난이도 선택</string>
+    <string name="difficulty_easy">쉬움  3×4   +10 코인</string>
+    <string name="difficulty_medium">보통  4×5   +20 코인</string>
+    <string name="difficulty_hard">어려움  5×7   +35 코인</string>
+    <string name="difficulty_hard_locked">어려움  5×7  (5장 완성 후)</string>
+    <string name="star_rule">난이도를 완료할 때마다 별 1개</string>
+    <string name="puzzle_board">퍼즐 판</string>
+    <string name="image_error">이미지를 불러오지 못했습니다. 연결을 확인하고 다시 시도하세요.</string>
+    <string name="retry">다시 시도</string>
+    <string name="great">멋져요!</string>
+    <string name="next_picture">다음 사진</string>
+    <string name="your_album">내 앨범</string>
+    <string name="close">닫기</string>
+    <string name="play_bonus">플레이  +30 코인</string>
+    <string name="tap_to_unlock">눌러서 잠금 해제</string>
+    <string name="unlock">잠금 해제</string>
+    <string name="cancel">취소</string>
+    <plurals name="unlock_question">
+        <item quantity="other">%1$d코인으로 이 컬렉션을 열까요?</item>
+    </plurals>
+    <plurals name="unlock_missing">
+        <item quantity="other">%1$d코인이 부족합니다.</item>
+    </plurals>
+    <string name="moves_format">이동: %1$d</string>
+    <string name="show_preview">미리보기</string>
+    <string name="close_preview">미리보기 사진, 눌러서 닫기</string>
+    <string name="hint">힌트  30 코인</string>
+    <plurals name="earned_coins">
+        <item quantity="other">+%1$d 코인</item>
+    </plurals>
+    <string name="back_to_collection">컬렉션으로</string>
+    <string name="back_home">홈으로</string>
+    <string name="difficulty_easy_done">쉬움  3×4   ✓</string>
+    <string name="difficulty_medium_done">보통  4×5   ✓</string>
+    <string name="difficulty_hard_done">어려움  5×7   ✓</string>
+    <string name="view_album">앨범 보기</string>
+    <plurals name="album_no_badge">
+        <item quantity="other">%1$d장 완성 · 아직 배지 없음</item>
+    </plurals>
+    <string name="album_summary">완성: %1$d · 배지: %2$d</string>
+    <string name="album_empty">아직 사진이 없어요. 한 장을 완성하면 여기에 추가됩니다.</string>
+    <string name="badge_earned">%1$s 배지, 획득함</string>
+    <string name="badge_locked">%1$s 배지, 미획득, %3$d장 중 %2$d장</string>
+    <plurals name="streak_title">
+        <item quantity="other">%1$d일 연속!</item>
+    </plurals>
+    <string name="streak_none">연속 기록을 시작하세요</string>
+    <string name="streak_hint_start">하루에 한 판 이기면 코인을 받아요.</string>
+    <string name="streak_hint_keep">오늘 한 판 이겨서 기록을 이어가세요.</string>
+    <string name="streak_hint_tomorrow">내일 다시 와서 받으세요.</string>
+    <string name="day_number">%1$d일차</string>
+    <string name="day_claimed">✓ %1$d일차</string>
+    <plurals name="claim">
+        <item quantity="other">%1$d코인 받기</item>
+    </plurals>
+    <string name="close_caps">닫기</string>
+    <plurals name="hard_locked_hint">
+        <item quantity="other">%1$d장을 더 완성하면 어려움이 열립니다.</item>
+    </plurals>
+    <plurals name="hint_missing_coins">
+        <item quantity="other">힌트를 쓰려면 %1$d코인이 더 필요해요. 게임에서 이겨 코인을 모으세요.</item>
+    </plurals>
+    <string name="tutorial_text">맞는 가장자리끼리는 조각이 붙어요</string>
+    <string name="chest">보상 상자</string>
+    <string name="chest_locked">%1$d/%2$d장 · 모두 모으면 상자 (+%3$d 코인)</string>
+    <plurals name="chest_ready">
+        <item quantity="other">모두 완성! 상자를 눌러 %1$d코인을 받으세요</item>
+    </plurals>
+    <string name="chest_opened">%1$d/%2$d장 · 상자 열림</string>
+    <plurals name="chest_missing">
+        <item quantity="other">%1$d장을 더 완성하면 상자가 열려요 (+%2$d 코인).</item>
+    </plurals>
+    <plurals name="chest_reward">
+        <item quantity="other">%1$d코인을 받았어요!</item>
+    </plurals>
+    <string name="chest_done">이 컬렉션의 보상은 이미 받았습니다.</string>
+    <string name="import_title">새 컬렉션</string>
+    <string name="import_name">컬렉션 이름</string>
+    <string name="import_name_hint">예: 우리 고양이</string>
+    <string name="import_url">웹사이트</string>
+    <string name="import_url_hint">비워 두면 이름으로 검색합니다</string>
+    <string name="import_name_missing">컬렉션 이름을 입력하세요</string>
+    <string name="import_rights">사용 권한이 있는 사진만 가져오세요.</string>
+    <string name="import_open">페이지 열기</string>
+    <string name="import_collect">사진 가져오기</string>
+    <string name="import_no_pictures">아직 사진이 없습니다. 페이지가 로드되면 아래로 스크롤한 뒤 다시 시도하세요.</string>
+    <string name="import_pick_title">사진 선택</string>
+    <string name="import_selected">%2$d장 중 %1$d장 선택</string>
+    <string name="import_all_added">이 페이지의 사진은 이미 컬렉션에 있습니다.</string>
+    <plurals name="import_full">
+        <item quantity="other">컬렉션에는 최대 %1$d장까지 담을 수 있어요. 먼저 하나를 해제하세요.</item>
+    </plurals>
+    <plurals name="import_add">
+        <item quantity="other">%1$d장 추가</item>
+    </plurals>
+    <string name="import_progress">다운로드 중 %1$d/%2$d</string>
+    <plurals name="import_done">
+        <item quantity="other">%1$d장을 추가했습니다.</item>
+    </plurals>
+    <string name="import_done_skipped">추가: %1$d장. 건너뜀(너무 작거나 실패): %2$d장.</string>
+    <string name="import_nothing">사용할 수 있는 사진이 없습니다. 너무 작거나 다운로드에 실패했습니다.</string>
+    <string name="import_failed">사진을 저장하지 못했습니다. 저장 공간을 확인하고 다시 시도하세요.</string>
+    <string name="own_progress">%1$d/%2$d장</string>
+    <string name="delete_collection">컬렉션 삭제</string>
+    <string name="delete_question">이 컬렉션을 사진, 별, 진행 중인 게임과 함께 삭제할까요?</string>
+    <string name="delete">삭제</string>
+    <string name="difficulty_easy_free">쉬움  3×4</string>
+    <string name="difficulty_medium_free">보통  4×5</string>
+    <string name="difficulty_hard_free">어려움  5×7</string>
+    <string name="import_page_crashed">페이지가 너무 무거워 닫았습니다. 다른 페이지를 시도하세요.</string>
+    <string name="set_wallpaper">배경화면으로 설정</string>
+    <string name="set_wallpaper_title">배경화면 설정 위치</string>
+    <string name="wallpaper_home">홈 화면</string>
+    <string name="wallpaper_lock">잠금 화면</string>
+    <string name="wallpaper_both">둘 다</string>
+    <string name="wallpaper_done">배경화면을 설정했습니다</string>
+    <string name="wallpaper_failed">배경화면을 설정하지 못했습니다. 기존 배경화면이 유지됩니다.</string>
+    <string name="wallpaper_forbidden">이 기기에서는 배경화면을 바꿀 수 없습니다.</string>
+    <string name="wallpaper_drag">사진을 끌어 남길 부분을 고르세요</string>
+    <string name="wallpaper_preview">배경화면 미리보기</string>
+    <string name="crop_back">프레임 뒤로 이동</string>
+    <string name="crop_forward">프레임 앞으로 이동</string>
+    <string name="replay">다시 하기</string>
+    <string name="lock_covered_title">잠금 화면이 가려져 있어요</string>
+    <string name="lock_covered_text">사진은 설정되었지만 휴대전화의 배경화면 캐러셀이 잠금 화면에 자체 이미지를 표시하고 있습니다. 설정에서 끈 뒤 배경화면을 다시 설정하세요.</string>
+    <string name="open_settings">설정 열기</string>
+    <string name="filter_fit">사용 가능</string>
+    <string name="filter_all">전체</string>
+    <string name="filter_empty">이 크기의 사진이 없습니다</string>
+    <string name="import_measuring">크기 확인 중 %1$d/%2$d</string>
+    <string name="import_picture_size">사진 %1$d, %2$s</string>
+    <string name="import_too_small">이 사진은 퍼즐로 쓰기에 너무 작습니다(500px 미만).</string>
+    <string name="filter_unmeasured">사진 크기를 확인할 수 없습니다. 전체에서 확인하세요.</string>
+    <string name="browser_hint">주소 또는 검색어</string>
+    <string name="browser_back">이전 페이지</string>
+    <string name="browser_forward">다음 페이지</string>
+    <string name="browser_reload">새로고침</string>
+    <string name="browser_stop">로드 중지</string>
+    <string name="browser_https_only">https 페이지만 열 수 있습니다.</string>
+    <string name="import_open_result">검색 결과에서 페이지를 연 다음 사진을 가져오세요.</string>
+    <string name="ad_label">광고</string>
+    <string name="ad_reward_text">짧은 광고를 보고 힌트에 쓸 코인을 받으세요.</string>
+    <string name="ad_watch">광고 보기</string>
+    <string name="ad_skip">건너뛰기</string>
+    <plurals name="ad_rewarded">
+        <item quantity="other">%1$d코인을 받았어요</item>
+    </plurals>
+    <string name="double_coins">코인 2배</string>
+    <plurals name="double_coins_text">
+        <item quantity="other">짧은 광고를 보고 %1$d코인을 더 받으세요.</item>
+    </plurals>
+    <string name="privacy">개인정보 보호</string>
+    <plurals name="ad_watch_for_coins">
+        <item quantity="other">광고 보고 +%1$d 코인</item>
+    </plurals>
+    <string name="ad_loading">광고 불러오는 중…</string>
+    <string name="ad_unavailable">광고가 아직 준비되지 않았습니다. 나중에 다시 시도하세요.</string>
+    <plurals name="hint_missing_title">
+        <item quantity="other">%1$d코인이 부족해요</item>
+    </plurals>
+    <plurals name="moves_count">
+        <item quantity="other">%1$d번 이동</item>
+    </plurals>
+</resources>

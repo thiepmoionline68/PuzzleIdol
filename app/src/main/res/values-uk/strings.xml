@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Назад</string>
+    <string name="coins">Монети</string>
+    <plurals name="streak_days">
+        <item quantity="one">%1$d день</item>
+        <item quantity="few">%1$d дні</item>
+        <item quantity="many">%1$d днів</item>
+        <item quantity="other">%1$d дня</item>
+    </plurals>
+    <string name="locked">Закрито</string>
+    <string name="stars_format">%1$d/3 зірок</string>
+    <string name="tutorial_title">Перетягніть, щоб поміняти!</string>
+    <string name="try_now">СПРОБУВАТИ</string>
+    <string name="home_title">Головна</string>
+    <string name="play">ГРАТИ</string>
+    <string name="load_error">Не вдалося завантажити дані</string>
+    <string name="collections">Колекції</string>
+    <string name="daily_picture">Картинка дня</string>
+    <string name="album">Альбом</string>
+    <string name="streak">Серія днів</string>
+    <string name="choose_difficulty">Оберіть складність</string>
+    <string name="difficulty_easy">ЛЕГКО  3×4   +10 монет</string>
+    <string name="difficulty_medium">СЕРЕДНЬО  4×5   +20 монет</string>
+    <string name="difficulty_hard">СКЛАДНО  5×7   +35 монет</string>
+    <string name="difficulty_hard_locked">СКЛАДНО  5×7  (зберіть 5)</string>
+    <string name="star_rule">За кожен пройдений рівень — 1 зірка</string>
+    <string name="puzzle_board">Поле пазла</string>
+    <string name="image_error">Не вдалося завантажити картинку. Перевірте мережу та спробуйте ще раз.</string>
+    <string name="retry">Спробувати ще</string>
+    <string name="great">ЧУДОВО!</string>
+    <string name="next_picture">НАСТУПНА КАРТИНКА</string>
+    <string name="your_album">Ваш альбом</string>
+    <string name="close">Закрити</string>
+    <string name="play_bonus">ГРАТИ  +30 монет</string>
+    <string name="tap_to_unlock">Торкніться, щоб відкрити</string>
+    <string name="unlock">Відкрити</string>
+    <string name="cancel">Скасувати</string>
+    <plurals name="unlock_question">
+        <item quantity="one">Відкрити цю колекцію за %1$d монету?</item>
+        <item quantity="few">Відкрити цю колекцію за %1$d монети?</item>
+        <item quantity="many">Відкрити цю колекцію за %1$d монет?</item>
+        <item quantity="other">Відкрити цю колекцію за %1$d монети?</item>
+    </plurals>
+    <plurals name="unlock_missing">
+        <item quantity="one">Бракує %1$d монети.</item>
+        <item quantity="few">Бракує %1$d монет.</item>
+        <item quantity="many">Бракує %1$d монет.</item>
+        <item quantity="other">Бракує %1$d монети.</item>
+    </plurals>
+    <string name="moves_format">Ходи: %1$d</string>
+    <string name="show_preview">ЗРАЗОК</string>
+    <string name="close_preview">Зразок, торкніться, щоб закрити</string>
+    <string name="hint">ПІДКАЗКА  30 монет</string>
+    <plurals name="earned_coins">
+        <item quantity="one">+%1$d монета</item>
+        <item quantity="few">+%1$d монети</item>
+        <item quantity="many">+%1$d монет</item>
+        <item quantity="other">+%1$d монети</item>
+    </plurals>
+    <string name="back_to_collection">ДО КОЛЕКЦІЇ</string>
+    <string name="back_home">НА ГОЛОВНУ</string>
+    <string name="difficulty_easy_done">ЛЕГКО  3×4   ✓</string>
+    <string name="difficulty_medium_done">СЕРЕДНЬО  4×5   ✓</string>
+    <string name="difficulty_hard_done">СКЛАДНО  5×7   ✓</string>
+    <string name="view_album">ДИВИТИСЯ АЛЬБОМ</string>
+    <plurals name="album_no_badge">
+        <item quantity="one">Зібрано %1$d картинку · значків ще немає</item>
+        <item quantity="few">Зібрано %1$d картинки · значків ще немає</item>
+        <item quantity="many">Зібрано %1$d картинок · значків ще немає</item>
+        <item quantity="other">Зібрано %1$d картинки · значків ще немає</item>
+    </plurals>
+    <string name="album_summary">Зібрано: %1$d · Значки: %2$d</string>
+    <string name="album_empty">Ще немає картинок. Зберіть одну, і вона з’явиться тут.</string>
+    <string name="badge_earned">Значок «%1$s», отримано</string>
+    <string name="badge_locked">Значок «%1$s», ще не отримано, %2$d з %3$d</string>
+    <plurals name="streak_title">
+        <item quantity="one">Серія: %1$d день!</item>
+        <item quantity="few">Серія: %1$d дні!</item>
+        <item quantity="many">Серія: %1$d днів!</item>
+        <item quantity="other">Серія: %1$d дня!</item>
+    </plurals>
+    <string name="streak_none">Почніть серію</string>
+    <string name="streak_hint_start">Вигравайте гру щодня й отримуйте монети.</string>
+    <string name="streak_hint_keep">Виграйте сьогодні, щоб зберегти серію.</string>
+    <string name="streak_hint_tomorrow">Повертайтеся завтра по нову нагороду.</string>
+    <string name="day_number">День %1$d</string>
+    <string name="day_claimed">✓ День %1$d</string>
+    <plurals name="claim">
+        <item quantity="one">ЗАБРАТИ %1$d МОНЕТУ</item>
+        <item quantity="few">ЗАБРАТИ %1$d МОНЕТИ</item>
+        <item quantity="many">ЗАБРАТИ %1$d МОНЕТ</item>
+        <item quantity="other">ЗАБРАТИ %1$d МОНЕТИ</item>
+    </plurals>
+    <string name="close_caps">ЗАКРИТИ</string>
+    <plurals name="hard_locked_hint">
+        <item quantity="one">Зберіть ще %1$d картинку, щоб відкрити «Складно».</item>
+        <item quantity="few">Зберіть ще %1$d картинки, щоб відкрити «Складно».</item>
+        <item quantity="many">Зберіть ще %1$d картинок, щоб відкрити «Складно».</item>
+        <item quantity="other">Зберіть ще %1$d картинки, щоб відкрити «Складно».</item>
+    </plurals>
+    <plurals name="hint_missing_coins">
+        <item quantity="one">Для підказки бракує %1$d монети. Вигравайте, щоб заробити монети.</item>
+        <item quantity="few">Для підказки бракує %1$d монет. Вигравайте, щоб заробити монети.</item>
+        <item quantity="many">Для підказки бракує %1$d монет. Вигравайте, щоб заробити монети.</item>
+        <item quantity="other">Для підказки бракує %1$d монети. Вигравайте, щоб заробити монети.</item>
+    </plurals>
+    <string name="tutorial_text">Відповідні краї з’єднують шматочки</string>
+    <string name="chest">Скриня з нагородою</string>
+    <string name="chest_locked">%1$d/%2$d картинок · зберіть усю колекцію: скриня (+%3$d монет)</string>
+    <plurals name="chest_ready">
+        <item quantity="one">Колекцію зібрано! Торкніться скрині й отримайте %1$d монету</item>
+        <item quantity="few">Колекцію зібрано! Торкніться скрині й отримайте %1$d монети</item>
+        <item quantity="many">Колекцію зібрано! Торкніться скрині й отримайте %1$d монет</item>
+        <item quantity="other">Колекцію зібрано! Торкніться скрині й отримайте %1$d монети</item>
+    </plurals>
+    <string name="chest_opened">%1$d/%2$d картинок · скриню відкрито</string>
+    <plurals name="chest_missing">
+        <item quantity="one">Зберіть ще %1$d картинку, щоб відкрити скриню (+%2$d монет).</item>
+        <item quantity="few">Зберіть ще %1$d картинки, щоб відкрити скриню (+%2$d монет).</item>
+        <item quantity="many">Зберіть ще %1$d картинок, щоб відкрити скриню (+%2$d монет).</item>
+        <item quantity="other">Зберіть ще %1$d картинки, щоб відкрити скриню (+%2$d монет).</item>
+    </plurals>
+    <plurals name="chest_reward">
+        <item quantity="one">Ви отримали %1$d монету!</item>
+        <item quantity="few">Ви отримали %1$d монети!</item>
+        <item quantity="many">Ви отримали %1$d монет!</item>
+        <item quantity="other">Ви отримали %1$d монети!</item>
+    </plurals>
+    <string name="chest_done">Нагороду за цю колекцію вже отримано.</string>
+    <string name="import_title">Нова колекція</string>
+    <string name="import_name">Назва колекції</string>
+    <string name="import_name_hint">Наприклад: Мої коти</string>
+    <string name="import_url">Сайт</string>
+    <string name="import_url_hint">Залиште порожнім для пошуку за назвою</string>
+    <string name="import_name_missing">Введіть назву колекції</string>
+    <string name="import_rights">Додавайте лише картинки, які маєте право використовувати.</string>
+    <string name="import_open">ВІДКРИТИ СТОРІНКУ</string>
+    <string name="import_collect">ВЗЯТИ КАРТИНКИ</string>
+    <string name="import_no_pictures">Картинок поки не знайдено. Зачекайте завантаження, прокрутіть униз і спробуйте ще раз.</string>
+    <string name="import_pick_title">Вибір картинок</string>
+    <string name="import_selected">Вибрано %1$d з %2$d</string>
+    <string name="import_all_added">Картинки з цієї сторінки вже є в колекції.</string>
+    <plurals name="import_full">
+        <item quantity="one">У колекції не більше %1$d картинки. Спочатку зніміть вибір з однієї.</item>
+        <item quantity="few">У колекції не більше %1$d картинок. Спочатку зніміть вибір з однієї.</item>
+        <item quantity="many">У колекції не більше %1$d картинок. Спочатку зніміть вибір з однієї.</item>
+        <item quantity="other">У колекції не більше %1$d картинки. Спочатку зніміть вибір з однієї.</item>
+    </plurals>
+    <plurals name="import_add">
+        <item quantity="one">ДОДАТИ %1$d КАРТИНКУ</item>
+        <item quantity="few">ДОДАТИ %1$d КАРТИНКИ</item>
+        <item quantity="many">ДОДАТИ %1$d КАРТИНОК</item>
+        <item quantity="other">ДОДАТИ %1$d КАРТИНКИ</item>
+    </plurals>
+    <string name="import_progress">Завантаження %1$d/%2$d</string>
+    <plurals name="import_done">
+        <item quantity="one">Додано %1$d картинку.</item>
+        <item quantity="few">Додано %1$d картинки.</item>
+        <item quantity="many">Додано %1$d картинок.</item>
+        <item quantity="other">Додано %1$d картинки.</item>
+    </plurals>
+    <string name="import_done_skipped">Додано: %1$d. Пропущено (замалі або помилка): %2$d.</string>
+    <string name="import_nothing">Жодна картинка не підійшла: замалі або не завантажилися.</string>
+    <string name="import_failed">Не вдалося зберегти картинки. Перевірте вільне місце та спробуйте ще раз.</string>
+    <string name="own_progress">%1$d/%2$d картинок</string>
+    <string name="delete_collection">Видалити колекцію</string>
+    <string name="delete_question">Видалити цю колекцію разом із картинками, зірками та незавершеними іграми?</string>
+    <string name="delete">Видалити</string>
+    <string name="difficulty_easy_free">ЛЕГКО  3×4</string>
+    <string name="difficulty_medium_free">СЕРЕДНЬО  4×5</string>
+    <string name="difficulty_hard_free">СКЛАДНО  5×7</string>
+    <string name="import_page_crashed">Сторінка виявилася заважкою і була закрита. Спробуйте іншу.</string>
+    <string name="set_wallpaper">НА ШПАЛЕРИ</string>
+    <string name="set_wallpaper_title">Установити шпалери на</string>
+    <string name="wallpaper_home">Головний екран</string>
+    <string name="wallpaper_lock">Екран блокування</string>
+    <string name="wallpaper_both">Обидва</string>
+    <string name="wallpaper_done">Шпалери встановлено</string>
+    <string name="wallpaper_failed">Не вдалося встановити шпалери. Старі залишилися без змін.</string>
+    <string name="wallpaper_forbidden">Цей пристрій не дозволяє змінювати шпалери.</string>
+    <string name="wallpaper_drag">Перетягніть картинку, щоб вибрати потрібну частину</string>
+    <string name="wallpaper_preview">Попередній перегляд шпалер</string>
+    <string name="crop_back">Зсунути рамку назад</string>
+    <string name="crop_forward">Зсунути рамку вперед</string>
+    <string name="replay">ЗІГРАТИ ЩЕ</string>
+    <string name="lock_covered_title">Екран блокування перекрито</string>
+    <string name="lock_covered_text">Картинку встановлено, але «карусель шпалер» телефона показує на екрані блокування власні зображення. Вимкніть її в налаштуваннях і встановіть шпалери знову.</string>
+    <string name="open_settings">Відкрити налаштування</string>
+    <string name="filter_fit">Придатні</string>
+    <string name="filter_all">Усі</string>
+    <string name="filter_empty">Немає картинок такого розміру</string>
+    <string name="import_measuring">Вимірювання %1$d/%2$d</string>
+    <string name="import_picture_size">Картинка %1$d, %2$s</string>
+    <string name="import_too_small">Ця картинка замала для пазла (менше 500 px).</string>
+    <string name="filter_unmeasured">Не вдалося виміряти картинки. Дивіться вкладку «Усі».</string>
+    <string name="browser_hint">Адреса або пошуковий запит</string>
+    <string name="browser_back">Попередня сторінка</string>
+    <string name="browser_forward">Наступна сторінка</string>
+    <string name="browser_reload">Оновити</string>
+    <string name="browser_stop">Зупинити завантаження</string>
+    <string name="browser_https_only">Відкриваються лише сторінки https.</string>
+    <string name="import_open_result">Відкрийте сторінку з результатів, потім візьміть картинки.</string>
+    <string name="ad_label">Реклама</string>
+    <string name="ad_reward_text">Перегляньте коротку рекламу й отримайте монети на підказки.</string>
+    <string name="ad_watch">Дивитися рекламу</string>
+    <string name="ad_skip">Пропустити</string>
+    <plurals name="ad_rewarded">
+        <item quantity="one">Отримано %1$d монету</item>
+        <item quantity="few">Отримано %1$d монети</item>
+        <item quantity="many">Отримано %1$d монет</item>
+        <item quantity="other">Отримано %1$d монети</item>
+    </plurals>
+    <string name="double_coins">ПОДВОЇТИ МОНЕТИ</string>
+    <plurals name="double_coins_text">
+        <item quantity="one">Перегляньте коротку рекламу й отримайте ще %1$d монету.</item>
+        <item quantity="few">Перегляньте коротку рекламу й отримайте ще %1$d монети.</item>
+        <item quantity="many">Перегляньте коротку рекламу й отримайте ще %1$d монет.</item>
+        <item quantity="other">Перегляньте коротку рекламу й отримайте ще %1$d монети.</item>
+    </plurals>
+    <string name="privacy">Конфіденційність</string>
+    <plurals name="ad_watch_for_coins">
+        <item quantity="one">Реклама: +%1$d монета</item>
+        <item quantity="few">Реклама: +%1$d монети</item>
+        <item quantity="many">Реклама: +%1$d монет</item>
+        <item quantity="other">Реклама: +%1$d монети</item>
+    </plurals>
+    <string name="ad_loading">Завантаження реклами…</string>
+    <string name="ad_unavailable">Реклама ще не готова. Спробуйте пізніше.</string>
+    <plurals name="hint_missing_title">
+        <item quantity="one">Бракує %1$d монети</item>
+        <item quantity="few">Бракує %1$d монет</item>
+        <item quantity="many">Бракує %1$d монет</item>
+        <item quantity="other">Бракує %1$d монети</item>
+    </plurals>
+    <plurals name="moves_count">
+        <item quantity="one">%1$d хід</item>
+        <item quantity="few">%1$d ходи</item>
+        <item quantity="many">%1$d ходів</item>
+        <item quantity="other">%1$d ходу</item>
+    </plurals>
+</resources>

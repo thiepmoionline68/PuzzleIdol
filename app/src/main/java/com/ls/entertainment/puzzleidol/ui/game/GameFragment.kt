@@ -81,7 +81,7 @@ class GameFragment : Fragment(R.layout.fragment_game) {
                 } else if (missing > 0) {
                     Snackbar.make(
                         binding.root,
-                        getString(R.string.hint_missing_coins, missing),
+                        resources.getQuantityString(R.plurals.hint_missing_coins, missing, missing),
                         Snackbar.LENGTH_LONG,
                     ).setAnchorView(binding.hintButton).show()
                 } else {
@@ -103,9 +103,9 @@ class GameFragment : Fragment(R.layout.fragment_game) {
 
     private fun offerAd(binding: FragmentGameBinding, counter: CoinCounter, missing: Int) {
         MaterialAlertDialogBuilder(requireContext())
-            .setTitle(getString(R.string.hint_missing_title, missing))
+            .setTitle(resources.getQuantityString(R.plurals.hint_missing_title, missing, missing))
             .setMessage(R.string.ad_reward_text)
-            .setPositiveButton(getString(R.string.ad_watch_for_coins, AD_REWARD)) { _, _ ->
+            .setPositiveButton(resources.getQuantityString(R.plurals.ad_watch_for_coins, AD_REWARD, AD_REWARD)) { _, _ ->
                 watchRewardedAd(ads, binding.root) {
                     rewardCoins(binding.root, binding.coinChip.root, counter, AD_REWARD)
                     viewModel.adWatched(ads.limits.rewardedPerDay)

@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Natrag</string>
+    <string name="coins">Novčići</string>
+    <plurals name="streak_days">
+        <item quantity="one">%1$d dan</item>
+        <item quantity="few">%1$d dana</item>
+        <item quantity="other">%1$d dana</item>
+    </plurals>
+    <string name="locked">Zaključano</string>
+    <string name="stars_format">%1$d/3 zvjezdica</string>
+    <string name="tutorial_title">Povucite za zamjenu!</string>
+    <string name="try_now">ISPROBAJ</string>
+    <string name="home_title">Početna</string>
+    <string name="play">IGRAJ</string>
+    <string name="load_error">Učitavanje podataka nije uspjelo</string>
+    <string name="collections">Zbirke</string>
+    <string name="daily_picture">Slika dana</string>
+    <string name="album">Album</string>
+    <string name="streak">Niz dana</string>
+    <string name="choose_difficulty">Odaberite težinu</string>
+    <string name="difficulty_easy">LAKO  3×4   +10 novčića</string>
+    <string name="difficulty_medium">SREDNJE  4×5   +20 novčića</string>
+    <string name="difficulty_hard">TEŠKO  5×7   +35 novčića</string>
+    <string name="difficulty_hard_locked">TEŠKO  5×7  (složite 5)</string>
+    <string name="star_rule">Svaka završena razina donosi 1 zvjezdicu</string>
+    <string name="puzzle_board">Ploča slagalice</string>
+    <string name="image_error">Slika se nije učitala. Provjerite vezu i pokušajte ponovno.</string>
+    <string name="retry">Pokušaj ponovno</string>
+    <string name="great">SJAJNO!</string>
+    <string name="next_picture">SLJEDEĆA SLIKA</string>
+    <string name="your_album">Vaš album</string>
+    <string name="close">Zatvori</string>
+    <string name="play_bonus">IGRAJ  +30 novčića</string>
+    <string name="tap_to_unlock">Dodirnite za otključavanje</string>
+    <string name="unlock">Otključaj</string>
+    <string name="cancel">Odustani</string>
+    <plurals name="unlock_question">
+        <item quantity="one">Otključati zbirku za %1$d novčić?</item>
+        <item quantity="few">Otključati zbirku za %1$d novčića?</item>
+        <item quantity="other">Otključati zbirku za %1$d novčića?</item>
+    </plurals>
+    <plurals name="unlock_missing">
+        <item quantity="one">Nedostaje vam %1$d novčić.</item>
+        <item quantity="few">Nedostaju vam %1$d novčića.</item>
+        <item quantity="other">Nedostaje vam %1$d novčića.</item>
+    </plurals>
+    <string name="moves_format">Potezi: %1$d</string>
+    <string name="show_preview">PREDLOŽAK</string>
+    <string name="close_preview">Predložak, dodirnite za zatvaranje</string>
+    <string name="hint">SAVJET  30 novčića</string>
+    <plurals name="earned_coins">
+        <item quantity="one">+%1$d novčić</item>
+        <item quantity="few">+%1$d novčića</item>
+        <item quantity="other">+%1$d novčića</item>
+    </plurals>
+    <string name="back_to_collection">U ZBIRKU</string>
+    <string name="back_home">NA POČETNU</string>
+    <string name="difficulty_easy_done">LAKO  3×4   ✓</string>
+    <string name="difficulty_medium_done">SREDNJE  4×5   ✓</string>
+    <string name="difficulty_hard_done">TEŠKO  5×7   ✓</string>
+    <string name="view_album">POGLEDAJ ALBUM</string>
+    <plurals name="album_no_badge">
+        <item quantity="one">%1$d složena slika · još nema znački</item>
+        <item quantity="few">%1$d složene slike · još nema znački</item>
+        <item quantity="other">%1$d složenih slika · još nema znački</item>
+    </plurals>
+    <string name="album_summary">Složeno: %1$d · Značke: %2$d</string>
+    <string name="album_empty">Još nema slika. Složite jednu i pojavit će se ovdje.</string>
+    <string name="badge_earned">Značka %1$s, osvojena</string>
+    <string name="badge_locked">Značka %1$s, još nije osvojena, %2$d od %3$d</string>
+    <plurals name="streak_title">
+        <item quantity="one">Niz od %1$d dana!</item>
+        <item quantity="few">Niz od %1$d dana!</item>
+        <item quantity="other">Niz od %1$d dana!</item>
+    </plurals>
+    <string name="streak_none">Započnite niz</string>
+    <string name="streak_hint_start">Pobijedite jednom dnevno i osvojite novčiće.</string>
+    <string name="streak_hint_keep">Pobijedite danas i zadržite niz.</string>
+    <string name="streak_hint_tomorrow">Vratite se sutra po još.</string>
+    <string name="day_number">%1$d. dan</string>
+    <string name="day_claimed">✓ %1$d. dan</string>
+    <plurals name="claim">
+        <item quantity="one">PREUZMI %1$d NOVČIĆ</item>
+        <item quantity="few">PREUZMI %1$d NOVČIĆA</item>
+        <item quantity="other">PREUZMI %1$d NOVČIĆA</item>
+    </plurals>
+    <string name="close_caps">ZATVORI</string>
+    <plurals name="hard_locked_hint">
+        <item quantity="one">Složite još %1$d sliku da otključate Teško.</item>
+        <item quantity="few">Složite još %1$d slike da otključate Teško.</item>
+        <item quantity="other">Složite još %1$d slika da otključate Teško.</item>
+    </plurals>
+    <plurals name="hint_missing_coins">
+        <item quantity="one">Za savjet vam nedostaje %1$d novčić. Pobjeđujte i zaradite novčiće.</item>
+        <item quantity="few">Za savjet vam nedostaju %1$d novčića. Pobjeđujte i zaradite novčiće.</item>
+        <item quantity="other">Za savjet vam nedostaje %1$d novčića. Pobjeđujte i zaradite novčiće.</item>
+    </plurals>
+    <string name="tutorial_text">Rubovi koji pristaju spajaju dijelove</string>
+    <string name="chest">Škrinja s nagradom</string>
+    <string name="chest_locked">%1$d/%2$d slika · dovršite zbirku za škrinju (+%3$d novčića)</string>
+    <plurals name="chest_ready">
+        <item quantity="one">Zbirka je dovršena! Dodirnite škrinju za %1$d novčić</item>
+        <item quantity="few">Zbirka je dovršena! Dodirnite škrinju za %1$d novčića</item>
+        <item quantity="other">Zbirka je dovršena! Dodirnite škrinju za %1$d novčića</item>
+    </plurals>
+    <string name="chest_opened">%1$d/%2$d slika · škrinja otvorena</string>
+    <plurals name="chest_missing">
+        <item quantity="one">Složite još %1$d sliku da otvorite škrinju (+%2$d novčića).</item>
+        <item quantity="few">Složite još %1$d slike da otvorite škrinju (+%2$d novčića).</item>
+        <item quantity="other">Složite još %1$d slika da otvorite škrinju (+%2$d novčića).</item>
+    </plurals>
+    <plurals name="chest_reward">
+        <item quantity="one">Dobili ste %1$d novčić!</item>
+        <item quantity="few">Dobili ste %1$d novčića!</item>
+        <item quantity="other">Dobili ste %1$d novčića!</item>
+    </plurals>
+    <string name="chest_done">Nagradu za ovu zbirku već ste preuzeli.</string>
+    <string name="import_title">Nova zbirka</string>
+    <string name="import_name">Naziv zbirke</string>
+    <string name="import_name_hint">Na primjer: Moje mačke</string>
+    <string name="import_url">Web-stranica</string>
+    <string name="import_url_hint">Ostavite prazno za pretragu po nazivu</string>
+    <string name="import_name_missing">Unesite naziv zbirke</string>
+    <string name="import_rights">Uvozite samo slike koje smijete koristiti.</string>
+    <string name="import_open">OTVORI STRANICU</string>
+    <string name="import_collect">PREUZMI SLIKE</string>
+    <string name="import_no_pictures">Još nema slika. Pričekajte učitavanje, pomaknite dolje i pokušajte ponovno.</string>
+    <string name="import_pick_title">Odaberite slike</string>
+    <string name="import_selected">Odabrano %1$d od %2$d</string>
+    <string name="import_all_added">Slike s ove stranice već su u zbirci.</string>
+    <plurals name="import_full">
+        <item quantity="one">Zbirka prima najviše %1$d sliku. Najprije poništite jednu.</item>
+        <item quantity="few">Zbirka prima najviše %1$d slike. Najprije poništite jednu.</item>
+        <item quantity="other">Zbirka prima najviše %1$d slika. Najprije poništite jednu.</item>
+    </plurals>
+    <plurals name="import_add">
+        <item quantity="one">DODAJ %1$d SLIKU</item>
+        <item quantity="few">DODAJ %1$d SLIKE</item>
+        <item quantity="other">DODAJ %1$d SLIKA</item>
+    </plurals>
+    <string name="import_progress">Preuzimanje %1$d/%2$d</string>
+    <plurals name="import_done">
+        <item quantity="one">Dodana je %1$d slika.</item>
+        <item quantity="few">Dodane su %1$d slike.</item>
+        <item quantity="other">Dodano je %1$d slika.</item>
+    </plurals>
+    <string name="import_done_skipped">Dodano: %1$d. Preskočeno (premale ili greška): %2$d.</string>
+    <string name="import_nothing">Nijedna slika nije upotrebljiva: premale su ili se nisu preuzele.</string>
+    <string name="import_failed">Slike se nisu spremile. Provjerite slobodan prostor i pokušajte ponovno.</string>
+    <string name="own_progress">%1$d/%2$d slika</string>
+    <string name="delete_collection">Izbriši zbirku</string>
+    <string name="delete_question">Izbrisati zbirku sa slikama, zvjezdicama i nedovršenim igrama?</string>
+    <string name="delete">Izbriši</string>
+    <string name="difficulty_easy_free">LAKO  3×4</string>
+    <string name="difficulty_medium_free">SREDNJE  4×5</string>
+    <string name="difficulty_hard_free">TEŠKO  5×7</string>
+    <string name="import_page_crashed">Stranica je bila preteška i zatvorena je. Pokušajte drugu.</string>
+    <string name="set_wallpaper">POSTAVI KAO POZADINU</string>
+    <string name="set_wallpaper_title">Postavi pozadinu na</string>
+    <string name="wallpaper_home">Početni zaslon</string>
+    <string name="wallpaper_lock">Zaključani zaslon</string>
+    <string name="wallpaper_both">Oboje</string>
+    <string name="wallpaper_done">Pozadina je postavljena</string>
+    <string name="wallpaper_failed">Pozadina se nije postavila. Stara je ostala.</string>
+    <string name="wallpaper_forbidden">Ovaj uređaj ne dopušta promjenu pozadine.</string>
+    <string name="wallpaper_drag">Povucite sliku i odaberite dio koji zadržavate</string>
+    <string name="wallpaper_preview">Pregled pozadine</string>
+    <string name="crop_back">Pomakni okvir natrag</string>
+    <string name="crop_forward">Pomakni okvir naprijed</string>
+    <string name="replay">IGRAJ PONOVNO</string>
+    <string name="lock_covered_title">Zaključani zaslon je prekriven</string>
+    <string name="lock_covered_text">Slika je postavljena, ali vrtuljak pozadina na telefonu prikazuje vlastite slike na zaključanom zaslonu. Isključite ga u postavkama pa ponovno postavite pozadinu.</string>
+    <string name="open_settings">Otvori postavke</string>
+    <string name="filter_fit">Prikladne</string>
+    <string name="filter_all">Sve</string>
+    <string name="filter_empty">Nema slika ove veličine</string>
+    <string name="import_measuring">Mjerenje %1$d/%2$d</string>
+    <string name="import_picture_size">Slika %1$d, %2$s</string>
+    <string name="import_too_small">Ova je slika premala za slagalicu (manje od 500 px).</string>
+    <string name="filter_unmeasured">Veličinu slika nije bilo moguće izmjeriti. Pogledajte ih pod Sve.</string>
+    <string name="browser_hint">Adresa ili pojam za pretragu</string>
+    <string name="browser_back">Prethodna stranica</string>
+    <string name="browser_forward">Sljedeća stranica</string>
+    <string name="browser_reload">Osvježi</string>
+    <string name="browser_stop">Zaustavi učitavanje</string>
+    <string name="browser_https_only">Mogu se otvoriti samo https stranice.</string>
+    <string name="import_open_result">Otvorite stranicu iz rezultata pa preuzmite slike.</string>
+    <string name="ad_label">Oglas</string>
+    <string name="ad_reward_text">Pogledajte kratak oglas i osvojite novčiće za savjete.</string>
+    <string name="ad_watch">Pogledaj oglas</string>
+    <string name="ad_skip">Preskoči</string>
+    <plurals name="ad_rewarded">
+        <item quantity="one">Dobili ste %1$d novčić</item>
+        <item quantity="few">Dobili ste %1$d novčića</item>
+        <item quantity="other">Dobili ste %1$d novčića</item>
+    </plurals>
+    <string name="double_coins">UDVOSTRUČI NOVČIĆE</string>
+    <plurals name="double_coins_text">
+        <item quantity="one">Pogledajte kratak oglas za još %1$d novčić.</item>
+        <item quantity="few">Pogledajte kratak oglas za još %1$d novčića.</item>
+        <item quantity="other">Pogledajte kratak oglas za još %1$d novčića.</item>
+    </plurals>
+    <string name="privacy">Privatnost</string>
+    <plurals name="ad_watch_for_coins">
+        <item quantity="one">Oglas: +%1$d novčić</item>
+        <item quantity="few">Oglas: +%1$d novčića</item>
+        <item quantity="other">Oglas: +%1$d novčića</item>
+    </plurals>
+    <string name="ad_loading">Učitavanje oglasa…</string>
+    <string name="ad_unavailable">Oglas još nije spreman. Pokušajte kasnije.</string>
+    <plurals name="hint_missing_title">
+        <item quantity="one">Nedostaje vam %1$d novčić</item>
+        <item quantity="few">Nedostaju vam %1$d novčića</item>
+        <item quantity="other">Nedostaje vam %1$d novčića</item>
+    </plurals>
+    <plurals name="moves_count">
+        <item quantity="one">%1$d potez</item>
+        <item quantity="few">%1$d poteza</item>
+        <item quantity="other">%1$d poteza</item>
+    </plurals>
+</resources>

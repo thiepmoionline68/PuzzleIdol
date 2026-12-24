@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">חזרה</string>
+    <string name="coins">מטבעות</string>
+    <plurals name="streak_days">
+        <item quantity="one">יום %1$d</item>
+        <item quantity="two">יומיים</item>
+        <item quantity="other">%1$d ימים</item>
+    </plurals>
+    <string name="locked">נעול</string>
+    <string name="stars_format">%1$d/3 כוכבים</string>
+    <string name="tutorial_title">גוררים כדי להחליף!</string>
+    <string name="try_now">לנסות</string>
+    <string name="home_title">בית</string>
+    <string name="play">לשחק</string>
+    <string name="load_error">טעינת הנתונים נכשלה</string>
+    <string name="collections">אוספים</string>
+    <string name="daily_picture">תמונת היום</string>
+    <string name="album">אלבום</string>
+    <string name="streak">רצף יומי</string>
+    <string name="choose_difficulty">בחירת רמה</string>
+    <string name="difficulty_easy">קל  3×4   +10 מטבעות</string>
+    <string name="difficulty_medium">בינוני  4×5   +20 מטבעות</string>
+    <string name="difficulty_hard">קשה  5×7   +35 מטבעות</string>
+    <string name="difficulty_hard_locked">קשה  5×7  (להשלים 5)</string>
+    <string name="star_rule">כל רמה שמסיימים מזכה בכוכב</string>
+    <string name="puzzle_board">לוח הפאזל</string>
+    <string name="image_error">טעינת התמונה נכשלה. כדאי לבדוק את החיבור ולנסות שוב.</string>
+    <string name="retry">לנסות שוב</string>
+    <string name="great">מעולה!</string>
+    <string name="next_picture">התמונה הבאה</string>
+    <string name="your_album">האלבום שלך</string>
+    <string name="close">סגירה</string>
+    <string name="play_bonus">לשחק  +30 מטבעות</string>
+    <string name="tap_to_unlock">להקיש לפתיחה</string>
+    <string name="unlock">פתיחה</string>
+    <string name="cancel">ביטול</string>
+    <plurals name="unlock_question">
+        <item quantity="one">לפתוח את האוסף במטבע %1$d?</item>
+        <item quantity="two">לפתוח את האוסף בשני מטבעות?</item>
+        <item quantity="other">לפתוח את האוסף ב-%1$d מטבעות?</item>
+    </plurals>
+    <plurals name="unlock_missing">
+        <item quantity="one">חסר מטבע %1$d.</item>
+        <item quantity="two">חסרים שני מטבעות.</item>
+        <item quantity="other">חסרים %1$d מטבעות.</item>
+    </plurals>
+    <string name="moves_format">מהלכים: %1$d</string>
+    <string name="show_preview">הצגת דוגמה</string>
+    <string name="close_preview">תמונת הדוגמה, להקיש לסגירה</string>
+    <string name="hint">רמז  30 מטבעות</string>
+    <plurals name="earned_coins">
+        <item quantity="one">+%1$d מטבע</item>
+        <item quantity="two">+%1$d מטבעות</item>
+        <item quantity="other">+%1$d מטבעות</item>
+    </plurals>
+    <string name="back_to_collection">אל האוסף</string>
+    <string name="back_home">אל הבית</string>
+    <string name="difficulty_easy_done">קל  3×4   ✓</string>
+    <string name="difficulty_medium_done">בינוני  4×5   ✓</string>
+    <string name="difficulty_hard_done">קשה  5×7   ✓</string>
+    <string name="view_album">לאלבום</string>
+    <plurals name="album_no_badge">
+        <item quantity="one">תמונה %1$d הושלמה · אין עדיין תגים</item>
+        <item quantity="two">שתי תמונות הושלמו · אין עדיין תגים</item>
+        <item quantity="other">%1$d תמונות הושלמו · אין עדיין תגים</item>
+    </plurals>
+    <string name="album_summary">הושלמו: %1$d · תגים: %2$d</string>
+    <string name="album_empty">אין עדיין תמונות. אחרי שמשלימים תמונה היא תופיע כאן.</string>
+    <string name="badge_earned">תג %1$s, הושג</string>
+    <string name="badge_locked">תג %1$s, עדיין לא הושג, %2$d מתוך %3$d</string>
+    <plurals name="streak_title">
+        <item quantity="one">רצף של יום %1$d!</item>
+        <item quantity="two">רצף של יומיים!</item>
+        <item quantity="other">רצף של %1$d ימים!</item>
+    </plurals>
+    <string name="streak_none">להתחיל רצף</string>
+    <string name="streak_hint_start">ניצחון אחד ביום מזכה במטבעות.</string>
+    <string name="streak_hint_keep">ניצחון היום ישמור על הרצף.</string>
+    <string name="streak_hint_tomorrow">מחר יחכו עוד מטבעות.</string>
+    <string name="day_number">יום %1$d</string>
+    <string name="day_claimed">✓ יום %1$d</string>
+    <plurals name="claim">
+        <item quantity="one">לקבל מטבע %1$d</item>
+        <item quantity="two">לקבל שני מטבעות</item>
+        <item quantity="other">לקבל %1$d מטבעות</item>
+    </plurals>
+    <string name="close_caps">סגירה</string>
+    <plurals name="hard_locked_hint">
+        <item quantity="one">עוד תמונה %1$d ורמת קשה תיפתח.</item>
+        <item quantity="two">עוד שתי תמונות ורמת קשה תיפתח.</item>
+        <item quantity="other">עוד %1$d תמונות ורמת קשה תיפתח.</item>
+    </plurals>
+    <plurals name="hint_missing_coins">
+        <item quantity="one">חסר מטבע %1$d לרמז. ניצחונות נוספים מזכים במטבעות.</item>
+        <item quantity="two">חסרים שני מטבעות לרמז. ניצחונות נוספים מזכים במטבעות.</item>
+        <item quantity="other">חסרים %1$d מטבעות לרמז. ניצחונות נוספים מזכים במטבעות.</item>
+    </plurals>
+    <string name="tutorial_text">קצוות מתאימים מחברים בין החלקים</string>
+    <string name="chest">תיבת פרס</string>
+    <string name="chest_locked">%1$d/%2$d תמונות · השלמת הסדרה פותחת תיבה (+%3$d מטבעות)</string>
+    <plurals name="chest_ready">
+        <item quantity="one">הסדרה הושלמה! להקיש על התיבה לקבלת מטבע %1$d</item>
+        <item quantity="two">הסדרה הושלמה! להקיש על התיבה לקבלת שני מטבעות</item>
+        <item quantity="other">הסדרה הושלמה! להקיש על התיבה לקבלת %1$d מטבעות</item>
+    </plurals>
+    <string name="chest_opened">%1$d/%2$d תמונות · התיבה נפתחה</string>
+    <plurals name="chest_missing">
+        <item quantity="one">עוד תמונה %1$d לפתיחת התיבה (+%2$d מטבעות).</item>
+        <item quantity="two">עוד שתי תמונות לפתיחת התיבה (+%2$d מטבעות).</item>
+        <item quantity="other">עוד %1$d תמונות לפתיחת התיבה (+%2$d מטבעות).</item>
+    </plurals>
+    <plurals name="chest_reward">
+        <item quantity="one">קיבלת מטבע %1$d!</item>
+        <item quantity="two">קיבלת שני מטבעות!</item>
+        <item quantity="other">קיבלת %1$d מטבעות!</item>
+    </plurals>
+    <string name="chest_done">הפרס של הסדרה הזו כבר נאסף.</string>
+    <string name="import_title">אוסף חדש</string>
+    <string name="import_name">שם האוסף</string>
+    <string name="import_name_hint">לדוגמה: החתולים שלי</string>
+    <string name="import_url">אתר אינטרנט</string>
+    <string name="import_url_hint">להשאיר ריק כדי לחפש לפי השם</string>
+    <string name="import_name_missing">צריך להזין שם לאוסף</string>
+    <string name="import_rights">יש לייבא רק תמונות שמותר לך להשתמש בהן.</string>
+    <string name="import_open">פתיחת הדף</string>
+    <string name="import_collect">שליפת תמונות</string>
+    <string name="import_no_pictures">עדיין לא נמצאו תמונות. כדאי להמתין לטעינה, לגלול למטה ולנסות שוב.</string>
+    <string name="import_pick_title">בחירת תמונות</string>
+    <string name="import_selected">נבחרו %1$d מתוך %2$d</string>
+    <string name="import_all_added">התמונות בדף הזה כבר באוסף.</string>
+    <plurals name="import_full">
+        <item quantity="one">אוסף מכיל עד תמונה %1$d. קודם יש לבטל בחירה של אחת.</item>
+        <item quantity="two">אוסף מכיל עד שתי תמונות. קודם יש לבטל בחירה של אחת.</item>
+        <item quantity="other">אוסף מכיל עד %1$d תמונות. קודם יש לבטל בחירה של אחת.</item>
+    </plurals>
+    <plurals name="import_add">
+        <item quantity="one">הוספת תמונה %1$d</item>
+        <item quantity="two">הוספת שתי תמונות</item>
+        <item quantity="other">הוספת %1$d תמונות</item>
+    </plurals>
+    <string name="import_progress">בהורדה %1$d/%2$d</string>
+    <plurals name="import_done">
+        <item quantity="one">נוספה תמונה %1$d.</item>
+        <item quantity="two">נוספו שתי תמונות.</item>
+        <item quantity="other">נוספו %1$d תמונות.</item>
+    </plurals>
+    <string name="import_done_skipped">נוספו: %1$d. דולגו (קטנות מדי או שגיאה): %2$d.</string>
+    <string name="import_nothing">אף תמונה לא מתאימה: קטנות מדי או שההורדה נכשלה.</string>
+    <string name="import_failed">שמירת התמונות נכשלה. כדאי לבדוק את המקום הפנוי ולנסות שוב.</string>
+    <string name="own_progress">%1$d/%2$d תמונות</string>
+    <string name="delete_collection">מחיקת האוסף</string>
+    <string name="delete_question">למחוק את האוסף עם התמונות, הכוכבים והמשחקים שלא הסתיימו?</string>
+    <string name="delete">מחיקה</string>
+    <string name="difficulty_easy_free">קל  3×4</string>
+    <string name="difficulty_medium_free">בינוני  4×5</string>
+    <string name="difficulty_hard_free">קשה  5×7</string>
+    <string name="import_page_crashed">הדף היה כבד מדי ונסגר. אפשר לנסות דף אחר.</string>
+    <string name="set_wallpaper">להגדיר כטפט</string>
+    <string name="set_wallpaper_title">הגדרת טפט עבור</string>
+    <string name="wallpaper_home">מסך הבית</string>
+    <string name="wallpaper_lock">מסך הנעילה</string>
+    <string name="wallpaper_both">שניהם</string>
+    <string name="wallpaper_done">הטפט הוגדר</string>
+    <string name="wallpaper_failed">הגדרת הטפט נכשלה. הטפט הקודם נשאר.</string>
+    <string name="wallpaper_forbidden">המכשיר הזה לא מאפשר להחליף טפט.</string>
+    <string name="wallpaper_drag">גוררים את התמונה כדי לבחור מה להשאיר</string>
+    <string name="wallpaper_preview">תצוגה מקדימה של הטפט</string>
+    <string name="crop_back">הזזת המסגרת אחורה</string>
+    <string name="crop_forward">הזזת המסגרת קדימה</string>
+    <string name="replay">לשחק שוב</string>
+    <string name="lock_covered_title">מסך הנעילה מוסתר</string>
+    <string name="lock_covered_text">התמונה הוגדרה, אבל קרוסלת הטפטים של הטלפון מציגה תמונות משלה במסך הנעילה. צריך לכבות אותה בהגדרות ולהגדיר את הטפט שוב.</string>
+    <string name="open_settings">פתיחת ההגדרות</string>
+    <string name="filter_fit">מתאימות</string>
+    <string name="filter_all">הכול</string>
+    <string name="filter_empty">אין תמונות בגודל הזה</string>
+    <string name="import_measuring">מדידה %1$d/%2$d</string>
+    <string name="import_picture_size">תמונה %1$d, %2$s</string>
+    <string name="import_too_small">התמונה קטנה מדי לפאזל (פחות מ-500 px).</string>
+    <string name="filter_unmeasured">לא ניתן היה למדוד את התמונות. אפשר לראות אותן תחת הכול.</string>
+    <string name="browser_hint">כתובת או מילות חיפוש</string>
+    <string name="browser_back">הדף הקודם</string>
+    <string name="browser_forward">הדף הבא</string>
+    <string name="browser_reload">טעינה מחדש</string>
+    <string name="browser_stop">עצירת הטעינה</string>
+    <string name="browser_https_only">אפשר לפתוח רק דפי https.</string>
+    <string name="import_open_result">פותחים דף מתוצאות החיפוש ואז שולפים את התמונות.</string>
+    <string name="ad_label">מודעה</string>
+    <string name="ad_reward_text">צפייה בפרסומת קצרה מזכה במטבעות לרמזים.</string>
+    <string name="ad_watch">צפייה בפרסומת</string>
+    <string name="ad_skip">דילוג</string>
+    <plurals name="ad_rewarded">
+        <item quantity="one">קיבלת מטבע %1$d</item>
+        <item quantity="two">קיבלת שני מטבעות</item>
+        <item quantity="other">קיבלת %1$d מטבעות</item>
+    </plurals>
+    <string name="double_coins">הכפלת מטבעות</string>
+    <plurals name="double_coins_text">
+        <item quantity="one">צפייה בפרסומת קצרה מזכה בעוד מטבע %1$d.</item>
+        <item quantity="two">צפייה בפרסומת קצרה מזכה בעוד שני מטבעות.</item>
+        <item quantity="other">צפייה בפרסומת קצרה מזכה בעוד %1$d מטבעות.</item>
+    </plurals>
+    <string name="privacy">פרטיות</string>
+    <plurals name="ad_watch_for_coins">
+        <item quantity="one">צפייה בפרסומת: +%1$d מטבע</item>
+        <item quantity="two">צפייה בפרסומת: +%1$d מטבעות</item>
+        <item quantity="other">צפייה בפרסומת: +%1$d מטבעות</item>
+    </plurals>
+    <string name="ad_loading">הפרסומת בטעינה…</string>
+    <string name="ad_unavailable">הפרסומת עדיין לא מוכנה. כדאי לנסות מאוחר יותר.</string>
+    <plurals name="hint_missing_title">
+        <item quantity="one">חסר מטבע %1$d</item>
+        <item quantity="two">חסרים שני מטבעות</item>
+        <item quantity="other">חסרים %1$d מטבעות</item>
+    </plurals>
+    <plurals name="moves_count">
+        <item quantity="one">מהלך %1$d</item>
+        <item quantity="two">שני מהלכים</item>
+        <item quantity="other">%1$d מהלכים</item>
+    </plurals>
+</resources>

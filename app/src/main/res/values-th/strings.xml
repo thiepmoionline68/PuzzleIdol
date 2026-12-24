@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">กลับ</string>
+    <string name="coins">เหรียญ</string>
+    <plurals name="streak_days">
+        <item quantity="other">%1$d วัน</item>
+    </plurals>
+    <string name="locked">ล็อกอยู่</string>
+    <string name="stars_format">%1$d/3 ดาว</string>
+    <string name="tutorial_title">ลากเพื่อสลับ!</string>
+    <string name="try_now">ลองเลย</string>
+    <string name="home_title">หน้าแรก</string>
+    <string name="play">เล่น</string>
+    <string name="load_error">โหลดข้อมูลไม่สำเร็จ</string>
+    <string name="collections">คอลเลกชัน</string>
+    <string name="daily_picture">ภาพประจำวัน</string>
+    <string name="album">อัลบั้ม</string>
+    <string name="streak">เล่นต่อเนื่อง</string>
+    <string name="choose_difficulty">เลือกระดับ</string>
+    <string name="difficulty_easy">ง่าย  3×4   +10 เหรียญ</string>
+    <string name="difficulty_medium">ปานกลาง  4×5   +20 เหรียญ</string>
+    <string name="difficulty_hard">ยาก  5×7   +35 เหรียญ</string>
+    <string name="difficulty_hard_locked">ยาก  5×7  (ต่อครบ 5 ภาพ)</string>
+    <string name="star_rule">ผ่านแต่ละระดับได้ 1 ดาว</string>
+    <string name="puzzle_board">กระดานจิ๊กซอว์</string>
+    <string name="image_error">โหลดภาพไม่สำเร็จ ตรวจสอบเครือข่ายแล้วลองใหม่</string>
+    <string name="retry">ลองใหม่</string>
+    <string name="great">เยี่ยมมาก!</string>
+    <string name="next_picture">ภาพถัดไป</string>
+    <string name="your_album">อัลบั้มของคุณ</string>
+    <string name="close">ปิด</string>
+    <string name="play_bonus">เล่น  +30 เหรียญ</string>
+    <string name="tap_to_unlock">แตะเพื่อปลดล็อก</string>
+    <string name="unlock">ปลดล็อก</string>
+    <string name="cancel">ยกเลิก</string>
+    <plurals name="unlock_question">
+        <item quantity="other">ปลดล็อกชุดนี้ด้วย %1$d เหรียญไหม</item>
+    </plurals>
+    <plurals name="unlock_missing">
+        <item quantity="other">คุณยังขาดอีก %1$d เหรียญ</item>
+    </plurals>
+    <string name="moves_format">จำนวนครั้ง: %1$d</string>
+    <string name="show_preview">ดูภาพตัวอย่าง</string>
+    <string name="close_preview">ภาพตัวอย่าง แตะเพื่อปิด</string>
+    <string name="hint">คำใบ้  30 เหรียญ</string>
+    <plurals name="earned_coins">
+        <item quantity="other">+%1$d เหรียญ</item>
+    </plurals>
+    <string name="back_to_collection">กลับไปคอลเลกชัน</string>
+    <string name="back_home">กลับหน้าแรก</string>
+    <string name="difficulty_easy_done">ง่าย  3×4   ✓</string>
+    <string name="difficulty_medium_done">ปานกลาง  4×5   ✓</string>
+    <string name="difficulty_hard_done">ยาก  5×7   ✓</string>
+    <string name="view_album">ดูอัลบั้ม</string>
+    <plurals name="album_no_badge">
+        <item quantity="other">ต่อแล้ว %1$d ภาพ · ยังไม่มีเหรียญตรา</item>
+    </plurals>
+    <string name="album_summary">ต่อแล้ว: %1$d · เหรียญตรา: %2$d</string>
+    <string name="album_empty">ยังไม่มีภาพ ต่อให้ครบหนึ่งภาพเพื่อเพิ่มที่นี่</string>
+    <string name="badge_earned">เหรียญตรา %1$s ได้รับแล้ว</string>
+    <string name="badge_locked">เหรียญตรา %1$s ยังไม่ได้รับ %2$d จาก %3$d</string>
+    <plurals name="streak_title">
+        <item quantity="other">ต่อเนื่อง %1$d วัน!</item>
+    </plurals>
+    <string name="streak_none">เริ่มสถิติต่อเนื่อง</string>
+    <string name="streak_hint_start">ชนะวันละ 1 เกมเพื่อรับเหรียญ</string>
+    <string name="streak_hint_keep">ชนะ 1 เกมวันนี้เพื่อรักษาสถิติ</string>
+    <string name="streak_hint_tomorrow">พรุ่งนี้กลับมารับต่อนะ</string>
+    <string name="day_number">วันที่ %1$d</string>
+    <string name="day_claimed">✓ วันที่ %1$d</string>
+    <plurals name="claim">
+        <item quantity="other">รับ %1$d เหรียญ</item>
+    </plurals>
+    <string name="close_caps">ปิด</string>
+    <plurals name="hard_locked_hint">
+        <item quantity="other">ต่ออีก %1$d ภาพเพื่อปลดล็อกระดับยาก</item>
+    </plurals>
+    <plurals name="hint_missing_coins">
+        <item quantity="other">ขาดอีก %1$d เหรียญสำหรับคำใบ้ ชนะเกมเพิ่มเพื่อรับเหรียญ</item>
+    </plurals>
+    <string name="tutorial_text">ขอบที่ตรงกันจะเชื่อมชิ้นส่วนเข้าด้วยกัน</string>
+    <string name="chest">หีบรางวัล</string>
+    <string name="chest_locked">%1$d/%2$d ภาพ · สะสมครบชุดเปิดหีบ (+%3$d เหรียญ)</string>
+    <plurals name="chest_ready">
+        <item quantity="other">ครบชุดแล้ว! แตะหีบเพื่อรับ %1$d เหรียญ</item>
+    </plurals>
+    <string name="chest_opened">%1$d/%2$d ภาพ · เปิดหีบแล้ว</string>
+    <plurals name="chest_missing">
+        <item quantity="other">ต่ออีก %1$d ภาพเพื่อเปิดหีบ (+%2$d เหรียญ)</item>
+    </plurals>
+    <plurals name="chest_reward">
+        <item quantity="other">คุณได้รับ %1$d เหรียญ!</item>
+    </plurals>
+    <string name="chest_done">คุณรับรางวัลของชุดนี้แล้ว</string>
+    <string name="import_title">คอลเลกชันใหม่</string>
+    <string name="import_name">ชื่อคอลเลกชัน</string>
+    <string name="import_name_hint">เช่น แมวของฉัน</string>
+    <string name="import_url">เว็บไซต์</string>
+    <string name="import_url_hint">เว้นว่างเพื่อค้นหาจากชื่อ</string>
+    <string name="import_name_missing">ใส่ชื่อคอลเลกชัน</string>
+    <string name="import_rights">นำเข้าเฉพาะภาพที่คุณมีสิทธิ์ใช้</string>
+    <string name="import_open">เปิดหน้าเว็บ</string>
+    <string name="import_collect">ดึงภาพ</string>
+    <string name="import_no_pictures">ยังไม่พบภาพ รอให้หน้าโหลด เลื่อนลง แล้วลองใหม่</string>
+    <string name="import_pick_title">เลือกภาพ</string>
+    <string name="import_selected">เลือกแล้ว %1$d จาก %2$d</string>
+    <string name="import_all_added">ภาพในหน้านี้อยู่ในคอลเลกชันแล้ว</string>
+    <plurals name="import_full">
+        <item quantity="other">หนึ่งคอลเลกชันใส่ได้สูงสุด %1$d ภาพ ยกเลิกเลือกหนึ่งภาพก่อน</item>
+    </plurals>
+    <plurals name="import_add">
+        <item quantity="other">เพิ่ม %1$d ภาพ</item>
+    </plurals>
+    <string name="import_progress">กำลังดาวน์โหลด %1$d/%2$d</string>
+    <plurals name="import_done">
+        <item quantity="other">เพิ่มแล้ว %1$d ภาพ</item>
+    </plurals>
+    <string name="import_done_skipped">เพิ่มแล้ว: %1$d ข้าม (เล็กเกินไปหรือโหลดไม่ได้): %2$d</string>
+    <string name="import_nothing">ไม่มีภาพที่ใช้ได้ ภาพเล็กเกินไปหรือดาวน์โหลดไม่สำเร็จ</string>
+    <string name="import_failed">บันทึกภาพไม่สำเร็จ ตรวจสอบพื้นที่ว่างแล้วลองใหม่</string>
+    <string name="own_progress">%1$d/%2$d ภาพ</string>
+    <string name="delete_collection">ลบคอลเลกชัน</string>
+    <string name="delete_question">ลบชุดนี้พร้อมภาพ ดาว และเกมที่เล่นค้างไว้ไหม</string>
+    <string name="delete">ลบ</string>
+    <string name="difficulty_easy_free">ง่าย  3×4</string>
+    <string name="difficulty_medium_free">ปานกลาง  4×5</string>
+    <string name="difficulty_hard_free">ยาก  5×7</string>
+    <string name="import_page_crashed">หน้านี้ใหญ่เกินไปจึงถูกปิด ลองหน้าอื่น</string>
+    <string name="set_wallpaper">ตั้งเป็นวอลเปเปอร์</string>
+    <string name="set_wallpaper_title">ตั้งวอลเปเปอร์ที่</string>
+    <string name="wallpaper_home">หน้าจอหลัก</string>
+    <string name="wallpaper_lock">หน้าจอล็อก</string>
+    <string name="wallpaper_both">ทั้งสอง</string>
+    <string name="wallpaper_done">ตั้งวอลเปเปอร์แล้ว</string>
+    <string name="wallpaper_failed">ตั้งวอลเปเปอร์ไม่สำเร็จ ยังใช้ภาพเดิมอยู่</string>
+    <string name="wallpaper_forbidden">อุปกรณ์นี้ไม่อนุญาตให้เปลี่ยนวอลเปเปอร์</string>
+    <string name="wallpaper_drag">ลากภาพเพื่อเลือกส่วนที่ต้องการ</string>
+    <string name="wallpaper_preview">ตัวอย่างวอลเปเปอร์</string>
+    <string name="crop_back">เลื่อนกรอบไปก่อนหน้า</string>
+    <string name="crop_forward">เลื่อนกรอบไปถัดไป</string>
+    <string name="replay">เล่นอีกครั้ง</string>
+    <string name="lock_covered_title">หน้าจอล็อกถูกบังอยู่</string>
+    <string name="lock_covered_text">ตั้งภาพแล้ว แต่ฟีเจอร์สไลด์วอลเปเปอร์ของโทรศัพท์กำลังแสดงภาพของมันเองบนหน้าจอล็อก ปิดในการตั้งค่า แล้วตั้งวอลเปเปอร์อีกครั้ง</string>
+    <string name="open_settings">เปิดการตั้งค่า</string>
+    <string name="filter_fit">ใช้ได้</string>
+    <string name="filter_all">ทั้งหมด</string>
+    <string name="filter_empty">ไม่มีภาพขนาดนี้</string>
+    <string name="import_measuring">กำลังวัดขนาด %1$d/%2$d</string>
+    <string name="import_picture_size">ภาพที่ %1$d, %2$s</string>
+    <string name="import_too_small">ภาพนี้เล็กเกินไปสำหรับจิ๊กซอว์ (ต่ำกว่า 500 px)</string>
+    <string name="filter_unmeasured">วัดขนาดภาพไม่ได้ ดูได้ในแท็บทั้งหมด</string>
+    <string name="browser_hint">ที่อยู่เว็บหรือคำค้นหา</string>
+    <string name="browser_back">หน้าก่อนหน้า</string>
+    <string name="browser_forward">หน้าถัดไป</string>
+    <string name="browser_reload">โหลดใหม่</string>
+    <string name="browser_stop">หยุดโหลด</string>
+    <string name="browser_https_only">เปิดได้เฉพาะหน้า https</string>
+    <string name="import_open_result">เปิดหน้าเว็บจากผลการค้นหา แล้วดึงภาพ</string>
+    <string name="ad_label">โฆษณา</string>
+    <string name="ad_reward_text">ดูโฆษณาสั้นๆ เพื่อรับเหรียญสำหรับคำใบ้</string>
+    <string name="ad_watch">ดูโฆษณา</string>
+    <string name="ad_skip">ข้าม</string>
+    <plurals name="ad_rewarded">
+        <item quantity="other">คุณได้รับ %1$d เหรียญ</item>
+    </plurals>
+    <string name="double_coins">รับเหรียญสองเท่า</string>
+    <plurals name="double_coins_text">
+        <item quantity="other">ดูโฆษณาสั้นๆ เพื่อรับเพิ่ม %1$d เหรียญ</item>
+    </plurals>
+    <string name="privacy">ความเป็นส่วนตัว</string>
+    <plurals name="ad_watch_for_coins">
+        <item quantity="other">ดูโฆษณา +%1$d เหรียญ</item>
+    </plurals>
+    <string name="ad_loading">กำลังโหลดโฆษณา…</string>
+    <string name="ad_unavailable">โฆษณายังไม่พร้อม ลองใหม่ภายหลัง</string>
+    <plurals name="hint_missing_title">
+        <item quantity="other">คุณยังขาดอีก %1$d เหรียญ</item>
+    </plurals>
+    <plurals name="moves_count">
+        <item quantity="other">%1$d ครั้ง</item>
+    </plurals>
+</resources>

@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Geri</string>
+    <string name="coins">Jeton</string>
+    <plurals name="streak_days">
+        <item quantity="one">%1$d gün</item>
+        <item quantity="other">%1$d gün</item>
+    </plurals>
+    <string name="locked">Kilitli</string>
+    <string name="stars_format">%1$d/3 yıldız</string>
+    <string name="tutorial_title">Değiştirmek için sürükle!</string>
+    <string name="try_now">DENE</string>
+    <string name="home_title">Ana sayfa</string>
+    <string name="play">OYNA</string>
+    <string name="load_error">Veriler yüklenemedi</string>
+    <string name="collections">Koleksiyonlar</string>
+    <string name="daily_picture">Günün resmi</string>
+    <string name="album">Albüm</string>
+    <string name="streak">Günlük seri</string>
+    <string name="choose_difficulty">Zorluk seç</string>
+    <string name="difficulty_easy">KOLAY  3×4   +10 jeton</string>
+    <string name="difficulty_medium">ORTA  4×5   +20 jeton</string>
+    <string name="difficulty_hard">ZOR  5×7   +35 jeton</string>
+    <string name="difficulty_hard_locked">ZOR  5×7  (5 resim bitir)</string>
+    <string name="star_rule">Bitirilen her seviye 1 yıldız kazandırır</string>
+    <string name="puzzle_board">Yapboz tahtası</string>
+    <string name="image_error">Resim yüklenemedi. Bağlantını kontrol edip tekrar dene.</string>
+    <string name="retry">Tekrar dene</string>
+    <string name="great">HARİKA!</string>
+    <string name="next_picture">SONRAKİ RESİM</string>
+    <string name="your_album">Albümün</string>
+    <string name="close">Kapat</string>
+    <string name="play_bonus">OYNA  +30 jeton</string>
+    <string name="tap_to_unlock">Açmak için dokun</string>
+    <string name="unlock">Kilidi aç</string>
+    <string name="cancel">İptal</string>
+    <plurals name="unlock_question">
+        <item quantity="one">Bu koleksiyon %1$d jetonla açılsın mı?</item>
+        <item quantity="other">Bu koleksiyon %1$d jetonla açılsın mı?</item>
+    </plurals>
+    <plurals name="unlock_missing">
+        <item quantity="one">%1$d jetonun eksik.</item>
+        <item quantity="other">%1$d jetonun eksik.</item>
+    </plurals>
+    <string name="moves_format">Hamle: %1$d</string>
+    <string name="show_preview">ÖRNEĞİ GÖR</string>
+    <string name="close_preview">Örnek resim, kapatmak için dokun</string>
+    <string name="hint">İPUCU  30 jeton</string>
+    <plurals name="earned_coins">
+        <item quantity="one">+%1$d jeton</item>
+        <item quantity="other">+%1$d jeton</item>
+    </plurals>
+    <string name="back_to_collection">KOLEKSİYONA DÖN</string>
+    <string name="back_home">ANA SAYFA</string>
+    <string name="difficulty_easy_done">KOLAY  3×4   ✓</string>
+    <string name="difficulty_medium_done">ORTA  4×5   ✓</string>
+    <string name="difficulty_hard_done">ZOR  5×7   ✓</string>
+    <string name="view_album">ALBÜMÜ GÖR</string>
+    <plurals name="album_no_badge">
+        <item quantity="one">%1$d resim tamamlandı · henüz rozet yok</item>
+        <item quantity="other">%1$d resim tamamlandı · henüz rozet yok</item>
+    </plurals>
+    <string name="album_summary">Tamamlanan: %1$d · Rozet: %2$d</string>
+    <string name="album_empty">Henüz resim yok. Birini tamamla, burada görünsün.</string>
+    <string name="badge_earned">%1$s rozeti, kazanıldı</string>
+    <string name="badge_locked">%1$s rozeti, henüz kazanılmadı, %2$d/%3$d</string>
+    <plurals name="streak_title">
+        <item quantity="one">%1$d günlük seri!</item>
+        <item quantity="other">%1$d günlük seri!</item>
+    </plurals>
+    <string name="streak_none">Serini başlat</string>
+    <string name="streak_hint_start">Her gün bir oyun kazan, jeton al.</string>
+    <string name="streak_hint_keep">Serini korumak için bugün bir oyun kazan.</string>
+    <string name="streak_hint_tomorrow">Daha fazlası için yarın yine gel.</string>
+    <string name="day_number">%1$d. gün</string>
+    <string name="day_claimed">✓ %1$d. gün</string>
+    <plurals name="claim">
+        <item quantity="one">%1$d JETON AL</item>
+        <item quantity="other">%1$d JETON AL</item>
+    </plurals>
+    <string name="close_caps">KAPAT</string>
+    <plurals name="hard_locked_hint">
+        <item quantity="one">Zor seviyeyi açmak için %1$d resim daha tamamla.</item>
+        <item quantity="other">Zor seviyeyi açmak için %1$d resim daha tamamla.</item>
+    </plurals>
+    <plurals name="hint_missing_coins">
+        <item quantity="one">İpucu için %1$d jetonun eksik. Jeton için daha fazla oyun kazan.</item>
+        <item quantity="other">İpucu için %1$d jetonun eksik. Jeton için daha fazla oyun kazan.</item>
+    </plurals>
+    <string name="tutorial_text">Uyan kenarlar parçaları birleştirir</string>
+    <string name="chest">Ödül sandığı</string>
+    <string name="chest_locked">%1$d/%2$d resim · seriyi tamamla, sandık kazan (+%3$d jeton)</string>
+    <plurals name="chest_ready">
+        <item quantity="one">Seri tamam! %1$d jeton için sandığa dokun</item>
+        <item quantity="other">Seri tamam! %1$d jeton için sandığa dokun</item>
+    </plurals>
+    <string name="chest_opened">%1$d/%2$d resim · sandık açıldı</string>
+    <plurals name="chest_missing">
+        <item quantity="one">Sandığı açmak için %1$d resim daha tamamla (+%2$d jeton).</item>
+        <item quantity="other">Sandığı açmak için %1$d resim daha tamamla (+%2$d jeton).</item>
+    </plurals>
+    <plurals name="chest_reward">
+        <item quantity="one">%1$d jeton kazandın!</item>
+        <item quantity="other">%1$d jeton kazandın!</item>
+    </plurals>
+    <string name="chest_done">Bu serinin ödülünü zaten aldın.</string>
+    <string name="import_title">Yeni koleksiyon</string>
+    <string name="import_name">Koleksiyon adı</string>
+    <string name="import_name_hint">Örneğin: Kedilerim</string>
+    <string name="import_url">Web sitesi</string>
+    <string name="import_url_hint">Ada göre aramak için boş bırak</string>
+    <string name="import_name_missing">Koleksiyon adı gir</string>
+    <string name="import_rights">Yalnızca kullanma hakkın olan resimleri ekle.</string>
+    <string name="import_open">SAYFAYI AÇ</string>
+    <string name="import_collect">RESİMLERİ AL</string>
+    <string name="import_no_pictures">Henüz resim bulunamadı. Sayfanın yüklenmesini bekle, aşağı kaydır ve tekrar dene.</string>
+    <string name="import_pick_title">Resim seç</string>
+    <string name="import_selected">%1$d/%2$d seçildi</string>
+    <string name="import_all_added">Bu sayfadaki resimler zaten koleksiyonda.</string>
+    <plurals name="import_full">
+        <item quantity="one">Bir koleksiyon en fazla %1$d resim alır. Önce birinin seçimini kaldır.</item>
+        <item quantity="other">Bir koleksiyon en fazla %1$d resim alır. Önce birinin seçimini kaldır.</item>
+    </plurals>
+    <plurals name="import_add">
+        <item quantity="one">%1$d RESİM EKLE</item>
+        <item quantity="other">%1$d RESİM EKLE</item>
+    </plurals>
+    <string name="import_progress">İndiriliyor %1$d/%2$d</string>
+    <plurals name="import_done">
+        <item quantity="one">%1$d resim eklendi.</item>
+        <item quantity="other">%1$d resim eklendi.</item>
+    </plurals>
+    <string name="import_done_skipped">Eklenen: %1$d. Atlanan (çok küçük veya hatalı): %2$d.</string>
+    <string name="import_nothing">Hiçbir resim kullanılamadı: çok küçük veya indirilemedi.</string>
+    <string name="import_failed">Resimler kaydedilemedi. Boş alanı kontrol edip tekrar dene.</string>
+    <string name="own_progress">%1$d/%2$d resim</string>
+    <string name="delete_collection">Koleksiyonu sil</string>
+    <string name="delete_question">Koleksiyon resimleri, yıldızları ve yarım oyunlarıyla silinsin mi?</string>
+    <string name="delete">Sil</string>
+    <string name="difficulty_easy_free">KOLAY  3×4</string>
+    <string name="difficulty_medium_free">ORTA  4×5</string>
+    <string name="difficulty_hard_free">ZOR  5×7</string>
+    <string name="import_page_crashed">Bu sayfa çok ağırdı ve kapatıldı. Başka bir sayfa dene.</string>
+    <string name="set_wallpaper">DUVAR KAĞIDI YAP</string>
+    <string name="set_wallpaper_title">Duvar kağıdını şuraya ayarla</string>
+    <string name="wallpaper_home">Ana ekran</string>
+    <string name="wallpaper_lock">Kilit ekranı</string>
+    <string name="wallpaper_both">İkisi de</string>
+    <string name="wallpaper_done">Duvar kağıdı ayarlandı</string>
+    <string name="wallpaper_failed">Duvar kağıdı ayarlanamadı. Eskisi duruyor.</string>
+    <string name="wallpaper_forbidden">Bu cihaz duvar kağıdını değiştirmeye izin vermiyor.</string>
+    <string name="wallpaper_drag">Tutmak istediğin kısmı seçmek için resmi sürükle</string>
+    <string name="wallpaper_preview">Duvar kağıdı önizlemesi</string>
+    <string name="crop_back">Çerçeveyi geri kaydır</string>
+    <string name="crop_forward">Çerçeveyi ileri kaydır</string>
+    <string name="replay">TEKRAR OYNA</string>
+    <string name="lock_covered_title">Kilit ekranın örtülü</string>
+    <string name="lock_covered_text">Resim ayarlandı ama telefonunun duvar kağıdı karuseli kilit ekranında kendi görsellerini gösteriyor. Ayarlardan kapat ve duvar kağıdını yeniden ayarla.</string>
+    <string name="open_settings">Ayarları aç</string>
+    <string name="filter_fit">Uygun</string>
+    <string name="filter_all">Tümü</string>
+    <string name="filter_empty">Bu boyutta resim yok</string>
+    <string name="import_measuring">Ölçülüyor %1$d/%2$d</string>
+    <string name="import_picture_size">Resim %1$d, %2$s</string>
+    <string name="import_too_small">Bu resim yapboz için çok küçük (500 px altı).</string>
+    <string name="filter_unmeasured">Resimler ölçülemedi. Tümü bölümünden bak.</string>
+    <string name="browser_hint">Adres veya arama sözcükleri</string>
+    <string name="browser_back">Önceki sayfa</string>
+    <string name="browser_forward">Sonraki sayfa</string>
+    <string name="browser_reload">Yenile</string>
+    <string name="browser_stop">Yüklemeyi durdur</string>
+    <string name="browser_https_only">Yalnızca https sayfaları açılabilir.</string>
+    <string name="import_open_result">Sonuçlardan bir sayfa aç, sonra resimlerini al.</string>
+    <string name="ad_label">Reklam</string>
+    <string name="ad_reward_text">Kısa bir reklam izle, ipuçları için jeton kazan.</string>
+    <string name="ad_watch">Reklam izle</string>
+    <string name="ad_skip">Geç</string>
+    <plurals name="ad_rewarded">
+        <item quantity="one">%1$d jeton kazandın</item>
+        <item quantity="other">%1$d jeton kazandın</item>
+    </plurals>
+    <string name="double_coins">JETONU İKİYE KATLA</string>
+    <plurals name="double_coins_text">
+        <item quantity="one">%1$d jeton daha almak için kısa bir reklam izle.</item>
+        <item quantity="other">%1$d jeton daha almak için kısa bir reklam izle.</item>
+    </plurals>
+    <string name="privacy">Gizlilik</string>
+    <plurals name="ad_watch_for_coins">
+        <item quantity="one">Reklam izle: +%1$d jeton</item>
+        <item quantity="other">Reklam izle: +%1$d jeton</item>
+    </plurals>
+    <string name="ad_loading">Reklam yükleniyor…</string>
+    <string name="ad_unavailable">Reklam henüz hazır değil. Sonra tekrar dene.</string>
+    <plurals name="hint_missing_title">
+        <item quantity="one">%1$d jetonun eksik</item>
+        <item quantity="other">%1$d jetonun eksik</item>
+    </plurals>
+    <plurals name="moves_count">
+        <item quantity="one">%1$d hamle</item>
+        <item quantity="other">%1$d hamle</item>
+    </plurals>
+</resources>

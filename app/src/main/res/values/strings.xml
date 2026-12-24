@@ -141,4 +141,7 @@
     <string name="double_coins">NHÂN ĐÔI XU</string>
     <string name="double_coins_text">Xem một quảng cáo ngắn để nhận thêm %1$d xu.</string>
     <string name="privacy">Quyền riêng tư</string>
+    <string name="ad_watch_for_coins">Xem quảng cáo +%1$d xu</string>
+    <string name="ad_loading">Đang tải quảng cáo…</string>
+    <string name="ad_unavailable">Chưa tải được quảng cáo. Thử lại sau.</string>
 </resources>

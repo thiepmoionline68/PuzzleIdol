@@ -23,6 +23,10 @@ interface AdsManager {
     fun interstitial(activity: Activity, onClosed: () -> Unit)
 
     fun hasRewarded(): Boolean
+
+    /** Waits for a rewarded ad to be loaded; false when none arrives in time. */
+    suspend fun awaitRewarded(): Boolean
+
     fun rewarded(activity: Activity, onReward: () -> Unit)
 
     fun hasRewardedInterstitial(): Boolean

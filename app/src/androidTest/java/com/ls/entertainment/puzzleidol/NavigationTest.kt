@@ -1,5 +1,6 @@
 package com.ls.entertainment.puzzleidol
 
+import kotlinx.coroutines.CompletableDeferred
 import androidx.test.espresso.matcher.ViewMatchers.hasFocus
 import androidx.test.espresso.action.ViewActions.pressImeActionButton
 import org.junit.Assert.assertTrue
@@ -360,6 +361,33 @@ class NavigationTest {
             await(allOf(withId(R.id.pageForwardButton), isEnabled()))
             tap(R.id.backButton)
             await(R.id.homeRoot)
+        }
+    }
+
+    @Test
+    fun lockedCollection_adStillLoading_showsProgress_thenPays() {
+        val load = CompletableDeferred<Boolean>()
+        FakeAds.rewardedLoad = load
+        ActivityScenario.launch(MainActivity::class.java).use {
+            tap(R.id.startButton)
+            tap(withText("Giữa thiên nhiên"))
+            tap(withText("Xem quảng cáo +30 xu"))
+            await(withText("Đang tải quảng cáo…"))
+            assertEquals(0, runBlocking { player.player.first().coins })
+            load.complete(true)
+            await(withText("Đã nhận 30 xu"))
+            assertEquals(30, runBlocking { player.player.first().coins })
+        }
+    }
+
+    @Test
+    fun lockedCollection_adThatNeverLoads_saysSo_andPaysNothing() {
+        ActivityScenario.launch(MainActivity::class.java).use {
+            tap(R.id.startButton)
+            tap(withText("Giữa thiên nhiên"))
+            tap(withText("Xem quảng cáo +30 xu"))
+            await(withText("Chưa tải được quảng cáo. Thử lại sau."))
+            assertEquals(0, runBlocking { player.player.first().coins })
         }
     }
 

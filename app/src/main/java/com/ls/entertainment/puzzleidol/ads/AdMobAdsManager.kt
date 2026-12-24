@@ -1,5 +1,7 @@
 package com.ls.entertainment.puzzleidol.ads
 
+import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.coroutines.delay
 import com.google.android.libraries.ads.mobile.sdk.banner.BannerAdRefreshCallback
 import android.app.Activity
 import android.app.Application
@@ -234,6 +236,22 @@ class AdMobAdsManager @Inject constructor(
     override fun hasRewarded() =
         ready.value && limits.enabled && fullScreen.hasRewarded()
 
+    override suspend fun awaitRewarded(): Boolean {
+        if (hasRewarded()) return true
+        // Without consent or with ads off the SDK is never started: there is nothing to wait for.
+        if (!starting || !limits.enabled) {
+            adLog("rewarded: not available, SDK not started")
+            return false
+        }
+        adLog("rewarded: waiting for one to load")
+        // The preloader is already loading and retrying; it has no "loaded" signal to await.
+        val arrived = withTimeoutOrNull(REWARDED_WAIT_MILLIS) {
+            while (!hasRewarded()) delay(300)
+        } != null
+        if (!arrived) adWarn("rewarded: gave up after ${REWARDED_WAIT_MILLIS / 1000} s")
+        return arrived
+    }
+
     override fun rewarded(activity: Activity, onReward: () -> Unit) {
         if (ready.value) fullScreen.rewarded(activity, onReward) else adLog("rewarded: skipped, SDK not ready")
     }
@@ -274,6 +292,10 @@ class AdMobAdsManager @Inject constructor(
     override fun onActivityStopped(activity: Activity) = Unit
     override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) = Unit
     override fun onActivityDestroyed(activity: Activity) = Unit
+
+    private companion object {
+        const val REWARDED_WAIT_MILLIS = 15_000L
+    }
 
     private tailrec fun Context.activity(): Activity? = when (this) {
         is Activity -> this

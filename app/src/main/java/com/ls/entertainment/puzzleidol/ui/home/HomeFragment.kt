@@ -1,5 +1,10 @@
 package com.ls.entertainment.puzzleidol.ui.home
 
+import kotlinx.coroutines.job
+import com.google.android.material.snackbar.Snackbar
+import androidx.lifecycle.withResumed
+import androidx.appcompat.app.AlertDialog
+import com.ls.entertainment.puzzleidol.data.model.AD_REWARD
 import javax.inject.Inject
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.GridLayoutManager
@@ -41,8 +46,9 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         waitForContent()
 
         var coins = 0
+        var adRewards = 0
         val adapter = CollectionCardAdapter { card ->
-            if (card.locked) confirmUnlock(card, coins)
+            if (card.locked) confirmUnlock(card, coins, adRewards, binding.root)
             else navigateSafely(HomeFragmentDirections.actionHomeToCollection(card.id))
         }
         val create = CreateCardAdapter { navigateSafely(HomeFragmentDirections.actionHomeToImport()) }
@@ -75,6 +81,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         collectWhenStarted(viewModel.uiState) { state ->
             val data = (state as? UiState.Success)?.data ?: return@collectWhenStarted
             coins = data.coins
+            adRewards = data.adRewards
             binding.dailyButton.setText(if (data.dailyBonus) R.string.play_bonus else R.string.play)
             binding.coinChip.coinText.text = data.coins.toString()
             binding.streakChip.streakText.text = getString(R.string.streak_days, data.streakDays)
@@ -97,7 +104,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         }
     }
 
-    private fun confirmUnlock(card: CollectionCard, coins: Int) {
+    private fun confirmUnlock(card: CollectionCard, coins: Int, adRewards: Int, root: View) {
         val dialog = MaterialAlertDialogBuilder(requireContext()).setTitle(card.title)
         if (coins >= card.unlockPrice) {
             dialog.setMessage(getString(R.string.unlock_question, card.unlockPrice))
@@ -105,8 +112,48 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                 .setNegativeButton(R.string.cancel, null)
         } else {
             dialog.setMessage(getString(R.string.unlock_missing, card.unlockPrice - coins))
-                .setPositiveButton(R.string.close, null)
+            if (ads.limits.enabled && adRewards < ads.limits.rewardedPerDay) {
+                dialog.setPositiveButton(getString(R.string.ad_watch_for_coins, AD_REWARD)) { _, _ -> watchAd(root) }
+                    .setNegativeButton(R.string.close, null)
+            } else {
+                dialog.setPositiveButton(R.string.close, null)
+            }
         }
         dialog.show()
+    }
+
+    /** Shows the rewarded ad, behind a progress dialog for as long as it is still loading. */
+    private fun watchAd(root: View) {
+        fun say(message: String) = Snackbar.make(root, message, Snackbar.LENGTH_LONG).show()
+        // Leaving while it loads must not be greeted by an app open ad on top of this one.
+        ads.skipNextAppOpen()
+        val owner = viewLifecycleOwner
+        owner.lifecycleScope.launch {
+            var loading: AlertDialog? = null
+            val job = coroutineContext.job
+            val available = try {
+                if (!ads.hasRewarded()) {
+                    loading = MaterialAlertDialogBuilder(requireContext())
+                        .setView(R.layout.dialog_ad_loading)
+                        .setNegativeButton(R.string.cancel) { _, _ -> job.cancel() }
+                        .setOnCancelListener { job.cancel() }
+                        .show()
+                }
+                ads.awaitRewarded()
+            } finally {
+                loading?.dismiss()
+            }
+            if (!available) {
+                say(getString(R.string.ad_unavailable))
+                return@launch
+            }
+            // Never over another app: wait until this screen is in front again.
+            owner.lifecycle.withResumed {
+                ads.rewarded(requireActivity()) {
+                    viewModel.adWatched(ads.limits.rewardedPerDay)
+                    if (view != null) say(getString(R.string.ad_rewarded, AD_REWARD))
+                }
+            }
+        }
     }
 }

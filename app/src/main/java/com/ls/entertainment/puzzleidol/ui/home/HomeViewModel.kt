@@ -1,5 +1,6 @@
 package com.ls.entertainment.puzzleidol.ui.home
 
+import kotlinx.coroutines.NonCancellable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ls.entertainment.puzzleidol.data.catalog.CatalogRepository
@@ -23,6 +24,8 @@ data class HomeData(
     val daily: Picture?,
     /** True while today's bonus has not been collected. */
     val dailyBonus: Boolean,
+    /** Rewarded ads already paid today. */
+    val adRewards: Int,
     val collections: List<CollectionCard>,
 )
 
@@ -49,6 +52,7 @@ class HomeViewModel @Inject constructor(
                 streakDays = state.streakOn(today),
                 daily = dailyPicture(current, today),
                 dailyBonus = state.lastDailyDay != today,
+                adRewards = state.adRewardsOn(today),
                 collections = current.collections.map { c ->
                     CollectionCard(
                         id = c.id,
@@ -65,6 +69,11 @@ class HomeViewModel @Inject constructor(
         }
             .catch { emit(UiState.Error) }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), UiState.Loading)
+
+    /** The ad was watched to the end. */
+    fun adWatched(perDay: Int) {
+        viewModelScope.launch(NonCancellable) { player.claimAdReward(epochDay(), perDay) }
+    }
 
     fun unlock(collectionId: String, price: Int) {
         viewModelScope.launch { player.unlock(collectionId, price) }

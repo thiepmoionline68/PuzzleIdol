@@ -1,5 +1,6 @@
 package com.ls.entertainment.puzzleidol.ads
 
+import com.google.android.libraries.ads.mobile.sdk.banner.BannerAdRefreshCallback
 import android.app.Activity
 import android.app.Application
 import android.content.Context
@@ -70,7 +71,11 @@ class AdMobAdsManager @Inject constructor(
     }
 
     override fun start(activity: Activity) {
-        if (!limits.enabled) return
+        if (!limits.enabled) {
+            adLog("sdk: ads are switched off (ads_enabled=false)")
+            return
+        }
+        adLog("sdk: start, $limits")
         consent.gather(activity) {
             privacy.value = consent.privacyOptionsRequired
             if (consent.canRequestAds) initialize()
@@ -80,6 +85,8 @@ class AdMobAdsManager @Inject constructor(
     private fun initialize() {
         if (starting) return
         starting = true
+        adLog("sdk: initializing ${BuildConfig.ADMOB_APP_ID}")
+        val startedAt = SystemClock.elapsedRealtime()
         scope.launch {
             // Off the main thread, as the SDK requires.
             withContext(Dispatchers.IO) {
@@ -90,7 +97,11 @@ class AdMobAdsManager @Inject constructor(
                             .build()
                     )
                     .build()
-                MobileAds.initialize(context, config) {
+                MobileAds.initialize(context, config) { status ->
+                    adLog("sdk: initialized in ${SystemClock.elapsedRealtime() - startedAt} ms")
+                    status.adapterStatusMap.forEach { (name, adapter) ->
+                        adLog("sdk: adapter $name ${adapter.initializationState} ${adapter.description}")
+                    }
                     scope.launch {
                         fullScreen.preload()
                         ready.value = true
@@ -115,18 +126,33 @@ class AdMobAdsManager @Inject constructor(
             container.minimumHeight = size.getHeightInPixels(activity)
             container.addView(view)
             try {
+                adLog("banner: load ${AdUnits.BANNER} ${size.width}x${size.height}dp")
                 view.loadAd(
                     BannerAdRequest.Builder(AdUnits.BANNER, size).build(),
                     object : AdLoadCallback<BannerAd> {
                         override fun onAdLoaded(ad: BannerAd) {
+                            adLog("banner: loaded")
                             ad.adEventCallback = object : BannerAdEventCallback {
-                                override fun onAdClicked() = skipNextAppOpen()
+                                override fun onAdImpression() = adLog("banner: shown (impression)")
+                                override fun onAdClicked() {
+                                    adLog("banner: clicked")
+                                    skipNextAppOpen()
+                                }
+                            }
+                            ad.bannerAdRefreshCallback = object : BannerAdRefreshCallback {
+                                override fun onAdRefreshed() = adLog("banner: refreshed")
+                                override fun onAdFailedToRefresh(adError: LoadAdError) =
+                                    adWarn("banner: refresh failed ${adError.code} ${adError.message}")
                             }
                         }
+
+                        override fun onAdFailedToLoad(adError: LoadAdError) =
+                            adWarn("banner: load failed ${adError.code} ${adError.message}")
                     },
                 )
                 awaitCancellation()
             } finally {
+                adLog("banner: destroyed with its screen")
                 view.destroy()
                 container.removeView(view)
             }
@@ -138,15 +164,18 @@ class AdMobAdsManager @Inject constructor(
         owner.lifecycleScope.launch {
             ready.first { it }
             val loaded = CompletableDeferred<NativeAd?>()
+            adLog("native: load ${AdUnits.NATIVE}")
             NativeAdLoader.load(
                 NativeAdRequest.Builder(AdUnits.NATIVE, listOf(NativeAd.NativeAdType.NATIVE)).build(),
                 object : NativeAdLoaderCallback {
                     override fun onNativeAdLoaded(nativeAd: NativeAd) {
+                        adLog("native: loaded")
                         // Too late: the screen is gone and nobody else will free it.
                         if (!loaded.complete(nativeAd)) nativeAd.destroy()
                     }
 
                     override fun onAdFailedToLoad(adError: LoadAdError) {
+                        adWarn("native: load failed ${adError.code} ${adError.message}")
                         loaded.complete(null)
                     }
                 },
@@ -160,8 +189,10 @@ class AdMobAdsManager @Inject constructor(
             try {
                 fill(binding, ad)
                 container.addView(binding.root)
+                adLog("native: added to the screen")
                 awaitCancellation()
             } finally {
+                adLog("native: destroyed with its screen")
                 container.removeView(binding.root)
                 binding.root.destroy()
                 ad.destroy()
@@ -182,27 +213,40 @@ class AdMobAdsManager @Inject constructor(
         root.callToActionView = action
         root.iconView = icon
         ad.adEventCallback = object : NativeAdEventCallback {
-            override fun onAdClicked() = skipNextAppOpen()
+            override fun onAdImpression() = adLog("native: shown (impression)")
+            override fun onAdClicked() {
+                adLog("native: clicked")
+                skipNextAppOpen()
+            }
         }
         root.registerNativeAd(ad, media)
     }
 
     override fun interstitial(activity: Activity, onClosed: () -> Unit) {
-        if (ready.value) fullScreen.interstitial(activity, onClosed) else onClosed()
+        if (ready.value) {
+            fullScreen.interstitial(activity, onClosed)
+        } else {
+            adLog("interstitial: skipped, SDK not ready")
+            onClosed()
+        }
     }
 
     override fun hasRewarded() =
         ready.value && limits.enabled && fullScreen.hasRewarded()
 
     override fun rewarded(activity: Activity, onReward: () -> Unit) {
-        if (ready.value) fullScreen.rewarded(activity, onReward)
+        if (ready.value) fullScreen.rewarded(activity, onReward) else adLog("rewarded: skipped, SDK not ready")
     }
 
     override fun hasRewardedInterstitial() =
         ready.value && limits.enabled && fullScreen.hasRewardedInterstitial()
 
     override fun rewardedInterstitial(activity: Activity, onReward: () -> Unit) {
-        if (ready.value) fullScreen.rewardedInterstitial(activity, onReward)
+        if (ready.value) {
+            fullScreen.rewardedInterstitial(activity, onReward)
+        } else {
+            adLog("rewarded interstitial: skipped, SDK not ready")
+        }
     }
 
     override fun skipNextAppOpen() = returns.skipNext()
@@ -216,7 +260,12 @@ class AdMobAdsManager @Inject constructor(
     override fun onActivityResumed(activity: Activity) {
         // Only over the app's own screen, never over another ad.
         val own = activity.javaClass.name.startsWith(context.packageName)
-        if (returns.resumed(own) && ready.value && appOpenAllowed()) fullScreen.appOpen(activity)
+        if (!returns.resumed(own)) return
+        when {
+            !ready.value -> adLog("app open: skipped, SDK not ready")
+            !appOpenAllowed() -> adLog("app open: skipped, not on this screen")
+            else -> fullScreen.appOpen(activity)
+        }
     }
 
     override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) = Unit

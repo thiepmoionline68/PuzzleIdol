@@ -5,7 +5,7 @@ import java.net.IDN
 import java.net.URL
 import java.net.URLEncoder
 
-const val MAX_PICTURES = 30
+const val MAX_PICTURES = 50
 const val MIN_SIDE = 500
 const val MAX_SIDE = 1440
 const val MAX_BYTES = 10 * 1024 * 1024
